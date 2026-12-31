@@ -1,103 +1,219 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
-  viewBox="0 0 1200 520" role="img" aria-labelledby="title desc" width="100%" height="auto">
-  <title id="title">Customizable professional profile banner</title>
-  <desc id="desc">A premium code-editor inspired profile banner with editable identity fields, a terminal panel, and an abstract animated dot-matrix portrait.</desc>
+
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1200"
+     height="380"
+     viewBox="0 0 1200 380"
+     role="img"
+     aria-labelledby="title description">
+
+  <title id="title">MD. Shahan Al Munim — Developer Profile</title>
+  <desc id="description">
+    Competitive Programmer, Problem Solver and Software Developer.
+    CSE student with over 600 programming problems solved.
+  </desc>
+
   <defs>
-    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#080B12"/><stop offset="1" stop-color="#0C1320"/>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#080B14"/>
+      <stop offset="55%" stop-color="#101629"/>
+      <stop offset="100%" stop-color="#17132D"/>
     </linearGradient>
-    <linearGradient id="accentLine" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#72E6C1"/><stop offset=".52" stop-color="#79A9FF"/><stop offset="1" stop-color="#B69CFF"/>
+
+    <linearGradient id="name" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#67E8F9"/>
+      <stop offset="50%" stop-color="#818CF8"/>
+      <stop offset="100%" stop-color="#C084FC"/>
     </linearGradient>
-    <radialGradient id="ambient">
-      <stop offset="0" stop-color="#72E6C1" stop-opacity=".19"/><stop offset="1" stop-color="#72E6C1" stop-opacity="0"/>
-    </radialGradient>
-    <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse">
-      <path d="M28 0H0V28" fill="none" stroke="#1A2637" stroke-width="1"/>
+
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#22D3EE"/>
+      <stop offset="100%" stop-color="#8B5CF6"/>
+    </linearGradient>
+
+    <linearGradient id="panel" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#172238"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+
+    <pattern id="grid" width="36" height="36"
+             patternUnits="userSpaceOnUse">
+      <path d="M36 0H0V36"
+            fill="none"
+            stroke="#94A3B8"
+            stroke-opacity=".055"/>
     </pattern>
-    <clipPath id="panelClip"><rect x="42" y="42" width="1116" height="436" rx="22"/></clipPath>
-    <filter id="softGlow" x="-50%" y="-50%" width="200%" height="200%">
-      <feGaussianBlur stdDeviation="9" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
-    </filter>
-    <style>
-      .ui { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
-      .sans { font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif; }
-      .muted { fill: #91A2B9; }
-      .primary { fill: #E8F0FC; }
-      .accent { fill: #72E6C1; }
-      .blink { animation: blink 1.15s steps(2, start) infinite; }
-      .float { animation: float 5s ease-in-out infinite; transform-origin: center; }
-      .scan { animation: scan 5.8s ease-in-out infinite; }
-      @keyframes blink { to { opacity: 0; } }
-      @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
-      @keyframes scan { 0%,100% { opacity: .12; } 50% { opacity: .42; } }
-      @media (prefers-reduced-motion: reduce) {
-        .blink,.float,.scan { animation: none !important; }
-      }
-    </style>
+
+    <clipPath id="rounded">
+      <rect width="1200" height="380" rx="18"/>
+    </clipPath>
   </defs>
 
-  <rect width="1200" height="520" fill="url(#background)"/>
-  <rect width="1200" height="520" fill="url(#grid)" opacity=".52"/>
-  <ellipse cx="1010" cy="130" rx="300" ry="230" fill="url(#ambient)"/>
-  <rect x="42" y="42" width="1116" height="436" rx="22" fill="#101725" stroke="#263448" stroke-width="1.5"/>
-  <g clip-path="url(#panelClip)">
-    <rect x="42" y="42" width="1116" height="48" fill="#0C1320"/>
-    <path d="M42 90H1158" stroke="#263448"/>
-    <circle cx="72" cy="66" r="5" fill="#FF6B6B"/><circle cx="91" cy="66" r="5" fill="#F5C15D"/><circle cx="110" cy="66" r="5" fill="#5ED6A5"/>
-    <text x="140" y="71" class="ui muted" font-size="13">profile.config — workspace</text>
-    <text x="1124" y="71" class="ui muted" font-size="11" text-anchor="end">PORTFOLIO / README</text>
+  <g clip-path="url(#rounded)">
 
-    <!-- left identity column -->
-    <text x="82" y="137" class="ui accent" font-size="12" letter-spacing="2.2">/// PROFILE OVERVIEW</text>
-    <text x="82" y="205" class="sans primary" font-size="48" font-weight="750" letter-spacing="-1.8">MD. SHAHAN AL MUNIM</text>
-    <rect x="84" y="225" width="46" height="3" rx="2" fill="url(#accentLine)"/>
-    <text x="82" y="264" class="sans primary" font-size="21" font-weight="550">Competitive Programmer &amp; Developer</text>
-    <text x="82" y="295" class="sans muted" font-size="15">CSE Student at World University of Bangladesh.</text>
-    <text x="82" y="319" class="sans muted" font-size="15">Building projects · Solving problems · Exploring AI/ML</text>
+    <!-- Background -->
+    <rect width="1200" height="380" fill="url(#bg)"/>
+    <rect width="1200" height="380" fill="url(#grid)"/>
 
-    <g class="ui" font-size="12">
-      <rect x="82" y="355" width="146" height="31" rx="8" fill="#0C1320" stroke="#263448"/>
-      <circle cx="99" cy="370.5" r="4" fill="#72E6C1"/><text x="112" y="375" class="primary">OPEN TO CONNECT</text>
-      <rect x="239" y="355" width="126" height="31" rx="8" fill="#0C1320" stroke="#263448"/>
-      <text x="302" y="375" class="muted" text-anchor="middle">BANGLADESH</text>
+    <!-- Ambient shapes -->
+    <circle cx="1080" cy="90" r="210"
+            fill="#4F46E5" opacity=".09"/>
+    <circle cx="1080" cy="90" r="145"
+            fill="none" stroke="#818CF8"
+            stroke-opacity=".12"/>
+
+    <circle cx="40" cy="360" r="170"
+            fill="#0891B2" opacity=".06"/>
+
+    <!-- Top identity label -->
+    <rect x="66" y="42" width="188" height="29"
+          rx="14.5"
+          fill="#172338"
+          stroke="#334155"/>
+
+    <circle cx="84" cy="56.5" r="4"
+            fill="#34D399"/>
+
+    <text x="98" y="61"
+          font-family="Arial, Helvetica, sans-serif"
+          font-size="11"
+          font-weight="700"
+          letter-spacing="1.5"
+          fill="#CBD5E1">
+      GITHUB PROFILE
+    </text>
+
+    <!-- Greeting -->
+    <text x="68" y="119"
+          font-family="Arial, Helvetica, sans-serif"
+          font-size="18"
+          fill="#94A3B8">
+      Hello, I'm
+    </text>
+
+    <!-- Name -->
+    <text x="64" y="174"
+          font-family="Arial, Helvetica, sans-serif"
+          font-size="43"
+          font-weight="800"
+          letter-spacing="-1.5"
+          fill="url(#name)">
+      MD. Shahan Al Munim
+    </text>
+
+    <!-- Professional roles -->
+    <text x="68" y="211"
+          font-family="Arial, Helvetica, sans-serif"
+          font-size="16"
+          font-weight="600"
+          fill="#E2E8F0">
+      Competitive Programmer
+      <tspan fill="#64748B"> / </tspan>
+      Problem Solver
+    </text>
+
+    <text x="68" y="236"
+          font-family="Arial, Helvetica, sans-serif"
+          font-size="16"
+          font-weight="600"
+          fill="#E2E8F0">
+      Software Developer
+      <tspan fill="#64748B"> / </tspan>
+      AI Enthusiast
+    </text>
+
+    <!-- Tagline -->
+    <text x="68" y="274"
+          font-family="Arial, Helvetica, sans-serif"
+          font-size="14"
+          fill="#94A3B8">
+      Building solutions through code, logic and continuous learning.
+    </text>
+
+    <!-- Divider -->
+    <rect x="68" y="299" width="650" height="1"
+          fill="#334155" opacity=".8"/>
+
+    <!-- Bottom metadata -->
+    <g font-family="Arial, Helvetica, sans-serif"
+       font-size="12"
+       fill="#CBD5E1">
+
+      <circle cx="76" cy="330" r="4" fill="#38BDF8"/>
+      <text x="90" y="334">CSE Student</text>
+
+      <circle cx="218" cy="330" r="4" fill="#A78BFA"/>
+      <text x="232" y="334">Bangladesh</text>
+
+      <circle cx="365" cy="330" r="4" fill="#34D399"/>
+      <text x="379" y="334">600+ Problems Solved</text>
     </g>
-    <text x="82" y="434" class="ui muted" font-size="11">FOCUS</text>
-    <text x="82" y="454" class="ui primary" font-size="13">Problem Solving · Software Development · AI/ML</text>
 
-    <!-- right editor / terminal card -->
-    <rect x="625" y="116" width="485" height="315" rx="14" fill="#0C1320" stroke="#263448"/>
-    <path d="M625 157H1110" stroke="#263448"/>
-    <circle cx="650" cy="137" r="4" fill="#72E6C1"/>
-    <text x="666" y="141" class="ui muted" font-size="11">about.me</text>
-    <text x="1082" y="141" class="ui muted" font-size="10" text-anchor="end">JSON</text>
+    <!-- Right coding panel -->
+    <rect x="785" y="75" width="345" height="224"
+          rx="13"
+          fill="url(#panel)"
+          stroke="#334155"
+          stroke-width="1"/>
 
-    <g class="ui" font-size="14">
-      <text x="653" y="190" class="muted">01</text><text x="684" y="190" fill="#B69CFF">const</text><text x="728" y="190" class="primary">profile</text><text x="784" y="190" class="muted">= {</text>
-      <text x="653" y="224" class="muted">02</text><text x="684" y="224" fill="#79A9FF">name:</text><text x="742" y="224" class="accent">"MD. Shahan Al Munim",</text>
-      <text x="653" y="258" class="muted">03</text><text x="684" y="258" fill="#79A9FF">role:</text><text x="742" y="258" class="accent">"Competitive Programmer",</text>
-      <text x="653" y="292" class="muted">04</text><text x="684" y="292" fill="#79A9FF">interests:</text><text x="780" y="292" class="accent">["Problem Solving", "AI/ML"],</text>
-      <text x="653" y="326" class="muted">05</text><text x="684" y="326" fill="#79A9FF">status:</text><text x="754" y="326" class="accent">"Learning and building"</text>
-      <text x="653" y="360" class="muted">06</text><text x="684" y="360" class="muted">};</text>
+    <!-- Terminal header -->
+    <path d="M798 75H1117Q1130 75 1130 88V111H785V88Q785 75 798 75Z"
+          fill="#1E293B"/>
+
+    <circle cx="805" cy="93" r="4" fill="#F87171"/>
+    <circle cx="820" cy="93" r="4" fill="#FBBF24"/>
+    <circle cx="835" cy="93" r="4" fill="#34D399"/>
+
+    <text x="955" y="97"
+          text-anchor="middle"
+          font-family="monospace"
+          font-size="11"
+          fill="#94A3B8">
+      developer.ts
+    </text>
+
+    <!-- Code illustration -->
+    <g font-family="monospace" font-size="13">
+
+      <text x="807" y="143" fill="#C084FC">const</text>
+      <text x="850" y="143" fill="#67E8F9">developer</text>
+      <text x="925" y="143" fill="#E2E8F0">= {</text>
+
+      <text x="823" y="170" fill="#94A3B8">role:</text>
+      <text x="870" y="170" fill="#A5F3FC">"Problem Solver",</text>
+
+      <text x="823" y="197" fill="#94A3B8">focus:</text>
+      <text x="878" y="197" fill="#C4B5FD">"Software &amp; AI",</text>
+
+      <text x="823" y="224" fill="#94A3B8">solved:</text>
+      <text x="885" y="224" fill="#86EFAC">"600+ Problems",</text>
+
+      <text x="823" y="251" fill="#94A3B8">mindset:</text>
+      <text x="895" y="251" fill="#FDE68A">"Always Learning"</text>
+
+      <text x="807" y="278" fill="#E2E8F0">};</text>
     </g>
-    <rect x="684" y="384" width="8" height="17" rx="1" fill="#72E6C1" class="blink"/>
-    <text x="710" y="398" class="ui muted" font-size="11">Competitive programming and software development.</text>
 
-    <!-- abstract dot-matrix / orbital motif -->
-    <g class="float" opacity=".9">
-      <circle cx="1035" cy="212" r="54" fill="none" stroke="#72E6C1" stroke-opacity=".45" stroke-width="1.2" stroke-dasharray="3 7"/>
-      <circle cx="1035" cy="212" r="39" fill="none" stroke="#79A9FF" stroke-opacity=".55" stroke-width="1.2"/>
-      <circle cx="1035" cy="212" r="22" fill="#163C3A" fill-opacity=".2" stroke="#72E6C1" stroke-width="1.2"/>
-      <circle cx="1035" cy="212" r="5" fill="#72E6C1" filter="url(#softGlow)"/>
-      <circle cx="1086" cy="212" r="3.5" fill="#B69CFF"/>
-      <circle cx="1000" cy="176" r="3" fill="#79A9FF"/>
-      <circle cx="1010" cy="254" r="3" fill="#72E6C1"/>
-      <path d="M1035 148V163M1035 261V276M971 212H986M1084 212H1099" stroke="#72E6C1" stroke-opacity=".5"/>
-    </g>
-    <path d="M625 414H1110" stroke="#263448"/>
-    <text x="650" y="420" class="ui muted" font-size="10">SYSTEM READY</text>
-    <text x="1084" y="420" class="ui accent" font-size="10" text-anchor="end">● ONLINE</text>
-    <rect x="42" y="474" width="1116" height="4" fill="url(#accentLine)" opacity=".9"/>
-    <rect x="42" y="474" width="1116" height="4" fill="url(#accentLine)" class="scan"/>
+    <!-- Terminal accent -->
+    <rect x="785" y="299" width="345" height="2"
+          fill="url(#accent)"/>
+
+    <!-- Right vertical accent -->
+    <rect x="1150" y="42" width="3" height="285"
+          rx="1.5" fill="url(#accent)"/>
+
+    <!-- Bottom accent -->
+    <rect x="66" y="363" width="1068" height="3"
+          rx="1.5" fill="url(#accent)"/>
+
+    <!-- Small decorative label -->
+    <text x="1125" y="345"
+          text-anchor="end"
+          font-family="monospace"
+          font-size="10"
+          letter-spacing="1"
+          fill="#64748B">
+      MMUNIM / 2027
+    </text>
+
   </g>
 </svg>

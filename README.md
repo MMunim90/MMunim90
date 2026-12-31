@@ -2,6 +2,6 @@
   <img
     src="./profile/assets/header.svg"
     width="100%"
-    alt="MD. Shahan Al Munim - Competitive Programmer and Software Developer"
+    alt="MD. Shahan Al Munim - Developer Profile"
   />
 </div>
