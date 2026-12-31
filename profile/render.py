@@ -647,25 +647,30 @@ def generate_connect(config):
     )
 
 
+
 # ==========================================
-# README GENERATOR
+# PREMIUM README GENERATOR
 # ==========================================
 
 def generate_readme(config):
 
-    username = config.get("username", "MMunim")
+    username = config.get("username", "MMunim90")
     display_name = config.get("display_name", username)
+    social_links = config.get("social_links", {})
 
-    cards = [
-    "02-about.svg",
-    "03-stack.svg",
-    "04-stats.svg",
-    "05-contributions.svg",
-    "06-github-stats.svg",
-    "06-projects.svg",
-    "07-journey.svg",
-    "08-connect.svg",
-]
+    sections = [
+        ("about-me", "About Me", "02-about.svg"),
+        ("technology-stack", "Tech Stack", "03-stack.svg"),
+        ("problem-solving", "Problem Solving", "04-stats.svg"),
+        ("competitive-programming", "Competitive Programming", "05-contributions.svg"),
+        ("github-statistics", "GitHub Statistics", "06-github-stats.svg"),
+        ("featured-projects", "Featured Projects", "06-projects.svg"),
+        ("learning-interests", "Learning & Interests", "07-journey.svg"),
+        ("connect-with-me", "Connect With Me", "08-connect.svg"),
+    ]
+
+    divider_path = PROFILE_DIR / "assets" / "divider.svg"
+    footer_path = PROFILE_DIR / "assets" / "footer.svg"
 
     readme = f"""<div align="center">
 
@@ -675,37 +680,93 @@ def generate_readme(config):
 
 </div>
 
-## 📊 GitHub Contribution Activity
-
 <div align="center">
 
-<img
-    src="https://github-readme-activity-graph.vercel.app/graph?username={username}&bg_color=0B1120&color=38BDF8&line=8B5CF6&point=22D3EE&area=true&hide_border=true"
-    width="100%"
-    alt="GitHub Contribution Activity Graph"
-/>
-
-</div>
-
-"""
-
-    for card in cards:
-        if (CARDS_DIR / card).exists():
-            readme += f"""
-<div align="center">
-  <img src="./profile/cards/{card}"
-       width="100%"
-       alt="{card.replace('.svg', '').replace('-', ' ').title()}"/>
-</div>
-
-"""
-
-    readme += f"""
-<div align="center">
-
-**Thanks for visiting my profile!**
+**Competitive Programmer | Problem Solver | Software Developer**
 
 [GitHub](https://github.com/{username})
+"""
+
+    portfolio = social_links.get("portfolio")
+
+    if portfolio:
+        readme += f" · [Portfolio]({portfolio})"
+
+    readme += """
+
+</div>
+
+---
+
+## Navigation
+
+<div align="center">
+
+"""
+
+    for anchor, label, _ in sections:
+        readme += f"[{label}](#{anchor}) · "
+
+    readme = readme.rstrip(" · ")
+
+    readme += """
+
+</div>
+
+"""
+
+    for index, (anchor, label, filename) in enumerate(sections):
+
+        card_path = CARDS_DIR / filename
+
+        if not card_path.exists():
+            continue
+
+        readme += f"""
+## {label}
+
+<div align="center">
+
+<img src="./profile/cards/{filename}"
+     width="100%"
+     alt="{escape(label)}"/>
+
+</div>
+
+"""
+
+        if index < len(sections) - 1 and divider_path.exists():
+            readme += """
+<div align="center">
+
+<img src="./profile/assets/divider.svg"
+     width="100%"
+     alt="Section divider"/>
+
+</div>
+
+"""
+
+    readme += """
+
+---
+
+<div align="center">
+
+### Thanks for visiting my GitHub profile!
+
+"""
+
+    if portfolio:
+        readme += f"[Visit My Portfolio]({portfolio}) · "
+
+    readme += f"""[Follow Me on GitHub](https://github.com/{username})
+
+<img src="./profile/assets/footer.svg"
+     width="100%"
+     alt="Profile footer"/>
+
+<sub>Built with passion, curiosity, and continuous learning.</sub>
 
 </div>
 """
@@ -713,6 +774,7 @@ def generate_readme(config):
     README_PATH.write_text(readme, encoding="utf-8")
 
     print("Generated: README.md")
+
 
 
 # ==========================================

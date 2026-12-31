@@ -1,0 +1,60 @@
+
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1100"
+     height="34"
+     viewBox="0 0 1100 34"
+     role="img"
+     aria-label="Animated cyan and violet section divider">
+
+    <defs>
+        <linearGradient id="divider-gradient"
+                        x1="0%" y1="0%"
+                        x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#22D3EE">
+                <animate attributeName="offset"
+                         values="-0.5;0.5;-0.5"
+                         dur="5s"
+                         repeatCount="indefinite"/>
+            </stop>
+
+            <stop offset="50%" stop-color="#8B5CF6">
+                <animate attributeName="offset"
+                         values="0;1;0"
+                         dur="5s"
+                         repeatCount="indefinite"/>
+            </stop>
+
+            <stop offset="100%" stop-color="#22D3EE"/>
+        </linearGradient>
+
+        <filter id="glow">
+            <feGaussianBlur stdDeviation="3"
+                            result="blur"/>
+            <feMerge>
+                <feMergeNode in="blur"/>
+                <feMergeNode in="SourceGraphic"/>
+            </feMerge>
+        </filter>
+    </defs>
+
+    <line x1="15" y1="17"
+          x2="1085" y2="17"
+          stroke="#253247"
+          stroke-width="1"/>
+
+    <line x1="15" y1="17"
+          x2="1085" y2="17"
+          stroke="url(#divider-gradient)"
+          stroke-width="2"
+          stroke-linecap="round"
+          filter="url(#glow)"/>
+
+    <circle cx="550" cy="17" r="4"
+            fill="#22D3EE">
+        <animate attributeName="r"
+                 values="3;5;3"
+                 dur="2s"
+                 repeatCount="indefinite"/>
+    </circle>
+
+</svg>
