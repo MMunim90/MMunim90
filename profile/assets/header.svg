@@ -1,0 +1,179 @@
+
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1200"
+     height="360"
+     viewBox="0 0 1200 360"
+     role="img"
+     aria-labelledby="title description">
+
+  <title id="title">MD. Shahan Al Munim - GitHub Profile</title>
+  <desc id="description">
+    Competitive Programmer, Problem Solver and Software Developer
+    with more than 600 programming problems solved.
+  </desc>
+
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#080B14"/>
+      <stop offset="55%" stop-color="#11152A"/>
+      <stop offset="100%" stop-color="#17102B"/>
+    </linearGradient>
+
+    <linearGradient id="nameGradient" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="50%" stop-color="#818CF8"/>
+      <stop offset="100%" stop-color="#C084FC"/>
+    </linearGradient>
+
+    <linearGradient id="accentGradient" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#22D3EE"/>
+      <stop offset="100%" stop-color="#8B5CF6"/>
+    </linearGradient>
+
+    <radialGradient id="glow">
+      <stop offset="0%" stop-color="#2563EB" stop-opacity=".30"/>
+      <stop offset="100%" stop-color="#2563EB" stop-opacity="0"/>
+    </radialGradient>
+
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32"
+            fill="none"
+            stroke="#94A3B8"
+            stroke-opacity=".07"
+            stroke-width="1"/>
+    </pattern>
+
+    <filter id="blur">
+      <feGaussianBlur stdDeviation="35"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="360" rx="20" fill="url(#background)"/>
+  <rect width="1200" height="360" rx="20" fill="url(#grid)"/>
+
+  <!-- Ambient lighting -->
+  <ellipse cx="1050" cy="70" rx="230" ry="180"
+           fill="url(#glow)" filter="url(#blur)"/>
+
+  <ellipse cx="100" cy="330" rx="220" ry="130"
+           fill="#7C3AED" opacity=".12" filter="url(#blur)"/>
+
+  <!-- Decorative circles -->
+  <circle cx="1050" cy="115" r="90"
+          fill="none" stroke="#38BDF8"
+          stroke-opacity=".12" stroke-width="1"/>
+
+  <circle cx="1050" cy="115" r="65"
+          fill="none" stroke="#8B5CF6"
+          stroke-opacity=".16" stroke-width="1"/>
+
+  <circle cx="1050" cy="115" r="38"
+          fill="#38BDF8" fill-opacity=".04"/>
+
+  <!-- Code decoration -->
+  <g font-family="monospace"
+     font-size="22"
+     fill="#38BDF8"
+     opacity=".20">
+
+    <text x="925" y="80">&lt;/&gt;</text>
+    <text x="1080" y="180">{ }</text>
+    <text x="940" y="245">01</text>
+    <text x="1090" y="285">0101</text>
+  </g>
+
+  <!-- Small decorative dots -->
+  <g fill="#38BDF8">
+    <circle cx="900" cy="60" r="3" opacity=".8"/>
+    <circle cx="1150" cy="75" r="4" opacity=".5"/>
+    <circle cx="1120" cy="225" r="3" opacity=".7"/>
+    <circle cx="980" cy="285" r="2" opacity=".6"/>
+    <circle cx="860" cy="260" r="3" opacity=".5"/>
+  </g>
+
+  <!-- Top label -->
+  <rect x="70" y="43" width="205" height="30"
+        rx="15"
+        fill="#1E293B"
+        stroke="#334155"
+        stroke-width="1"/>
+
+  <circle cx="88" cy="58" r="4" fill="#22C55E"/>
+
+  <text x="103" y="63"
+        font-family="Arial, Helvetica, sans-serif"
+        font-size="12"
+        font-weight="600"
+        letter-spacing="1.5"
+        fill="#CBD5E1">
+    DEVELOPER PROFILE
+  </text>
+
+  <!-- Greeting -->
+  <text x="72" y="116"
+        font-family="Arial, Helvetica, sans-serif"
+        font-size="19"
+        fill="#94A3B8">
+    Hello, I'm
+  </text>
+
+  <!-- Main name -->
+  <text x="68" y="174"
+        font-family="Arial, Helvetica, sans-serif"
+        font-size="46"
+        font-weight="800"
+        letter-spacing="-1.5"
+        fill="url(#nameGradient)">
+    MD. Shahan Al Munim
+  </text>
+
+  <!-- Role -->
+  <text x="72" y="215"
+        font-family="Arial, Helvetica, sans-serif"
+        font-size="18"
+        font-weight="600"
+        letter-spacing=".4"
+        fill="#E2E8F0">
+    Competitive Programmer
+    <tspan fill="#64748B"> | </tspan>
+    Problem Solver
+    <tspan fill="#64748B"> | </tspan>
+    Developer
+  </text>
+
+  <!-- Tagline -->
+  <text x="72" y="252"
+        font-family="Arial, Helvetica, sans-serif"
+        font-size="15"
+        fill="#94A3B8">
+    Solving problems, building software, and exploring AI.
+  </text>
+
+  <!-- Bottom divider -->
+  <rect x="72" y="282" width="1056" height="1"
+        fill="#334155" opacity=".7"/>
+
+  <!-- Bottom information -->
+  <g font-family="Arial, Helvetica, sans-serif"
+     font-size="13"
+     fill="#CBD5E1">
+
+    <circle cx="80" cy="318" r="4" fill="#38BDF8"/>
+    <text x="94" y="323">CSE Student</text>
+
+    <circle cx="250" cy="318" r="4" fill="#8B5CF6"/>
+    <text x="264" y="323">Bangladesh</text>
+
+    <circle cx="430" cy="318" r="4" fill="#22C55E"/>
+    <text x="444" y="323">600+ Problems Solved</text>
+  </g>
+
+  <!-- Right-side accent -->
+  <rect x="1125" y="40" width="3" height="280"
+        rx="2" fill="url(#accentGradient)" opacity=".8"/>
+
+  <rect x="70" y="347" width="1060" height="3"
+        rx="2" fill="url(#accentGradient)" opacity=".9"/>
+
+</svg>

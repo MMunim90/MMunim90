@@ -1,0 +1,170 @@
+
+{
+  "username": "MMunim",
+  "display_name": "MD. Shahan Al Munim",
+  "location": "Bangladesh",
+
+  "headline": "Competitive Programmer | Problem Solver | Software Developer",
+  "tagline": "Solving problems, building software, and exploring the future of AI.",
+  "status": "Always learning, solving problems, and building.",
+
+  "about": [
+    "I am a Computer Science and Engineering student at World University of Bangladesh.",
+    "I enjoy competitive programming, problem solving, and developing modern software applications.",
+    "I have solved 600+ programming problems across different competitive programming platforms.",
+    "I continuously improve my skills in Data Structures, Algorithms, and software development.",
+    "Currently exploring Artificial Intelligence, Machine Learning, and Generative AI."
+  ],
+
+  "interests": [
+    "Competitive Programming",
+    "Data Structures and Algorithms",
+    "Problem Solving",
+    "Full Stack Development",
+    "Artificial Intelligence",
+    "Machine Learning",
+    "Generative AI"
+  ],
+
+  "social_links": {
+    "github": "https://github.com/MMunim",
+    "linkedin": "https://www.linkedin.com/in/m-munim/",
+    "portfolio": "https://mmunim.netlify.app",
+    "youtube": "https://www.youtube.com/@learnlogicwithmunim",
+    "x": "https://x.com/__munim__",
+    "discord": "https://discord.gg/eKX8akK3r",
+    "sololearn": "https://www.sololearn.com/en/profile/29786474",
+    "stackoverflow": "https://stackoverflow.com/users/29070864/munim",
+    "kaggle": "https://www.kaggle.com/munim9",
+    "slideshare": "https://www.slideshare.net/0323643802"
+  },
+
+  "competitive_programming": {
+    "problems_solved": "600+",
+    "platforms": [
+      {
+        "name": "Codeforces",
+        "username": "MMunim",
+        "url": "https://codeforces.com/profile/MMunim"
+      },
+      {
+        "name": "LeetCode",
+        "username": "_mmunim_",
+        "url": "https://leetcode.com/u/_mmunim_/"
+      },
+      {
+        "name": "HackerRank",
+        "username": "MMunim",
+        "url": "https://www.hackerrank.com/profile/MMunim"
+      },
+      {
+        "name": "CodeChef",
+        "username": "mrpoker",
+        "url": "https://www.codechef.com/users/mrpoker"
+      },
+      {
+        "name": "Beecrowd",
+        "username": "1013768",
+        "url": "https://judge.beecrowd.com/en/profile/1013768"
+      },
+      {
+        "name": "GeeksforGeeks",
+        "username": "mmunim",
+        "url": "https://auth.geeksforgeeks.org/user/mmunim"
+      },
+      {
+        "name": "TopCoder",
+        "username": "mmunim",
+        "url": "https://www.topcoder.com/members/mmunim"
+      },
+      {
+        "name": "VJudge",
+        "username": "MMunim",
+        "url": "https://vjudge.net/user/MMunim"
+      },
+      {
+        "name": "Dimik OJ",
+        "username": "yoqn",
+        "url": "https://dimikoj.com/profile/yoqn"
+      }
+    ]
+  },
+
+  "skills": {
+    "languages": [
+      "C",
+      "C++",
+      "Python",
+      "JavaScript",
+      "TypeScript",
+      "Java",
+      "SQL"
+    ],
+
+    "frontend": [
+      "HTML",
+      "CSS",
+      "React",
+      "Next.js",
+      "Tailwind CSS"
+    ],
+
+    "backend": [
+      "Node.js",
+      "Express.js",
+      "FastAPI",
+      "Firebase"
+    ],
+
+    "databases": [
+      "MongoDB",
+      "PostgreSQL",
+      "MySQL"
+    ],
+
+    "tools": [
+      "Git",
+      "GitHub",
+      "VS Code",
+      "Linux",
+      "Figma",
+      "Arduino",
+      "Unity",
+      "Photoshop"
+    ]
+  },
+
+  "learning": [
+    "Artificial Intelligence",
+    "Machine Learning",
+    "Generative AI",
+    "System Design"
+  ],
+
+  "youtube": {
+    "channel_name": "Learn Logic with Munim",
+    "url": "https://www.youtube.com/@learnlogicwithmunim",
+    "description": "Bangla programming tutorials, problem solving, and practical coding."
+  },
+
+  "github_stats": {
+    "enabled": true,
+    "stats_username": "MMunim",
+    "theme": "radical",
+    "show_top_languages": true,
+    "show_streak": true,
+    "show_activity_graph": true
+  },
+
+  "theme": {
+    "mode": "dark",
+    "background": "#080B14",
+    "surface": "#111827",
+    "primary": "#38BDF8",
+    "secondary": "#8B5CF6",
+    "accent": "#22D3EE",
+    "text": "#E5E7EB",
+    "muted": "#94A3B8",
+    "border": "#253247"
+  }
+}
