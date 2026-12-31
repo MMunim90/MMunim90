@@ -1,0 +1,266 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+    width="1100"
+    height="292"
+    viewBox="0 0 1100 292"
+    role="img"
+    aria-label="LET&#x27;S CONNECT">
+
+    <defs>
+        <linearGradient id="card-bg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#111827"/>
+            <stop offset="100%" stop-color="#0B1120"/>
+        </linearGradient>
+
+        <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#22D3EE"/>
+            <stop offset="100%" stop-color="#8B5CF6"/>
+        </linearGradient>
+    </defs>
+
+    <rect width="1100" height="292" rx="16"
+          fill="url(#card-bg)" stroke="#253247"/>
+
+    <rect x="0" y="0" width="5" height="292"
+          rx="2" fill="url(#accent)"/>
+
+    <text x="38" y="48"
+          font-family="Arial, sans-serif"
+          font-size="23"
+          font-weight="700"
+          fill="#E5E7EB">
+        LET&#x27;S CONNECT
+    </text>
+
+    
+        <a href="https://github.com/MMunim">
+            <rect x="40" y="68"
+                  width="320" height="34"
+                  rx="8" fill="#172338"
+                  stroke="#334155"/>
+
+            <text x="55" y="90"
+                  font-family="Arial, sans-serif"
+                  font-size="14"
+                  font-weight="600"
+                  fill="#67E8F9">
+                Github
+            </text>
+
+            <text x="340" y="90"
+                  text-anchor="end"
+                  font-family="Arial, sans-serif"
+                  font-size="12"
+                  fill="#94A3B8">
+                ↗
+            </text>
+        </a>
+        
+        <a href="https://www.linkedin.com/in/m-munim/">
+            <rect x="390" y="68"
+                  width="320" height="34"
+                  rx="8" fill="#172338"
+                  stroke="#334155"/>
+
+            <text x="405" y="90"
+                  font-family="Arial, sans-serif"
+                  font-size="14"
+                  font-weight="600"
+                  fill="#67E8F9">
+                Linkedin
+            </text>
+
+            <text x="690" y="90"
+                  text-anchor="end"
+                  font-family="Arial, sans-serif"
+                  font-size="12"
+                  fill="#94A3B8">
+                ↗
+            </text>
+        </a>
+        
+        <a href="https://mmunim.netlify.app">
+            <rect x="740" y="68"
+                  width="320" height="34"
+                  rx="8" fill="#172338"
+                  stroke="#334155"/>
+
+            <text x="755" y="90"
+                  font-family="Arial, sans-serif"
+                  font-size="14"
+                  font-weight="600"
+                  fill="#67E8F9">
+                Portfolio
+            </text>
+
+            <text x="1040" y="90"
+                  text-anchor="end"
+                  font-family="Arial, sans-serif"
+                  font-size="12"
+                  fill="#94A3B8">
+                ↗
+            </text>
+        </a>
+        
+        <a href="https://www.youtube.com/@learnlogicwithmunim">
+            <rect x="40" y="116"
+                  width="320" height="34"
+                  rx="8" fill="#172338"
+                  stroke="#334155"/>
+
+            <text x="55" y="138"
+                  font-family="Arial, sans-serif"
+                  font-size="14"
+                  font-weight="600"
+                  fill="#67E8F9">
+                Youtube
+            </text>
+
+            <text x="340" y="138"
+                  text-anchor="end"
+                  font-family="Arial, sans-serif"
+                  font-size="12"
+                  fill="#94A3B8">
+                ↗
+            </text>
+        </a>
+        
+        <a href="https://x.com/__munim__">
+            <rect x="390" y="116"
+                  width="320" height="34"
+                  rx="8" fill="#172338"
+                  stroke="#334155"/>
+
+            <text x="405" y="138"
+                  font-family="Arial, sans-serif"
+                  font-size="14"
+                  font-weight="600"
+                  fill="#67E8F9">
+                X
+            </text>
+
+            <text x="690" y="138"
+                  text-anchor="end"
+                  font-family="Arial, sans-serif"
+                  font-size="12"
+                  fill="#94A3B8">
+                ↗
+            </text>
+        </a>
+        
+        <a href="https://discord.gg/eKX8akK3r">
+            <rect x="740" y="116"
+                  width="320" height="34"
+                  rx="8" fill="#172338"
+                  stroke="#334155"/>
+
+            <text x="755" y="138"
+                  font-family="Arial, sans-serif"
+                  font-size="14"
+                  font-weight="600"
+                  fill="#67E8F9">
+                Discord
+            </text>
+
+            <text x="1040" y="138"
+                  text-anchor="end"
+                  font-family="Arial, sans-serif"
+                  font-size="12"
+                  fill="#94A3B8">
+                ↗
+            </text>
+        </a>
+        
+        <a href="https://www.sololearn.com/en/profile/29786474">
+            <rect x="40" y="164"
+                  width="320" height="34"
+                  rx="8" fill="#172338"
+                  stroke="#334155"/>
+
+            <text x="55" y="186"
+                  font-family="Arial, sans-serif"
+                  font-size="14"
+                  font-weight="600"
+                  fill="#67E8F9">
+                Sololearn
+            </text>
+
+            <text x="340" y="186"
+                  text-anchor="end"
+                  font-family="Arial, sans-serif"
+                  font-size="12"
+                  fill="#94A3B8">
+                ↗
+            </text>
+        </a>
+        
+        <a href="https://stackoverflow.com/users/29070864/munim">
+            <rect x="390" y="164"
+                  width="320" height="34"
+                  rx="8" fill="#172338"
+                  stroke="#334155"/>
+
+            <text x="405" y="186"
+                  font-family="Arial, sans-serif"
+                  font-size="14"
+                  font-weight="600"
+                  fill="#67E8F9">
+                Stackoverflow
+            </text>
+
+            <text x="690" y="186"
+                  text-anchor="end"
+                  font-family="Arial, sans-serif"
+                  font-size="12"
+                  fill="#94A3B8">
+                ↗
+            </text>
+        </a>
+        
+        <a href="https://www.kaggle.com/munim9">
+            <rect x="740" y="164"
+                  width="320" height="34"
+                  rx="8" fill="#172338"
+                  stroke="#334155"/>
+
+            <text x="755" y="186"
+                  font-family="Arial, sans-serif"
+                  font-size="14"
+                  font-weight="600"
+                  fill="#67E8F9">
+                Kaggle
+            </text>
+
+            <text x="1040" y="186"
+                  text-anchor="end"
+                  font-family="Arial, sans-serif"
+                  font-size="12"
+                  fill="#94A3B8">
+                ↗
+            </text>
+        </a>
+        
+        <a href="https://www.slideshare.net/0323643802">
+            <rect x="40" y="212"
+                  width="320" height="34"
+                  rx="8" fill="#172338"
+                  stroke="#334155"/>
+
+            <text x="55" y="234"
+                  font-family="Arial, sans-serif"
+                  font-size="14"
+                  font-weight="600"
+                  fill="#67E8F9">
+                Slideshare
+            </text>
+
+            <text x="340" y="234"
+                  text-anchor="end"
+                  font-family="Arial, sans-serif"
+                  font-size="12"
+                  fill="#94A3B8">
+                ↗
+            </text>
+        </a>
+        
+
+    </svg>

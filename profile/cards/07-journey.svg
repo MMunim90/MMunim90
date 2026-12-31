@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+    width="1100"
+    height="268"
+    viewBox="0 0 1100 268"
+    role="img"
+    aria-label="LEARNING &amp; INTERESTS">
+
+    <defs>
+        <linearGradient id="card-bg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#111827"/>
+            <stop offset="100%" stop-color="#0B1120"/>
+        </linearGradient>
+
+        <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#22D3EE"/>
+            <stop offset="100%" stop-color="#8B5CF6"/>
+        </linearGradient>
+    </defs>
+
+    <rect width="1100" height="268" rx="16"
+          fill="url(#card-bg)" stroke="#253247"/>
+
+    <rect x="0" y="0" width="5" height="268"
+          rx="2" fill="url(#accent)"/>
+
+    <text x="38" y="48"
+          font-family="Arial, sans-serif"
+          font-size="23"
+          font-weight="700"
+          fill="#E5E7EB">
+        LEARNING &amp; INTERESTS
+    </text>
+
+    
+        <circle cx="45" cy="90" r="4"
+                fill="#22D3EE"/>
+
+        <text x="62" y="95"
+              font-family="Arial, sans-serif"
+              font-size="15"
+              fill="#CBD5E1">
+            Artificial Intelligence
+        </text>
+        
+        <circle cx="555" cy="90" r="4"
+                fill="#22D3EE"/>
+
+        <text x="572" y="95"
+              font-family="Arial, sans-serif"
+              font-size="15"
+              fill="#CBD5E1">
+            Machine Learning
+        </text>
+        
+        <circle cx="45" cy="132" r="4"
+                fill="#22D3EE"/>
+
+        <text x="62" y="137"
+              font-family="Arial, sans-serif"
+              font-size="15"
+              fill="#CBD5E1">
+            Generative AI
+        </text>
+        
+        <circle cx="555" cy="132" r="4"
+                fill="#22D3EE"/>
+
+        <text x="572" y="137"
+              font-family="Arial, sans-serif"
+              font-size="15"
+              fill="#CBD5E1">
+            System Design
+        </text>
+        
+        <circle cx="45" cy="174" r="4"
+                fill="#22D3EE"/>
+
+        <text x="62" y="179"
+              font-family="Arial, sans-serif"
+              font-size="15"
+              fill="#CBD5E1">
+            Competitive Programming
+        </text>
+        
+        <circle cx="555" cy="174" r="4"
+                fill="#22D3EE"/>
+
+        <text x="572" y="179"
+              font-family="Arial, sans-serif"
+              font-size="15"
+              fill="#CBD5E1">
+            Data Structures and Algorithms
+        </text>
+        
+        <circle cx="45" cy="216" r="4"
+                fill="#22D3EE"/>
+
+        <text x="62" y="221"
+              font-family="Arial, sans-serif"
+              font-size="15"
+              fill="#CBD5E1">
+            Problem Solving
+        </text>
+        
+        <circle cx="555" cy="216" r="4"
+                fill="#22D3EE"/>
+
+        <text x="572" y="221"
+              font-family="Arial, sans-serif"
+              font-size="15"
+              fill="#CBD5E1">
+            Full Stack Development
+        </text>
+        
+
+    </svg>

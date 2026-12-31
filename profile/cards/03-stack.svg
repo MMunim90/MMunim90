@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+    width="1100"
+    height="283"
+    viewBox="0 0 1100 283"
+    role="img"
+    aria-label="TECHNOLOGY STACK">
+
+    <defs>
+        <linearGradient id="card-bg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#111827"/>
+            <stop offset="100%" stop-color="#0B1120"/>
+        </linearGradient>
+
+        <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#22D3EE"/>
+            <stop offset="100%" stop-color="#8B5CF6"/>
+        </linearGradient>
+    </defs>
+
+    <rect width="1100" height="283" rx="16"
+          fill="url(#card-bg)" stroke="#253247"/>
+
+    <rect x="0" y="0" width="5" height="283"
+          rx="2" fill="url(#accent)"/>
+
+    <text x="38" y="48"
+          font-family="Arial, sans-serif"
+          font-size="23"
+          font-weight="700"
+          fill="#E5E7EB">
+        TECHNOLOGY STACK
+    </text>
+
+    
+        <text x="40" y="88"
+              font-family="Arial, sans-serif"
+              font-size="15"
+              font-weight="700"
+              fill="#67E8F9">
+            Languages
+        </text>
+        
+        <text x="190" y="88"
+              font-family="Arial, sans-serif"
+              font-size="15"
+              fill="#CBD5E1">
+            C  •  C++  •  Python  •  JavaScript  •  TypeScript  •  Java  •  SQL
+        </text>
+        
+        <text x="40" y="123"
+              font-family="Arial, sans-serif"
+              font-size="15"
+              font-weight="700"
+              fill="#67E8F9">
+            Frontend
+        </text>
+        
+        <text x="190" y="123"
+              font-family="Arial, sans-serif"
+              font-size="15"
+              fill="#CBD5E1">
+            HTML  •  CSS  •  React  •  Next.js  •  Tailwind CSS
+        </text>
+        
+        <text x="40" y="158"
+              font-family="Arial, sans-serif"
+              font-size="15"
+              font-weight="700"
+              fill="#67E8F9">
+            Backend
+        </text>
+        
+        <text x="190" y="158"
+              font-family="Arial, sans-serif"
+              font-size="15"
+              fill="#CBD5E1">
+            Node.js  •  Express.js  •  FastAPI  •  Firebase
+        </text>
+        
+        <text x="40" y="193"
+              font-family="Arial, sans-serif"
+              font-size="15"
+              font-weight="700"
+              fill="#67E8F9">
+            Databases
+        </text>
+        
+        <text x="190" y="193"
+              font-family="Arial, sans-serif"
+              font-size="15"
+              fill="#CBD5E1">
+            MongoDB  •  PostgreSQL  •  MySQL
+        </text>
+        
+        <text x="40" y="228"
+              font-family="Arial, sans-serif"
+              font-size="15"
+              font-weight="700"
+              fill="#67E8F9">
+            Tools
+        </text>
+        
+        <text x="190" y="228"
+              font-family="Arial, sans-serif"
+              font-size="15"
+              fill="#CBD5E1">
+            Git  •  GitHub  •  VS Code  •  Linux  •  Figma  •  Arduino  •  Unity  •  Photoshop
+        </text>
+        
+
+    </svg>

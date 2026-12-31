@@ -1,0 +1,87 @@
+{
+    "username": "MMunim90",
+    "name": "MD. SHAHAN AL MUNIM",
+    "avatar_url": "https://avatars.githubusercontent.com/u/128819931?v=4",
+    "profile_url": "https://github.com/MMunim90",
+    "bio": "🚀 Programmer | Problem solver | CS Background | Developer 💻 | 💬 Let’s connect and create something amazing together!",
+    "location": "Dhaka, Bangladesh",
+    "public_repositories": 187,
+    "followers": 10,
+    "following": 10,
+    "repository_statistics": {
+        "total_public_repositories": 187,
+        "total_stars": 33,
+        "total_forks": 0,
+        "languages": {
+            "PLpgSQL": 1,
+            "Python": 21,
+            "JavaScript": 83,
+            "HTML": 43,
+            "TypeScript": 8,
+            "Jupyter Notebook": 1,
+            "C": 13,
+            "C++": 8,
+            "Astro": 1,
+            "Assembly": 2,
+            "CSS": 1,
+            "Java": 1
+        },
+        "recent_repositories": [
+            {
+                "name": "SQL-Database-Revision",
+                "description": null,
+                "url": "https://github.com/MMunim90/SQL-Database-Revision",
+                "language": "PLpgSQL",
+                "stars": 0,
+                "forks": 0,
+                "updated_at": "2026-12-30T18:40:29Z"
+            },
+            {
+                "name": "DACP-Backend",
+                "description": "Live Link",
+                "url": "https://github.com/MMunim90/DACP-Backend",
+                "language": "Python",
+                "stars": 0,
+                "forks": 0,
+                "updated_at": "2026-12-13T16:36:04Z"
+            },
+            {
+                "name": "Developer-Assessment-and-Coding-Platform",
+                "description": "Live Link",
+                "url": "https://github.com/MMunim90/Developer-Assessment-and-Coding-Platform",
+                "language": "JavaScript",
+                "stars": 0,
+                "forks": 0,
+                "updated_at": "2026-12-13T15:55:50Z"
+            },
+            {
+                "name": "Angular-Note-App",
+                "description": null,
+                "url": "https://github.com/MMunim90/Angular-Note-App",
+                "language": "HTML",
+                "stars": 0,
+                "forks": 0,
+                "updated_at": "2026-12-09T05:59:40Z"
+            },
+            {
+                "name": "EventHive",
+                "description": "EventHive is a backend-powered event and ticket booking platform. Live Link",
+                "url": "https://github.com/MMunim90/EventHive",
+                "language": "TypeScript",
+                "stars": 0,
+                "forks": 0,
+                "updated_at": "2026-12-06T10:50:18Z"
+            },
+            {
+                "name": "Colab-Notebooks",
+                "description": null,
+                "url": "https://github.com/MMunim90/Colab-Notebooks",
+                "language": "Jupyter Notebook",
+                "stars": 0,
+                "forks": 0,
+                "updated_at": "2026-11-26T05:24:32Z"
+            }
+        ]
+    },
+    "last_updated": "2026-12-31T18:24:39.211414+00:00"
+}

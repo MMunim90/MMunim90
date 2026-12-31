@@ -1,0 +1,234 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+    width="1100"
+    height="226"
+    viewBox="0 0 1100 226"
+    role="img"
+    aria-label="COMPETITIVE PROGRAMMING PROFILES">
+
+    <defs>
+        <linearGradient id="card-bg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#111827"/>
+            <stop offset="100%" stop-color="#0B1120"/>
+        </linearGradient>
+
+        <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#22D3EE"/>
+            <stop offset="100%" stop-color="#8B5CF6"/>
+        </linearGradient>
+    </defs>
+
+    <rect width="1100" height="226" rx="16"
+          fill="url(#card-bg)" stroke="#253247"/>
+
+    <rect x="0" y="0" width="5" height="226"
+          rx="2" fill="url(#accent)"/>
+
+    <text x="38" y="48"
+          font-family="Arial, sans-serif"
+          font-size="23"
+          font-weight="700"
+          fill="#E5E7EB">
+        COMPETITIVE PROGRAMMING PROFILES
+    </text>
+
+    
+        <a href="https://codeforces.com/profile/MMunim">
+            <rect x="40" y="62"
+                  width="320" height="32"
+                  rx="7" fill="#172338"
+                  stroke="#334155"/>
+
+            <text x="54" y="82"
+                  font-family="Arial, sans-serif"
+                  font-size="13" font-weight="700"
+                  fill="#67E8F9">
+                Codeforces
+            </text>
+
+            <text x="345" y="82"
+                  text-anchor="end"
+                  font-family="Arial, sans-serif"
+                  font-size="11"
+                  fill="#94A3B8">
+                MMunim
+            </text>
+        </a>
+        
+        <a href="https://leetcode.com/u/_mmunim_/">
+            <rect x="390" y="62"
+                  width="320" height="32"
+                  rx="7" fill="#172338"
+                  stroke="#334155"/>
+
+            <text x="404" y="82"
+                  font-family="Arial, sans-serif"
+                  font-size="13" font-weight="700"
+                  fill="#67E8F9">
+                LeetCode
+            </text>
+
+            <text x="695" y="82"
+                  text-anchor="end"
+                  font-family="Arial, sans-serif"
+                  font-size="11"
+                  fill="#94A3B8">
+                _mmunim_
+            </text>
+        </a>
+        
+        <a href="https://www.hackerrank.com/profile/MMunim">
+            <rect x="740" y="62"
+                  width="320" height="32"
+                  rx="7" fill="#172338"
+                  stroke="#334155"/>
+
+            <text x="754" y="82"
+                  font-family="Arial, sans-serif"
+                  font-size="13" font-weight="700"
+                  fill="#67E8F9">
+                HackerRank
+            </text>
+
+            <text x="1045" y="82"
+                  text-anchor="end"
+                  font-family="Arial, sans-serif"
+                  font-size="11"
+                  fill="#94A3B8">
+                MMunim
+            </text>
+        </a>
+        
+        <a href="https://www.codechef.com/users/mrpoker">
+            <rect x="40" y="104"
+                  width="320" height="32"
+                  rx="7" fill="#172338"
+                  stroke="#334155"/>
+
+            <text x="54" y="124"
+                  font-family="Arial, sans-serif"
+                  font-size="13" font-weight="700"
+                  fill="#67E8F9">
+                CodeChef
+            </text>
+
+            <text x="345" y="124"
+                  text-anchor="end"
+                  font-family="Arial, sans-serif"
+                  font-size="11"
+                  fill="#94A3B8">
+                mrpoker
+            </text>
+        </a>
+        
+        <a href="https://judge.beecrowd.com/en/profile/1013768">
+            <rect x="390" y="104"
+                  width="320" height="32"
+                  rx="7" fill="#172338"
+                  stroke="#334155"/>
+
+            <text x="404" y="124"
+                  font-family="Arial, sans-serif"
+                  font-size="13" font-weight="700"
+                  fill="#67E8F9">
+                Beecrowd
+            </text>
+
+            <text x="695" y="124"
+                  text-anchor="end"
+                  font-family="Arial, sans-serif"
+                  font-size="11"
+                  fill="#94A3B8">
+                1013768
+            </text>
+        </a>
+        
+        <a href="https://auth.geeksforgeeks.org/user/mmunim">
+            <rect x="740" y="104"
+                  width="320" height="32"
+                  rx="7" fill="#172338"
+                  stroke="#334155"/>
+
+            <text x="754" y="124"
+                  font-family="Arial, sans-serif"
+                  font-size="13" font-weight="700"
+                  fill="#67E8F9">
+                GeeksforGeeks
+            </text>
+
+            <text x="1045" y="124"
+                  text-anchor="end"
+                  font-family="Arial, sans-serif"
+                  font-size="11"
+                  fill="#94A3B8">
+                mmunim
+            </text>
+        </a>
+        
+        <a href="https://www.topcoder.com/members/mmunim">
+            <rect x="40" y="146"
+                  width="320" height="32"
+                  rx="7" fill="#172338"
+                  stroke="#334155"/>
+
+            <text x="54" y="166"
+                  font-family="Arial, sans-serif"
+                  font-size="13" font-weight="700"
+                  fill="#67E8F9">
+                TopCoder
+            </text>
+
+            <text x="345" y="166"
+                  text-anchor="end"
+                  font-family="Arial, sans-serif"
+                  font-size="11"
+                  fill="#94A3B8">
+                mmunim
+            </text>
+        </a>
+        
+        <a href="https://vjudge.net/user/MMunim">
+            <rect x="390" y="146"
+                  width="320" height="32"
+                  rx="7" fill="#172338"
+                  stroke="#334155"/>
+
+            <text x="404" y="166"
+                  font-family="Arial, sans-serif"
+                  font-size="13" font-weight="700"
+                  fill="#67E8F9">
+                VJudge
+            </text>
+
+            <text x="695" y="166"
+                  text-anchor="end"
+                  font-family="Arial, sans-serif"
+                  font-size="11"
+                  fill="#94A3B8">
+                MMunim
+            </text>
+        </a>
+        
+        <a href="https://dimikoj.com/profile/yoqn">
+            <rect x="740" y="146"
+                  width="320" height="32"
+                  rx="7" fill="#172338"
+                  stroke="#334155"/>
+
+            <text x="754" y="166"
+                  font-family="Arial, sans-serif"
+                  font-size="13" font-weight="700"
+                  fill="#67E8F9">
+                Dimik OJ
+            </text>
+
+            <text x="1045" y="166"
+                  text-anchor="end"
+                  font-family="Arial, sans-serif"
+                  font-size="11"
+                  fill="#94A3B8">
+                yoqn
+            </text>
+        </a>
+        
+
+    </svg>

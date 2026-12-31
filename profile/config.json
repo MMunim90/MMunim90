@@ -1,6 +1,5 @@
-
 {
-  "username": "MMunim",
+  "username": "MMunim90",
   "display_name": "MD. Shahan Al Munim",
   "location": "Bangladesh",
 
@@ -101,26 +100,11 @@
       "SQL"
     ],
 
-    "frontend": [
-      "HTML",
-      "CSS",
-      "React",
-      "Next.js",
-      "Tailwind CSS"
-    ],
+    "frontend": ["HTML", "CSS", "React", "Next.js", "Tailwind CSS"],
 
-    "backend": [
-      "Node.js",
-      "Express.js",
-      "FastAPI",
-      "Firebase"
-    ],
+    "backend": ["Node.js", "Express.js", "FastAPI", "Firebase"],
 
-    "databases": [
-      "MongoDB",
-      "PostgreSQL",
-      "MySQL"
-    ],
+    "databases": ["MongoDB", "PostgreSQL", "MySQL"],
 
     "tools": [
       "Git",
@@ -149,7 +133,7 @@
 
   "github_stats": {
     "enabled": true,
-    "stats_username": "MMunim",
+    "stats_username": "MMunim90",
     "theme": "radical",
     "show_top_languages": true,
     "show_streak": true,

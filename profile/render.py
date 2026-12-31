@@ -1,0 +1,651 @@
+
+from pathlib import Path
+import json
+from html import escape
+
+
+# ==========================================
+# PATH CONFIGURATION
+# ==========================================
+
+ROOT = Path(__file__).resolve().parent.parent
+PROFILE_DIR = ROOT / "profile"
+CONFIG_PATH = PROFILE_DIR / "config.json"
+CARDS_DIR = PROFILE_DIR / "cards"
+README_PATH = ROOT / "README.md"
+
+CARDS_DIR.mkdir(parents=True, exist_ok=True)
+
+
+# ==========================================
+# LOAD CONFIGURATION
+# ==========================================
+
+def load_config():
+    if not CONFIG_PATH.exists():
+        raise FileNotFoundError("config.json was not found!")
+
+    with open(CONFIG_PATH, "r", encoding="utf-8") as file:
+        return json.load(file)
+    
+    
+# ==========================================
+# LOAD LIVE GITHUB DATA
+# ==========================================
+
+GITHUB_DATA_PATH = PROFILE_DIR / "data" / "github.json"
+
+
+def load_github_data():
+    if not GITHUB_DATA_PATH.exists():
+        print("Warning: github.json not found. Live GitHub cards will be skipped.")
+        return {}
+
+    with open(GITHUB_DATA_PATH, "r", encoding="utf-8") as file:
+        return json.load(file)
+
+
+# ==========================================
+# SVG CARD GENERATOR
+# ==========================================
+
+def create_card(title, content, height=220):
+    return f"""<svg xmlns="http://www.w3.org/2000/svg"
+    width="1100"
+    height="{height}"
+    viewBox="0 0 1100 {height}"
+    role="img"
+    aria-label="{escape(title)}">
+
+    <defs>
+        <linearGradient id="card-bg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#111827"/>
+            <stop offset="100%" stop-color="#0B1120"/>
+        </linearGradient>
+
+        <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#22D3EE"/>
+            <stop offset="100%" stop-color="#8B5CF6"/>
+        </linearGradient>
+    </defs>
+
+    <rect width="1100" height="{height}" rx="16"
+          fill="url(#card-bg)" stroke="#253247"/>
+
+    <rect x="0" y="0" width="5" height="{height}"
+          rx="2" fill="url(#accent)"/>
+
+    <text x="38" y="48"
+          font-family="Arial, sans-serif"
+          font-size="23"
+          font-weight="700"
+          fill="#E5E7EB">
+        {escape(title)}
+    </text>
+
+    {content}
+
+    </svg>"""
+
+
+def save_card(filename, svg):
+    path = CARDS_DIR / filename
+    path.write_text(svg, encoding="utf-8")
+    print(f"Generated: {path.relative_to(ROOT)}")
+
+
+# ==========================================
+# ABOUT CARD
+# ==========================================
+
+def generate_about(config):
+    about = config.get("about", [])
+
+    content = ""
+
+    for index, paragraph in enumerate(about):
+        y = 90 + index * 29
+
+        content += f"""
+        <text x="40" y="{y}"
+              font-family="Arial, sans-serif"
+              font-size="15"
+              fill="#CBD5E1">
+            {escape(paragraph)}
+        </text>
+        """
+
+    height = max(160, 110 + len(about) * 29)
+
+    save_card(
+        "02-about.svg",
+        create_card("ABOUT ME", content, height)
+    )
+
+
+# ==========================================
+# TECH STACK CARD
+# ==========================================
+
+def generate_stack(config):
+    skills = config.get("skills", {})
+
+    content = ""
+    y = 88
+
+    for category, technologies in skills.items():
+
+        label = category.replace("_", " ").title()
+
+        content += f"""
+        <text x="40" y="{y}"
+              font-family="Arial, sans-serif"
+              font-size="15"
+              font-weight="700"
+              fill="#67E8F9">
+            {escape(label)}
+        </text>
+        """
+
+        tech_text = "  •  ".join(str(item) for item in technologies)
+
+        content += f"""
+        <text x="190" y="{y}"
+              font-family="Arial, sans-serif"
+              font-size="15"
+              fill="#CBD5E1">
+            {escape(tech_text)}
+        </text>
+        """
+
+        y += 35
+
+    save_card(
+        "03-stack.svg",
+        create_card("TECHNOLOGY STACK", content, max(190, y + 20))
+    )
+
+
+# ==========================================
+# GITHUB / PROBLEM SOLVING CARD
+# ==========================================
+
+def generate_stats(config):
+    cp = config.get("competitive_programming", {})
+
+    problems = cp.get("problems_solved", "600+")
+    platforms = cp.get("platforms", [])
+
+    content = f"""
+    <rect x="40" y="78" width="300" height="95"
+          rx="12" fill="#172338" stroke="#334155"/>
+
+    <text x="65" y="112"
+          font-family="Arial, sans-serif"
+          font-size="13" fill="#94A3B8">
+        TOTAL PROBLEMS SOLVED
+    </text>
+
+    <text x="65" y="151"
+          font-family="Arial, sans-serif"
+          font-size="32" font-weight="800"
+          fill="#67E8F9">
+        {escape(str(problems))}
+    </text>
+
+    <text x="390" y="102"
+          font-family="Arial, sans-serif"
+          font-size="15" font-weight="700"
+          fill="#C4B5FD">
+        Competitive Programming Platforms
+    </text>
+
+    <text x="390" y="133"
+          font-family="Arial, sans-serif"
+          font-size="14" fill="#CBD5E1">
+        {len(platforms)} platforms listed in your profile
+    </text>
+    """
+
+    save_card(
+        "04-stats.svg",
+        create_card("PROBLEM SOLVING", content, 210)
+    )
+    
+    
+# ==========================================
+# LIVE GITHUB STATISTICS CARD
+# ==========================================
+
+def generate_github_stats(github_data):
+
+    if not github_data:
+        return
+
+    repo_stats = github_data.get("repository_statistics", {})
+
+    stats = [
+        ("PUBLIC REPOSITORIES", github_data.get("public_repositories", 0)),
+        ("TOTAL STARS", repo_stats.get("total_stars", 0)),
+        ("TOTAL FORKS", repo_stats.get("total_forks", 0)),
+        ("FOLLOWERS", github_data.get("followers", 0))
+    ]
+
+    content = ""
+
+    for index, (label, value) in enumerate(stats):
+
+        x = 40 + index * 265
+
+        content += f"""
+        <rect x="{x}" y="82"
+              width="235" height="100"
+              rx="12"
+              fill="#172338"
+              stroke="#334155"/>
+
+        <text x="{x + 18}" y="119"
+              font-family="Arial, sans-serif"
+              font-size="12"
+              font-weight="700"
+              fill="#94A3B8">
+            {escape(label)}
+        </text>
+
+        <text x="{x + 18}" y="158"
+              font-family="Arial, sans-serif"
+              font-size="30"
+              font-weight="800"
+              fill="#67E8F9">
+            {escape(str(value))}
+        </text>
+        """
+
+    # Programming languages
+
+    languages = repo_stats.get("languages", {})
+    language_items = sorted(
+        languages.items(),
+        key=lambda item: item[1],
+        reverse=True
+    )[:6]
+
+    content += """
+    <text x="40" y="225"
+          font-family="Arial, sans-serif"
+          font-size="17"
+          font-weight="700"
+          fill="#C4B5FD">
+        Repository Languages
+    </text>
+    """
+
+    if language_items:
+
+        max_count = max(count for _, count in language_items)
+
+        for index, (language, count) in enumerate(language_items):
+
+            column = index % 3
+            row = index // 3
+
+            x = 40 + column * 350
+            y = 265 + row * 55
+
+            bar_width = max(8, (count / max_count) * 230)
+
+            content += f"""
+            <text x="{x}" y="{y}"
+                  font-family="Arial, sans-serif"
+                  font-size="13"
+                  fill="#CBD5E1">
+                {escape(language)}
+            </text>
+
+            <rect x="{x}" y="{y + 10}"
+                  width="250" height="9"
+                  rx="4"
+                  fill="#253247"/>
+
+            <rect x="{x}" y="{y + 10}"
+                  width="{bar_width:.2f}" height="9"
+                  rx="4"
+                  fill="url(#accent)"/>
+
+            <text x="{x + 265}" y="{y + 18}"
+                  font-family="Arial, sans-serif"
+                  font-size="11"
+                  fill="#94A3B8">
+                {count}
+            </text>
+            """
+
+    else:
+        content += """
+        <text x="40" y="270"
+              font-family="Arial, sans-serif"
+              font-size="14"
+              fill="#94A3B8">
+            No programming languages detected in public repositories yet.
+        </text>
+        """
+
+    save_card(
+        "06-github-stats.svg",
+        create_card("LIVE GITHUB STATISTICS", content, 370)
+    )
+    
+    
+# ==========================================
+# LATEST GITHUB PROJECTS CARD
+# ==========================================
+
+def generate_projects(github_data):
+
+    if not github_data:
+        return
+
+    repo_stats = github_data.get("repository_statistics", {})
+    repositories = repo_stats.get("recent_repositories", [])
+
+    content = ""
+
+    if not repositories:
+
+        content = """
+        <text x="40" y="100"
+              font-family="Arial, sans-serif"
+              font-size="15"
+              fill="#94A3B8">
+            No public repositories available yet.
+        </text>
+        """
+
+    for index, repo in enumerate(repositories[:6]):
+
+        y = 90 + index * 82
+
+        name = repo.get("name", "Untitled Repository")
+        description = repo.get("description") or "No description provided."
+
+        if len(description) > 100:
+            description = description[:97] + "..."
+
+        language = repo.get("language") or "Not specified"
+        stars = repo.get("stars", 0)
+        forks = repo.get("forks", 0)
+        url = repo.get("url", "#")
+
+        content += f"""
+        <a href="{escape(url, quote=True)}">
+
+            <rect x="35" y="{y - 24}"
+                  width="1030" height="70"
+                  rx="10"
+                  fill="#172338"
+                  stroke="#334155"/>
+
+            <text x="55" y="{y}"
+                  font-family="Arial, sans-serif"
+                  font-size="16"
+                  font-weight="700"
+                  fill="#67E8F9">
+                {escape(name)}
+            </text>
+
+            <text x="55" y="{y + 22}"
+                  font-family="Arial, sans-serif"
+                  font-size="12"
+                  fill="#CBD5E1">
+                {escape(description)}
+            </text>
+
+            <text x="1040" y="{y}"
+                  text-anchor="end"
+                  font-family="Arial, sans-serif"
+                  font-size="11"
+                  fill="#94A3B8">
+                {escape(language)}  |  Stars: {stars}  |  Forks: {forks}
+            </text>
+
+        </a>
+        """
+
+    height = max(145, 75 + min(len(repositories), 6) * 82)
+
+    save_card(
+        "06-projects.svg",
+        create_card("LATEST GITHUB PROJECTS", content, height)
+    )
+
+
+# ==========================================
+# COMPETITIVE PROGRAMMING PLATFORMS
+# ==========================================
+
+def generate_contributions(config):
+    cp = config.get("competitive_programming", {})
+    platforms = cp.get("platforms", [])
+
+    content = ""
+
+    for index, platform in enumerate(platforms):
+        column = index % 3
+        row = index // 3
+
+        x = 40 + column * 350
+        y = 82 + row * 42
+
+        name = platform.get("name", "Platform")
+        username = platform.get("username", "")
+
+        content += f"""
+        <a href="{escape(platform.get('url', '#'), quote=True)}">
+            <rect x="{x}" y="{y - 20}"
+                  width="320" height="32"
+                  rx="7" fill="#172338"
+                  stroke="#334155"/>
+
+            <text x="{x + 14}" y="{y}"
+                  font-family="Arial, sans-serif"
+                  font-size="13" font-weight="700"
+                  fill="#67E8F9">
+                {escape(name)}
+            </text>
+
+            <text x="{x + 305}" y="{y}"
+                  text-anchor="end"
+                  font-family="Arial, sans-serif"
+                  font-size="11"
+                  fill="#94A3B8">
+                {escape(username)}
+            </text>
+        </a>
+        """
+
+    rows = (len(platforms) + 2) // 3
+    height = max(150, 100 + rows * 42)
+
+    save_card(
+        "05-contributions.svg",
+        create_card("COMPETITIVE PROGRAMMING PROFILES",
+                    content, height)
+    )
+
+
+# ==========================================
+# LEARNING / INTERESTS CARD
+# ==========================================
+
+def generate_journey(config):
+    learning = config.get("learning", [])
+    interests = config.get("interests", [])
+
+    items = learning + [
+        item for item in interests if item not in learning
+    ]
+
+    content = ""
+
+    for index, item in enumerate(items):
+        column = index % 2
+        row = index // 2
+
+        x = 45 + column * 510
+        y = 95 + row * 42
+
+        content += f"""
+        <circle cx="{x}" cy="{y - 5}" r="4"
+                fill="#22D3EE"/>
+
+        <text x="{x + 17}" y="{y}"
+              font-family="Arial, sans-serif"
+              font-size="15"
+              fill="#CBD5E1">
+            {escape(item)}
+        </text>
+        """
+
+    rows = (len(items) + 1) // 2
+    height = max(150, 100 + rows * 42)
+
+    save_card(
+        "07-journey.svg",
+        create_card("LEARNING & INTERESTS", content, height)
+    )
+
+
+# ==========================================
+# SOCIAL CONNECTION CARD
+# ==========================================
+
+def generate_connect(config):
+    social_links = config.get("social_links", {})
+
+    content = ""
+
+    for index, (name, url) in enumerate(social_links.items()):
+        column = index % 3
+        row = index // 3
+
+        x = 40 + column * 350
+        y = 90 + row * 48
+
+        content += f"""
+        <a href="{escape(url, quote=True)}">
+            <rect x="{x}" y="{y - 22}"
+                  width="320" height="34"
+                  rx="8" fill="#172338"
+                  stroke="#334155"/>
+
+            <text x="{x + 15}" y="{y}"
+                  font-family="Arial, sans-serif"
+                  font-size="14"
+                  font-weight="600"
+                  fill="#67E8F9">
+                {escape(name.title())}
+            </text>
+
+            <text x="{x + 300}" y="{y}"
+                  text-anchor="end"
+                  font-family="Arial, sans-serif"
+                  font-size="12"
+                  fill="#94A3B8">
+                ↗
+            </text>
+        </a>
+        """
+
+    rows = (len(social_links) + 2) // 3
+    height = max(150, 100 + rows * 48)
+
+    save_card(
+        "08-connect.svg",
+        create_card("LET'S CONNECT", content, height)
+    )
+
+
+# ==========================================
+# README GENERATOR
+# ==========================================
+
+def generate_readme(config):
+
+    username = config.get("username", "MMunim")
+    display_name = config.get("display_name", username)
+
+    cards = [
+    "02-about.svg",
+    "03-stack.svg",
+    "04-stats.svg",
+    "05-contributions.svg",
+    "06-github-stats.svg",
+    "06-projects.svg",
+    "07-journey.svg",
+    "08-connect.svg",
+]
+
+    readme = f"""<div align="center">
+
+<img src="./profile/assets/header.svg"
+     width="100%"
+     alt="{escape(display_name)} - Developer Profile"/>
+
+</div>
+
+"""
+
+    for card in cards:
+        if (CARDS_DIR / card).exists():
+            readme += f"""
+<div align="center">
+  <img src="./profile/cards/{card}"
+       width="100%"
+       alt="{card.replace('.svg', '').replace('-', ' ').title()}"/>
+</div>
+
+"""
+
+    readme += f"""
+<div align="center">
+
+**Thanks for visiting my profile!**
+
+[GitHub](https://github.com/{username})
+
+</div>
+"""
+
+    README_PATH.write_text(readme, encoding="utf-8")
+
+    print("Generated: README.md")
+
+
+# ==========================================
+# MAIN FUNCTION
+# ==========================================
+
+def main():
+
+    print("\nStarting GitHub Profile Generator...\n")
+
+    config = load_config()
+    github_data = load_github_data()
+
+    generate_about(config)
+    generate_stack(config)
+    generate_stats(config)
+    generate_contributions(config)
+    generate_github_stats(github_data)
+    generate_projects(github_data)
+    generate_journey(config)
+    generate_connect(config)
+
+    generate_readme(config)
+
+    print("\nProfile generation completed successfully!")
+    print("Check your README.md and profile/cards/ folder.")
+
+
+if __name__ == "__main__":
+    main()
