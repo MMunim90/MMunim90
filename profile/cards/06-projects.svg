@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg"
     width="1100"
-    height="567"
-    viewBox="0 0 1100 567"
+    height="520"
+    viewBox="0 0 1100 520"
     role="img"
-    aria-label="LATEST GITHUB PROJECTS">
+    aria-label="FEATURED GITHUB PROJECTS">
 
     <defs>
         <linearGradient id="card-bg" x1="0" y1="0" x2="1" y2="1">
@@ -17,10 +17,10 @@
         </linearGradient>
     </defs>
 
-    <rect width="1100" height="567" rx="16"
+    <rect width="1100" height="520" rx="16"
           fill="url(#card-bg)" stroke="#253247"/>
 
-    <rect x="0" y="0" width="5" height="567"
+    <rect x="0" y="0" width="5" height="520"
           rx="2" fill="url(#accent)"/>
 
     <text x="38" y="48"
@@ -28,19 +28,43 @@
           font-size="23"
           font-weight="700"
           fill="#E5E7EB">
-        LATEST GITHUB PROJECTS
+        FEATURED GITHUB PROJECTS
     </text>
 
     
         <a href="https://github.com/MMunim90/MMunim90">
 
-            <rect x="35" y="66"
-                  width="1030" height="70"
-                  rx="10"
-                  fill="#172338"
+            <!-- Project card background -->
+            <rect x="40" y="85"
+                  width="495"
+                  height="125"
+                  rx="12"
+                  fill="#111C2E"
                   stroke="#334155"/>
 
-            <text x="55" y="90"
+            <!-- Accent line -->
+            <rect x="40" y="85"
+                  width="4"
+                  height="125"
+                  rx="2"
+                  fill="url(#accent)"/>
+
+            <!-- Repository icon -->
+            <rect x="60" y="102"
+                  width="34" height="34"
+                  rx="8"
+                  fill="#1E293B"/>
+
+            <text x="77" y="125"
+                  text-anchor="middle"
+                  font-family="Arial, sans-serif"
+                  font-size="17"
+                  fill="#67E8F9">
+                &lt;/&gt;
+            </text>
+
+            <!-- Project name -->
+            <text x="108" y="124"
                   font-family="Arial, sans-serif"
                   font-size="16"
                   font-weight="700"
@@ -48,32 +72,90 @@
                 MMunim90
             </text>
 
-            <text x="55" y="112"
+            <!-- Open project indicator -->
+            <text x="505" y="123"
+                  text-anchor="end"
+                  font-family="Arial, sans-serif"
+                  font-size="13"
+                  fill="#8B5CF6">
+                ↗
+            </text>
+
+            <!-- Description -->
+            <text x="60" y="161"
                   font-family="Arial, sans-serif"
                   font-size="12"
                   fill="#CBD5E1">
                 No description provided.
             </text>
 
-            <text x="1040" y="90"
-                  text-anchor="end"
+            <!-- Divider -->
+            <line x1="60" y1="176"
+                  x2="515" y2="176"
+                  stroke="#253247"/>
+
+            <!-- Language -->
+            <circle cx="65" cy="193"
+                    r="4" fill="#22D3EE"/>
+
+            <text x="76" y="197"
                   font-family="Arial, sans-serif"
                   font-size="11"
                   fill="#94A3B8">
-                Python  |  Stars: 0  |  Forks: 0
+                Python
+            </text>
+
+            <!-- Stars -->
+            <text x="390" y="197"
+                  font-family="Arial, sans-serif"
+                  font-size="11"
+                  fill="#CBD5E1">
+                ★ 0
+            </text>
+
+            <!-- Forks -->
+            <text x="455" y="197"
+                  font-family="Arial, sans-serif"
+                  font-size="11"
+                  fill="#CBD5E1">
+                ⑂ 0
             </text>
 
         </a>
         
         <a href="https://github.com/MMunim90/SQL-Database-Revision">
 
-            <rect x="35" y="148"
-                  width="1030" height="70"
-                  rx="10"
-                  fill="#172338"
+            <!-- Project card background -->
+            <rect x="555" y="85"
+                  width="495"
+                  height="125"
+                  rx="12"
+                  fill="#111C2E"
                   stroke="#334155"/>
 
-            <text x="55" y="172"
+            <!-- Accent line -->
+            <rect x="555" y="85"
+                  width="4"
+                  height="125"
+                  rx="2"
+                  fill="url(#accent)"/>
+
+            <!-- Repository icon -->
+            <rect x="575" y="102"
+                  width="34" height="34"
+                  rx="8"
+                  fill="#1E293B"/>
+
+            <text x="592" y="125"
+                  text-anchor="middle"
+                  font-family="Arial, sans-serif"
+                  font-size="17"
+                  fill="#67E8F9">
+                &lt;/&gt;
+            </text>
+
+            <!-- Project name -->
+            <text x="623" y="124"
                   font-family="Arial, sans-serif"
                   font-size="16"
                   font-weight="700"
@@ -81,32 +163,90 @@
                 SQL-Database-Revision
             </text>
 
-            <text x="55" y="194"
+            <!-- Open project indicator -->
+            <text x="1020" y="123"
+                  text-anchor="end"
+                  font-family="Arial, sans-serif"
+                  font-size="13"
+                  fill="#8B5CF6">
+                ↗
+            </text>
+
+            <!-- Description -->
+            <text x="575" y="161"
                   font-family="Arial, sans-serif"
                   font-size="12"
                   fill="#CBD5E1">
                 No description provided.
             </text>
 
-            <text x="1040" y="172"
-                  text-anchor="end"
+            <!-- Divider -->
+            <line x1="575" y1="176"
+                  x2="1030" y2="176"
+                  stroke="#253247"/>
+
+            <!-- Language -->
+            <circle cx="580" cy="193"
+                    r="4" fill="#22D3EE"/>
+
+            <text x="591" y="197"
                   font-family="Arial, sans-serif"
                   font-size="11"
                   fill="#94A3B8">
-                PLpgSQL  |  Stars: 0  |  Forks: 0
+                PLpgSQL
+            </text>
+
+            <!-- Stars -->
+            <text x="905" y="197"
+                  font-family="Arial, sans-serif"
+                  font-size="11"
+                  fill="#CBD5E1">
+                ★ 0
+            </text>
+
+            <!-- Forks -->
+            <text x="970" y="197"
+                  font-family="Arial, sans-serif"
+                  font-size="11"
+                  fill="#CBD5E1">
+                ⑂ 0
             </text>
 
         </a>
         
         <a href="https://github.com/MMunim90/DACP-Backend">
 
-            <rect x="35" y="230"
-                  width="1030" height="70"
-                  rx="10"
-                  fill="#172338"
+            <!-- Project card background -->
+            <rect x="40" y="230"
+                  width="495"
+                  height="125"
+                  rx="12"
+                  fill="#111C2E"
                   stroke="#334155"/>
 
-            <text x="55" y="254"
+            <!-- Accent line -->
+            <rect x="40" y="230"
+                  width="4"
+                  height="125"
+                  rx="2"
+                  fill="url(#accent)"/>
+
+            <!-- Repository icon -->
+            <rect x="60" y="247"
+                  width="34" height="34"
+                  rx="8"
+                  fill="#1E293B"/>
+
+            <text x="77" y="270"
+                  text-anchor="middle"
+                  font-family="Arial, sans-serif"
+                  font-size="17"
+                  fill="#67E8F9">
+                &lt;/&gt;
+            </text>
+
+            <!-- Project name -->
+            <text x="108" y="269"
                   font-family="Arial, sans-serif"
                   font-size="16"
                   font-weight="700"
@@ -114,32 +254,90 @@
                 DACP-Backend
             </text>
 
-            <text x="55" y="276"
+            <!-- Open project indicator -->
+            <text x="505" y="268"
+                  text-anchor="end"
+                  font-family="Arial, sans-serif"
+                  font-size="13"
+                  fill="#8B5CF6">
+                ↗
+            </text>
+
+            <!-- Description -->
+            <text x="60" y="306"
                   font-family="Arial, sans-serif"
                   font-size="12"
                   fill="#CBD5E1">
                 Live Link
             </text>
 
-            <text x="1040" y="254"
-                  text-anchor="end"
+            <!-- Divider -->
+            <line x1="60" y1="321"
+                  x2="515" y2="321"
+                  stroke="#253247"/>
+
+            <!-- Language -->
+            <circle cx="65" cy="338"
+                    r="4" fill="#22D3EE"/>
+
+            <text x="76" y="342"
                   font-family="Arial, sans-serif"
                   font-size="11"
                   fill="#94A3B8">
-                Python  |  Stars: 0  |  Forks: 0
+                Python
+            </text>
+
+            <!-- Stars -->
+            <text x="390" y="342"
+                  font-family="Arial, sans-serif"
+                  font-size="11"
+                  fill="#CBD5E1">
+                ★ 0
+            </text>
+
+            <!-- Forks -->
+            <text x="455" y="342"
+                  font-family="Arial, sans-serif"
+                  font-size="11"
+                  fill="#CBD5E1">
+                ⑂ 0
             </text>
 
         </a>
         
         <a href="https://github.com/MMunim90/Developer-Assessment-and-Coding-Platform">
 
-            <rect x="35" y="312"
-                  width="1030" height="70"
-                  rx="10"
-                  fill="#172338"
+            <!-- Project card background -->
+            <rect x="555" y="230"
+                  width="495"
+                  height="125"
+                  rx="12"
+                  fill="#111C2E"
                   stroke="#334155"/>
 
-            <text x="55" y="336"
+            <!-- Accent line -->
+            <rect x="555" y="230"
+                  width="4"
+                  height="125"
+                  rx="2"
+                  fill="url(#accent)"/>
+
+            <!-- Repository icon -->
+            <rect x="575" y="247"
+                  width="34" height="34"
+                  rx="8"
+                  fill="#1E293B"/>
+
+            <text x="592" y="270"
+                  text-anchor="middle"
+                  font-family="Arial, sans-serif"
+                  font-size="17"
+                  fill="#67E8F9">
+                &lt;/&gt;
+            </text>
+
+            <!-- Project name -->
+            <text x="623" y="269"
                   font-family="Arial, sans-serif"
                   font-size="16"
                   font-weight="700"
@@ -147,32 +345,90 @@
                 Developer-Assessment-and-Coding-Platform
             </text>
 
-            <text x="55" y="358"
+            <!-- Open project indicator -->
+            <text x="1020" y="268"
+                  text-anchor="end"
+                  font-family="Arial, sans-serif"
+                  font-size="13"
+                  fill="#8B5CF6">
+                ↗
+            </text>
+
+            <!-- Description -->
+            <text x="575" y="306"
                   font-family="Arial, sans-serif"
                   font-size="12"
                   fill="#CBD5E1">
                 Live Link
             </text>
 
-            <text x="1040" y="336"
-                  text-anchor="end"
+            <!-- Divider -->
+            <line x1="575" y1="321"
+                  x2="1030" y2="321"
+                  stroke="#253247"/>
+
+            <!-- Language -->
+            <circle cx="580" cy="338"
+                    r="4" fill="#22D3EE"/>
+
+            <text x="591" y="342"
                   font-family="Arial, sans-serif"
                   font-size="11"
                   fill="#94A3B8">
-                JavaScript  |  Stars: 0  |  Forks: 0
+                JavaScript
+            </text>
+
+            <!-- Stars -->
+            <text x="905" y="342"
+                  font-family="Arial, sans-serif"
+                  font-size="11"
+                  fill="#CBD5E1">
+                ★ 0
+            </text>
+
+            <!-- Forks -->
+            <text x="970" y="342"
+                  font-family="Arial, sans-serif"
+                  font-size="11"
+                  fill="#CBD5E1">
+                ⑂ 0
             </text>
 
         </a>
         
         <a href="https://github.com/MMunim90/Angular-Note-App">
 
-            <rect x="35" y="394"
-                  width="1030" height="70"
-                  rx="10"
-                  fill="#172338"
+            <!-- Project card background -->
+            <rect x="40" y="375"
+                  width="495"
+                  height="125"
+                  rx="12"
+                  fill="#111C2E"
                   stroke="#334155"/>
 
-            <text x="55" y="418"
+            <!-- Accent line -->
+            <rect x="40" y="375"
+                  width="4"
+                  height="125"
+                  rx="2"
+                  fill="url(#accent)"/>
+
+            <!-- Repository icon -->
+            <rect x="60" y="392"
+                  width="34" height="34"
+                  rx="8"
+                  fill="#1E293B"/>
+
+            <text x="77" y="415"
+                  text-anchor="middle"
+                  font-family="Arial, sans-serif"
+                  font-size="17"
+                  fill="#67E8F9">
+                &lt;/&gt;
+            </text>
+
+            <!-- Project name -->
+            <text x="108" y="414"
                   font-family="Arial, sans-serif"
                   font-size="16"
                   font-weight="700"
@@ -180,32 +436,90 @@
                 Angular-Note-App
             </text>
 
-            <text x="55" y="440"
+            <!-- Open project indicator -->
+            <text x="505" y="413"
+                  text-anchor="end"
+                  font-family="Arial, sans-serif"
+                  font-size="13"
+                  fill="#8B5CF6">
+                ↗
+            </text>
+
+            <!-- Description -->
+            <text x="60" y="451"
                   font-family="Arial, sans-serif"
                   font-size="12"
                   fill="#CBD5E1">
                 No description provided.
             </text>
 
-            <text x="1040" y="418"
-                  text-anchor="end"
+            <!-- Divider -->
+            <line x1="60" y1="466"
+                  x2="515" y2="466"
+                  stroke="#253247"/>
+
+            <!-- Language -->
+            <circle cx="65" cy="483"
+                    r="4" fill="#22D3EE"/>
+
+            <text x="76" y="487"
                   font-family="Arial, sans-serif"
                   font-size="11"
                   fill="#94A3B8">
-                HTML  |  Stars: 0  |  Forks: 0
+                HTML
+            </text>
+
+            <!-- Stars -->
+            <text x="390" y="487"
+                  font-family="Arial, sans-serif"
+                  font-size="11"
+                  fill="#CBD5E1">
+                ★ 0
+            </text>
+
+            <!-- Forks -->
+            <text x="455" y="487"
+                  font-family="Arial, sans-serif"
+                  font-size="11"
+                  fill="#CBD5E1">
+                ⑂ 0
             </text>
 
         </a>
         
         <a href="https://github.com/MMunim90/EventHive">
 
-            <rect x="35" y="476"
-                  width="1030" height="70"
-                  rx="10"
-                  fill="#172338"
+            <!-- Project card background -->
+            <rect x="555" y="375"
+                  width="495"
+                  height="125"
+                  rx="12"
+                  fill="#111C2E"
                   stroke="#334155"/>
 
-            <text x="55" y="500"
+            <!-- Accent line -->
+            <rect x="555" y="375"
+                  width="4"
+                  height="125"
+                  rx="2"
+                  fill="url(#accent)"/>
+
+            <!-- Repository icon -->
+            <rect x="575" y="392"
+                  width="34" height="34"
+                  rx="8"
+                  fill="#1E293B"/>
+
+            <text x="592" y="415"
+                  text-anchor="middle"
+                  font-family="Arial, sans-serif"
+                  font-size="17"
+                  fill="#67E8F9">
+                &lt;/&gt;
+            </text>
+
+            <!-- Project name -->
+            <text x="623" y="414"
                   font-family="Arial, sans-serif"
                   font-size="16"
                   font-weight="700"
@@ -213,19 +527,53 @@
                 EventHive
             </text>
 
-            <text x="55" y="522"
+            <!-- Open project indicator -->
+            <text x="1020" y="413"
+                  text-anchor="end"
+                  font-family="Arial, sans-serif"
+                  font-size="13"
+                  fill="#8B5CF6">
+                ↗
+            </text>
+
+            <!-- Description -->
+            <text x="575" y="451"
                   font-family="Arial, sans-serif"
                   font-size="12"
                   fill="#CBD5E1">
-                EventHive is a backend-powered event and ticket booking platform. Live Link
+                EventHive is a backend-powered event and ticket booking...
             </text>
 
-            <text x="1040" y="500"
-                  text-anchor="end"
+            <!-- Divider -->
+            <line x1="575" y1="466"
+                  x2="1030" y2="466"
+                  stroke="#253247"/>
+
+            <!-- Language -->
+            <circle cx="580" cy="483"
+                    r="4" fill="#22D3EE"/>
+
+            <text x="591" y="487"
                   font-family="Arial, sans-serif"
                   font-size="11"
                   fill="#94A3B8">
-                TypeScript  |  Stars: 0  |  Forks: 0
+                TypeScript
+            </text>
+
+            <!-- Stars -->
+            <text x="905" y="487"
+                  font-family="Arial, sans-serif"
+                  font-size="11"
+                  fill="#CBD5E1">
+                ★ 0
+            </text>
+
+            <!-- Forks -->
+            <text x="970" y="487"
+                  font-family="Arial, sans-serif"
+                  font-size="11"
+                  fill="#CBD5E1">
+                ⑂ 0
             </text>
 
         </a>

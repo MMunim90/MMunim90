@@ -336,8 +336,9 @@ def generate_github_stats(github_data):
     )
     
     
+
 # ==========================================
-# LATEST GITHUB PROJECTS CARD
+# PREMIUM GITHUB PROJECT SHOWCASE
 # ==========================================
 
 def generate_projects(github_data):
@@ -348,44 +349,85 @@ def generate_projects(github_data):
     repo_stats = github_data.get("repository_statistics", {})
     repositories = repo_stats.get("recent_repositories", [])
 
+    # Display maximum 6 repositories
+    repositories = repositories[:6]
+
     content = ""
 
     if not repositories:
-
         content = """
-        <text x="40" y="100"
+        <text x="40" y="110"
               font-family="Arial, sans-serif"
-              font-size="15"
+              font-size="16"
               fill="#94A3B8">
             No public repositories available yet.
         </text>
         """
 
-    for index, repo in enumerate(repositories[:6]):
+    for index, repo in enumerate(repositories):
 
-        y = 90 + index * 82
+        # Two-column layout
+        column = index % 2
+        row = index // 2
+
+        x = 40 + column * 515
+        y = 85 + row * 145
+
+        card_width = 495
+        card_height = 125
 
         name = repo.get("name", "Untitled Repository")
-        description = repo.get("description") or "No description provided."
 
-        if len(description) > 100:
-            description = description[:97] + "..."
+        description = (
+            repo.get("description")
+            or "No description provided."
+        )
+
+        # Keep description within the card
+        if len(description) > 58:
+            description = description[:55] + "..."
 
         language = repo.get("language") or "Not specified"
+
         stars = repo.get("stars", 0)
         forks = repo.get("forks", 0)
+
         url = repo.get("url", "#")
 
         content += f"""
         <a href="{escape(url, quote=True)}">
 
-            <rect x="35" y="{y - 24}"
-                  width="1030" height="70"
-                  rx="10"
-                  fill="#172338"
+            <!-- Project card background -->
+            <rect x="{x}" y="{y}"
+                  width="{card_width}"
+                  height="{card_height}"
+                  rx="12"
+                  fill="#111C2E"
                   stroke="#334155"/>
 
-            <text x="55" y="{y}"
+            <!-- Accent line -->
+            <rect x="{x}" y="{y}"
+                  width="4"
+                  height="{card_height}"
+                  rx="2"
+                  fill="url(#accent)"/>
+
+            <!-- Repository icon -->
+            <rect x="{x + 20}" y="{y + 17}"
+                  width="34" height="34"
+                  rx="8"
+                  fill="#1E293B"/>
+
+            <text x="{x + 37}" y="{y + 40}"
+                  text-anchor="middle"
+                  font-family="Arial, sans-serif"
+                  font-size="17"
+                  fill="#67E8F9">
+                &lt;/&gt;
+            </text>
+
+            <!-- Project name -->
+            <text x="{x + 68}" y="{y + 39}"
                   font-family="Arial, sans-serif"
                   font-size="16"
                   font-weight="700"
@@ -393,29 +435,69 @@ def generate_projects(github_data):
                 {escape(name)}
             </text>
 
-            <text x="55" y="{y + 22}"
+            <!-- Open project indicator -->
+            <text x="{x + 465}" y="{y + 38}"
+                  text-anchor="end"
+                  font-family="Arial, sans-serif"
+                  font-size="13"
+                  fill="#8B5CF6">
+                ↗
+            </text>
+
+            <!-- Description -->
+            <text x="{x + 20}" y="{y + 76}"
                   font-family="Arial, sans-serif"
                   font-size="12"
                   fill="#CBD5E1">
                 {escape(description)}
             </text>
 
-            <text x="1040" y="{y}"
-                  text-anchor="end"
+            <!-- Divider -->
+            <line x1="{x + 20}" y1="{y + 91}"
+                  x2="{x + 475}" y2="{y + 91}"
+                  stroke="#253247"/>
+
+            <!-- Language -->
+            <circle cx="{x + 25}" cy="{y + 108}"
+                    r="4" fill="#22D3EE"/>
+
+            <text x="{x + 36}" y="{y + 112}"
                   font-family="Arial, sans-serif"
                   font-size="11"
                   fill="#94A3B8">
-                {escape(language)}  |  Stars: {stars}  |  Forks: {forks}
+                {escape(language)}
+            </text>
+
+            <!-- Stars -->
+            <text x="{x + 350}" y="{y + 112}"
+                  font-family="Arial, sans-serif"
+                  font-size="11"
+                  fill="#CBD5E1">
+                ★ {stars}
+            </text>
+
+            <!-- Forks -->
+            <text x="{x + 415}" y="{y + 112}"
+                  font-family="Arial, sans-serif"
+                  font-size="11"
+                  fill="#CBD5E1">
+                ⑂ {forks}
             </text>
 
         </a>
         """
 
-    height = max(145, 75 + min(len(repositories), 6) * 82)
+    rows = (len(repositories) + 1) // 2
+
+    height = max(155, 85 + rows * 145)
 
     save_card(
         "06-projects.svg",
-        create_card("LATEST GITHUB PROJECTS", content, height)
+        create_card(
+            "FEATURED GITHUB PROJECTS",
+            content,
+            height
+        )
     )
 
 
