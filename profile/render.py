@@ -672,7 +672,14 @@ def generate_readme(config):
     divider_path = PROFILE_DIR / "assets" / "divider.svg"
     footer_path = PROFILE_DIR / "assets" / "footer.svg"
 
-    readme = f"""<div align="center">
+    portfolio = social_links.get("portfolio")
+
+    # ======================================
+    # HEADER
+    # ======================================
+
+    readme = f"""
+<div align="center">
 
 <img src="./profile/assets/header.svg"
      width="100%"
@@ -686,8 +693,6 @@ def generate_readme(config):
 
 [GitHub](https://github.com/{username})
 """
-
-    portfolio = social_links.get("portfolio")
 
     if portfolio:
         readme += f" · [Portfolio]({portfolio})"
@@ -704,16 +709,49 @@ def generate_readme(config):
 
 """
 
-    for anchor, label, _ in sections:
-        readme += f"[{label}](#{anchor}) · "
+    # ======================================
+    # NAVIGATION
+    # ======================================
 
-    readme = readme.rstrip(" · ")
+    navigation_links = []
+
+    for anchor, label, _ in sections:
+        navigation_links.append(f"[{label}](#{anchor})")
+
+    readme += " · ".join(navigation_links)
 
     readme += """
 
 </div>
 
+---
+
 """
+
+    # ======================================
+    # GITHUB CONTRIBUTION ACTIVITY
+    # ======================================
+
+    readme += f"""
+## 📊 GitHub Contribution Activity
+
+<div align="center">
+
+<img
+    src="https://github-readme-activity-graph.vercel.app/graph?username={username}&bg_color=0B1120&color=38BDF8&line=8B5CF6&point=22D3EE&area=true&hide_border=true"
+    width="100%"
+    alt="GitHub Contribution Activity Graph"
+/>
+
+</div>
+
+---
+
+"""
+
+    # ======================================
+    # PROFILE SECTIONS
+    # ======================================
 
     for index, (anchor, label, filename) in enumerate(sections):
 
@@ -723,6 +761,8 @@ def generate_readme(config):
             continue
 
         readme += f"""
+<a id="{anchor}"></a>
+
 ## {label}
 
 <div align="center">
@@ -735,7 +775,9 @@ def generate_readme(config):
 
 """
 
+        # Section divider
         if index < len(sections) - 1 and divider_path.exists():
+
             readme += """
 <div align="center">
 
@@ -746,6 +788,10 @@ def generate_readme(config):
 </div>
 
 """
+
+    # ======================================
+    # PREMIUM FOOTER
+    # ======================================
 
     readme += """
 
@@ -762,14 +808,25 @@ def generate_readme(config):
 
     readme += f"""[Follow Me on GitHub](https://github.com/{username})
 
+"""
+
+    if footer_path.exists():
+        readme += """
 <img src="./profile/assets/footer.svg"
      width="100%"
      alt="Profile footer"/>
 
+"""
+
+    readme += """
 <sub>Built with passion, curiosity, and continuous learning.</sub>
 
 </div>
 """
+
+    # ======================================
+    # SAVE README
+    # ======================================
 
     README_PATH.write_text(readme, encoding="utf-8")
 

@@ -1,3 +1,4 @@
+
 <div align="center">
 
 <img src="./profile/assets/header.svg"
@@ -25,6 +26,25 @@
 
 </div>
 
+---
+
+
+## 📊 GitHub Contribution Activity
+
+<div align="center">
+
+<img
+    src="https://github-readme-activity-graph.vercel.app/graph?username=MMunim90&bg_color=0B1120&color=38BDF8&line=8B5CF6&point=22D3EE&area=true&hide_border=true"
+    width="100%"
+    alt="GitHub Contribution Activity Graph"
+/>
+
+</div>
+
+---
+
+
+<a id="about-me"></a>
 
 ## About Me
 
@@ -46,6 +66,8 @@
 </div>
 
 
+<a id="technology-stack"></a>
+
 ## Tech Stack
 
 <div align="center">
@@ -65,6 +87,8 @@
 
 </div>
 
+
+<a id="problem-solving"></a>
 
 ## Problem Solving
 
@@ -86,6 +110,8 @@
 </div>
 
 
+<a id="competitive-programming"></a>
+
 ## Competitive Programming
 
 <div align="center">
@@ -105,6 +131,8 @@
 
 </div>
 
+
+<a id="github-statistics"></a>
 
 ## GitHub Statistics
 
@@ -126,6 +154,8 @@
 </div>
 
 
+<a id="featured-projects"></a>
+
 ## Featured Projects
 
 <div align="center">
@@ -145,6 +175,8 @@
 
 </div>
 
+
+<a id="learning-interests"></a>
 
 ## Learning & Interests
 
@@ -166,6 +198,8 @@
 </div>
 
 
+<a id="connect-with-me"></a>
+
 ## Connect With Me
 
 <div align="center">
@@ -186,9 +220,11 @@
 
 [Visit My Portfolio](https://mmunim.netlify.app) · [Follow Me on GitHub](https://github.com/MMunim90)
 
+
 <img src="./profile/assets/footer.svg"
      width="100%"
      alt="Profile footer"/>
+
 
 <sub>Built with passion, curiosity, and continuous learning.</sub>
 
