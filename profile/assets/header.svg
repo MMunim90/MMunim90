@@ -1,43 +1,58 @@
 
 <svg xmlns="http://www.w3.org/2000/svg"
      width="1200"
-     height="420"
-     viewBox="0 0 1200 420"
+     height="430"
+     viewBox="0 0 1200 430"
      role="img"
      aria-labelledby="title desc">
 
-  <title id="title">MD. Shahan Al Munim — Developer Portfolio</title>
+  <title id="title">MD. Shahan Al Munim — Animated Developer Profile</title>
   <desc id="desc">
     Competitive Programmer, Problem Solver, Software Developer,
-    and AI Enthusiast. CSE Student with over 600 problems solved.
+    and AI Enthusiast. CSE student with 600 plus problems solved.
   </desc>
 
   <defs>
     <!-- Background -->
-    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#070A13"/>
-      <stop offset="48%" stop-color="#101629"/>
-      <stop offset="100%" stop-color="#17112B"/>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#070A12"/>
+      <stop offset="50%" stop-color="#10172B"/>
+      <stop offset="100%" stop-color="#170F2B"/>
     </linearGradient>
 
-    <!-- Typography -->
+    <!-- Animated name gradient -->
     <linearGradient id="nameGradient" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#67E8F9"/>
-      <stop offset="45%" stop-color="#818CF8"/>
+      <stop offset="0%" stop-color="#22D3EE">
+        <animate attributeName="stop-color"
+                 values="#22D3EE;#818CF8;#C084FC;#22D3EE"
+                 dur="7s" repeatCount="indefinite"/>
+      </stop>
+      <stop offset="50%" stop-color="#818CF8">
+        <animate attributeName="stop-color"
+                 values="#818CF8;#C084FC;#22D3EE;#818CF8"
+                 dur="7s" repeatCount="indefinite"/>
+      </stop>
+      <stop offset="100%" stop-color="#C084FC">
+        <animate attributeName="stop-color"
+                 values="#C084FC;#22D3EE;#818CF8;#C084FC"
+                 dur="7s" repeatCount="indefinite"/>
+      </stop>
+      <animateTransform attributeName="gradientTransform"
+                        type="translate"
+                        values="-0.5 0;0.5 0;-0.5 0"
+                        dur="8s"
+                        repeatCount="indefinite"/>
+    </linearGradient>
+
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#22D3EE"/>
+      <stop offset="50%" stop-color="#6366F1"/>
       <stop offset="100%" stop-color="#C084FC"/>
     </linearGradient>
 
-    <!-- Accent -->
-    <linearGradient id="accentGradient" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#22D3EE"/>
-      <stop offset="50%" stop-color="#6366F1"/>
-      <stop offset="100%" stop-color="#A855F7"/>
-    </linearGradient>
-
-    <!-- Glass -->
-    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#1E293B" stop-opacity=".94"/>
-      <stop offset="100%" stop-color="#111827" stop-opacity=".85"/>
+    <linearGradient id="panel" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1D2B43"/>
+      <stop offset="100%" stop-color="#101827"/>
     </linearGradient>
 
     <!-- Glow -->
@@ -47,82 +62,167 @@
     </radialGradient>
 
     <radialGradient id="purpleGlow">
-      <stop offset="0%" stop-color="#9333EA" stop-opacity=".22"/>
+      <stop offset="0%" stop-color="#9333EA" stop-opacity=".25"/>
       <stop offset="100%" stop-color="#9333EA" stop-opacity="0"/>
     </radialGradient>
 
     <!-- Grid -->
-    <pattern id="grid" width="32" height="32"
+    <pattern id="grid" width="36" height="36"
              patternUnits="userSpaceOnUse">
-      <path d="M32 0H0V32"
+      <path d="M36 0H0V36"
             fill="none"
             stroke="#94A3B8"
-            stroke-opacity=".055"
+            stroke-opacity=".07"
             stroke-width="1"/>
     </pattern>
 
-    <!-- Dot pattern -->
-    <pattern id="dots" width="20" height="20"
-             patternUnits="userSpaceOnUse">
-      <circle cx="2" cy="2" r="1"
-              fill="#94A3B8" opacity=".22"/>
-    </pattern>
-
-    <clipPath id="bannerClip">
-      <rect width="1200" height="420" rx="20"/>
+    <clipPath id="clip">
+      <rect width="1200" height="430" rx="20"/>
     </clipPath>
+
+    <!-- Soft glow filter -->
+    <filter id="softGlow" x="-100%" y="-100%"
+            width="300%" height="300%">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
   </defs>
 
-  <g clip-path="url(#bannerClip)">
+  <style>
+    .float {
+      animation: float 5s ease-in-out infinite;
+    }
 
-    <!-- ===================================== -->
-    <!-- BACKGROUND                            -->
-    <!-- ===================================== -->
+    .float2 {
+      animation: float 7s ease-in-out infinite reverse;
+    }
 
-    <rect width="1200" height="420" fill="url(#background)"/>
-    <rect width="1200" height="420" fill="url(#grid)"/>
+    .pulse {
+      animation: pulse 2.5s ease-in-out infinite;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
 
-    <ellipse cx="1000" cy="100" rx="300" ry="250"
-             fill="url(#blueGlow)"/>
+    .blink {
+      animation: blink 1s steps(2, start) infinite;
+    }
 
-    <ellipse cx="650" cy="430" rx="350" ry="220"
-             fill="url(#purpleGlow)"/>
+    .scan {
+      animation: scan 5s linear infinite;
+    }
 
-    <rect x="870" y="0" width="330" height="420"
-          fill="url(#dots)" opacity=".5"/>
+    .orbit {
+      animation: rotate 18s linear infinite;
+      transform-origin: 1040px 220px;
+    }
 
-    <!-- Background geometric lines -->
-    <g fill="none" stroke="#64748B"
-       stroke-opacity=".12" stroke-width="1">
+    .reverseOrbit {
+      animation: rotate 25s linear infinite reverse;
+      transform-origin: 1040px 220px;
+    }
 
-      <path d="M750 0L1200 450"/>
-      <path d="M850 0L1200 350"/>
-      <path d="M950 0L1200 250"/>
+    .flow {
+      animation: flow 9s linear infinite;
+    }
 
-      <path d="M0 350L350 0"/>
-      <path d="M0 400L400 0"/>
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-9px); }
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: .45; }
+      50% { opacity: 1; }
+    }
+
+    @keyframes blink {
+      to { opacity: 0; }
+    }
+
+    @keyframes scan {
+      from { transform: translateY(-160px); }
+      to { transform: translateY(230px); }
+    }
+
+    @keyframes rotate {
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes flow {
+      to { stroke-dashoffset: -100; }
+    }
+  </style>
+
+  <g clip-path="url(#clip)">
+
+    <!-- ================================= -->
+    <!-- BACKGROUND                        -->
+    <!-- ================================= -->
+
+    <rect width="1200" height="430" fill="url(#bg)"/>
+    <rect width="1200" height="430" fill="url(#grid)"/>
+
+    <ellipse cx="1030" cy="190" rx="310" ry="270"
+             fill="url(#blueGlow)" class="pulse"/>
+
+    <ellipse cx="500" cy="430" rx="400" ry="230"
+             fill="url(#purpleGlow)" class="float2"/>
+
+    <!-- Moving background scan line -->
+    <g opacity=".15" class="scan">
+      <rect x="0" y="0" width="1200" height="2"
+            fill="#38BDF8"/>
     </g>
 
-    <!-- ===================================== -->
-    <!-- BRAND MARK                            -->
-    <!-- ===================================== -->
+    <!-- Decorative circuit lines -->
+    <g fill="none" stroke="#64748B"
+       stroke-width="1" opacity=".16">
 
-    <rect x="62" y="40" width="42" height="42"
+      <path d="M730 0L900 170L900 280"/>
+      <path d="M800 0L960 160L960 280"/>
+      <path d="M1200 90L1100 190L1100 300"/>
+      <path d="M0 370L180 190L330 190"/>
+    </g>
+
+    <!-- Floating particles -->
+    <g fill="#67E8F9">
+      <circle cx="690" cy="90" r="2" class="pulse"/>
+      <circle cx="740" cy="300" r="3" class="float"/>
+      <circle cx="1150" cy="110" r="2" class="float2"/>
+      <circle cx="870" cy="365" r="2" class="pulse"/>
+      <circle cx="620" cy="350" r="2" class="float2"/>
+      <circle cx="1120" cy="350" r="3" class="pulse"/>
+    </g>
+
+    <g fill="#C084FC">
+      <circle cx="760" cy="75" r="2" class="float2"/>
+      <circle cx="1140" cy="270" r="2" class="float"/>
+      <circle cx="950" cy="385" r="2" class="pulse"/>
+    </g>
+
+    <!-- ================================= -->
+    <!-- BRAND                             -->
+    <!-- ================================= -->
+
+    <rect x="65" y="38" width="43" height="43"
           rx="12"
           fill="#172338"
-          stroke="#334155"/>
+          stroke="#475569"/>
 
-    <text x="83" y="68"
+    <text x="86.5" y="67"
           text-anchor="middle"
-          font-family="monospace"
-          font-size="20"
-          font-weight="bold"
+          font-family="Arial, sans-serif"
+          font-size="23"
+          font-weight="800"
           fill="url(#nameGradient)">
       M
     </text>
 
-    <text x="118" y="57"
-          font-family="Arial, Helvetica, sans-serif"
+    <text x="122" y="56"
+          font-family="Arial, sans-serif"
           font-size="12"
           font-weight="700"
           letter-spacing="2"
@@ -130,55 +230,54 @@
       MMUNIM
     </text>
 
-    <text x="118" y="73"
-          font-family="Arial, Helvetica, sans-serif"
+    <text x="122" y="73"
+          font-family="Arial, sans-serif"
           font-size="9"
           letter-spacing="1.5"
           fill="#64748B">
       DEVELOPER / PROBLEM SOLVER
     </text>
 
-    <!-- Status -->
-    <rect x="928" y="43" width="207" height="34"
+    <!-- Availability indicator -->
+    <rect x="916" y="43" width="218" height="34"
           rx="17"
-          fill="#13251F"
+          fill="#10251F"
           stroke="#22543D"/>
 
-    <circle cx="947" cy="60" r="4"
-            fill="#34D399"/>
+    <circle cx="936" cy="60" r="4"
+            fill="#34D399" class="pulse"/>
 
-    <text x="960" y="64"
-          font-family="Arial, Helvetica, sans-serif"
+    <text x="950" y="64"
+          font-family="Arial, sans-serif"
           font-size="10"
           font-weight="700"
-          letter-spacing="1"
+          letter-spacing=".8"
           fill="#A7F3D0">
       ALWAYS LEARNING &amp; BUILDING
     </text>
 
-    <!-- ===================================== -->
-    <!-- MAIN INTRODUCTION                     -->
-    <!-- ===================================== -->
+    <!-- ================================= -->
+    <!-- PERSONAL INTRODUCTION             -->
+    <!-- ================================= -->
 
-    <text x="65" y="137"
-          font-family="Arial, Helvetica, sans-serif"
+    <text x="66" y="137"
+          font-family="Arial, sans-serif"
           font-size="17"
           fill="#94A3B8">
       Hello, I'm
     </text>
 
-    <text x="60" y="198"
-          font-family="Arial, Helvetica, sans-serif"
-          font-size="49"
+    <text x="60" y="199"
+          font-family="Arial, sans-serif"
+          font-size="48"
           font-weight="800"
-          letter-spacing="-1.8"
+          letter-spacing="-1.7"
           fill="url(#nameGradient)">
       MD. Shahan Al Munim
     </text>
 
-    <!-- Role lines -->
-    <text x="65" y="239"
-          font-family="Arial, Helvetica, sans-serif"
+    <text x="67" y="239"
+          font-family="Arial, sans-serif"
           font-size="17"
           font-weight="600"
           fill="#F1F5F9">
@@ -187,8 +286,8 @@
       Problem Solver
     </text>
 
-    <text x="65" y="267"
-          font-family="Arial, Helvetica, sans-serif"
+    <text x="67" y="268"
+          font-family="Arial, sans-serif"
           font-size="17"
           font-weight="600"
           fill="#F1F5F9">
@@ -197,158 +296,179 @@
       AI Enthusiast
     </text>
 
-    <text x="65" y="307"
-          font-family="Arial, Helvetica, sans-serif"
+    <text x="67" y="307"
+          font-family="Arial, sans-serif"
           font-size="14"
           fill="#94A3B8">
       Turning logic into solutions and ideas into software.
     </text>
 
-    <!-- ===================================== -->
-    <!-- SKILL TAGS                            -->
-    <!-- ===================================== -->
-
-    <g font-family="Arial, Helvetica, sans-serif"
+    <!-- Skill tags -->
+    <g font-family="Arial, sans-serif"
        font-size="11" font-weight="600">
 
-      <rect x="65" y="331" width="66" height="27"
+      <rect x="66" y="332" width="69" height="28"
             rx="7" fill="#172338" stroke="#334155"/>
-      <text x="98" y="349"
+      <text x="100.5" y="350"
             text-anchor="middle" fill="#67E8F9">C / C++</text>
 
-      <rect x="140" y="331" width="77" height="27"
+      <rect x="144" y="332" width="78" height="28"
             rx="7" fill="#172338" stroke="#334155"/>
-      <text x="178.5" y="349"
+      <text x="183" y="350"
             text-anchor="middle" fill="#A5B4FC">REACT</text>
 
-      <rect x="226" y="331" width="89" height="27"
+      <rect x="231" y="332" width="87" height="28"
             rx="7" fill="#172338" stroke="#334155"/>
-      <text x="270.5" y="349"
+      <text x="274.5" y="350"
             text-anchor="middle" fill="#C4B5FD">NEXT.JS</text>
 
-      <rect x="324" y="331" width="85" height="27"
+      <rect x="327" y="332" width="84" height="28"
             rx="7" fill="#172338" stroke="#334155"/>
-      <text x="366.5" y="349"
+      <text x="369" y="350"
             text-anchor="middle" fill="#86EFAC">PYTHON</text>
 
-      <rect x="418" y="331" width="74" height="27"
+      <rect x="420" y="332" width="68" height="28"
             rx="7" fill="#172338" stroke="#334155"/>
-      <text x="455" y="349"
+      <text x="454" y="350"
             text-anchor="middle" fill="#FDE68A">SQL</text>
     </g>
 
-    <!-- ===================================== -->
-    <!-- RIGHT TERMINAL                        -->
-    <!-- ===================================== -->
+    <!-- ================================= -->
+    <!-- TERMINAL PANEL                    -->
+    <!-- ================================= -->
 
-    <rect x="765" y="112" width="365" height="230"
+    <rect x="758" y="111" width="377" height="239"
           rx="14"
-          fill="url(#glass)"
+          fill="url(#panel)"
           stroke="#475569"
-          stroke-opacity=".65"/>
+          stroke-opacity=".8"/>
 
-    <!-- Terminal top bar -->
-    <path d="M779 112H1116Q1130 112 1130 126V148H765V126Q765 112 779 112Z"
+    <path d="M772 111H1121Q1135 111 1135 125V148H758V125Q758 111 772 111Z"
           fill="#1E293B"/>
 
-    <circle cx="787" cy="130" r="4" fill="#F87171"/>
-    <circle cx="802" cy="130" r="4" fill="#FBBF24"/>
-    <circle cx="817" cy="130" r="4" fill="#34D399"/>
+    <circle cx="780" cy="130" r="4" fill="#F87171"/>
+    <circle cx="795" cy="130" r="4" fill="#FBBF24"/>
+    <circle cx="810" cy="130" r="4" fill="#34D399"/>
 
-    <text x="948" y="134"
+    <text x="946" y="134"
           text-anchor="middle"
           font-family="monospace"
           font-size="11"
           fill="#94A3B8">
-      profile.ts
+      developer.ts
     </text>
 
-    <!-- Terminal code -->
+    <!-- Terminal content -->
     <g font-family="monospace" font-size="12">
 
-      <text x="790" y="180" fill="#C084FC">const</text>
-      <text x="836" y="180" fill="#67E8F9">munim</text>
-      <text x="882" y="180" fill="#E2E8F0">= {</text>
+      <text x="783" y="179" fill="#C084FC">const</text>
+      <text x="829" y="179" fill="#67E8F9">munim</text>
+      <text x="875" y="179" fill="#E2E8F0">= {</text>
 
-      <text x="805" y="207" fill="#94A3B8">profession:</text>
-      <text x="895" y="207" fill="#86EFAC">"Developer",</text>
+      <text x="798" y="207" fill="#94A3B8">role:</text>
+      <text x="846" y="207" fill="#86EFAC">"Developer",</text>
 
-      <text x="805" y="234" fill="#94A3B8">strength:</text>
-      <text x="880" y="234" fill="#FDE68A">"Problem Solving",</text>
+      <text x="798" y="235" fill="#94A3B8">focus:</text>
+      <text x="855" y="235" fill="#C4B5FD">"Software &amp; AI",</text>
 
-      <text x="805" y="261" fill="#94A3B8">problems:</text>
-      <text x="880" y="261" fill="#67E8F9">"600+",</text>
+      <text x="798" y="263" fill="#94A3B8">solved:</text>
+      <text x="860" y="263" fill="#67E8F9">"600+ Problems",</text>
 
-      <text x="805" y="288" fill="#94A3B8">interests:</text>
-      <text x="885" y="288" fill="#C4B5FD">["AI", "ML"]</text>
+      <text x="798" y="291" fill="#94A3B8">mindset:</text>
+      <text x="870" y="291" fill="#FDE68A">"Always Learning"</text>
 
-      <text x="790" y="317" fill="#E2E8F0">};</text>
+      <text x="783" y="320" fill="#E2E8F0">};</text>
+
+      <rect x="801" y="326" width="7" height="13"
+            rx="1" fill="#67E8F9" class="blink"/>
     </g>
 
-    <!-- Terminal bottom accent -->
-    <rect x="765" y="340" width="365" height="2"
-          fill="url(#accentGradient)"/>
+    <!-- Terminal scan highlight -->
+    <rect x="770" y="151" width="350" height="1"
+          fill="#38BDF8" opacity=".6" class="flow"
+          stroke="#38BDF8" stroke-dasharray="8 15"/>
 
-    <!-- ===================================== -->
-    <!-- NEURAL NETWORK / AI VISUALIZATION     -->
-    <!-- ===================================== -->
+    <!-- ================================= -->
+    <!-- NEURAL NETWORK                    -->
+    <!-- ================================= -->
 
-    <g fill="none" stroke-width="1.3"
-       stroke-opacity=".55">
+    <g class="orbit" fill="none"
+       stroke="#38BDF8" stroke-opacity=".5">
 
-      <path d="M1050 180L1090 160L1120 190"
-            stroke="#38BDF8"/>
+      <circle cx="1040" cy="220" r="105"
+              stroke-dasharray="3 12"/>
 
-      <path d="M1050 180L1085 220L1120 190"
-            stroke="#8B5CF6"/>
+      <circle cx="1040" cy="220" r="88"
+              stroke="#A78BFA"
+              stroke-opacity=".3"
+              stroke-dasharray="2 10"/>
+    </g>
 
-      <path d="M1090 160L1085 220"
+    <g class="reverseOrbit" fill="none"
+       stroke="#818CF8" stroke-opacity=".5">
+
+      <ellipse cx="1040" cy="220" rx="122" ry="44"
+               stroke-dasharray="4 8"/>
+    </g>
+
+    <!-- Neural network nodes -->
+    <g stroke-width="1.5" fill="none"
+       stroke-opacity=".65">
+
+      <path d="M1040 180L1090 205L1070 260L1015 275L990 220L1040 180"
+            stroke="#38BDF8"
+            stroke-dasharray="5 6"
+            class="flow"/>
+
+      <path d="M1040 180L1015 275"
+            stroke="#A78BFA"/>
+
+      <path d="M990 220L1090 205"
             stroke="#818CF8"/>
 
-      <path d="M1050 180L1020 145"
-            stroke="#22D3EE"/>
-
-      <path d="M1120 190L1148 150"
-            stroke="#A78BFA"/>
+      <path d="M1040 180L1070 260"
+            stroke="#C084FC"/>
     </g>
 
-    <g>
-      <circle cx="1050" cy="180" r="5" fill="#22D3EE"/>
-      <circle cx="1090" cy="160" r="5" fill="#818CF8"/>
-      <circle cx="1120" cy="190" r="5" fill="#C084FC"/>
-      <circle cx="1085" cy="220" r="5" fill="#38BDF8"/>
-      <circle cx="1020" cy="145" r="4" fill="#22D3EE"/>
-      <circle cx="1148" cy="150" r="4" fill="#A78BFA"/>
+    <g filter="url(#softGlow)">
+      <circle cx="1040" cy="180" r="5"
+              fill="#22D3EE" class="pulse"/>
+      <circle cx="1090" cy="205" r="5"
+              fill="#818CF8" class="pulse"/>
+      <circle cx="1070" cy="260" r="5"
+              fill="#C084FC" class="pulse"/>
+      <circle cx="1015" cy="275" r="5"
+              fill="#38BDF8" class="pulse"/>
+      <circle cx="990" cy="220" r="5"
+              fill="#A78BFA" class="pulse"/>
     </g>
 
-    <!-- ===================================== -->
-    <!-- BOTTOM INFORMATION                    -->
-    <!-- ===================================== -->
+    <!-- ================================= -->
+    <!-- FOOTER                            -->
+    <!-- ================================= -->
 
-    <rect x="65" y="377" width="1070" height="1"
-          fill="#334155" opacity=".7"/>
+    <rect x="65" y="381" width="1070" height="1"
+          fill="#334155"/>
 
-    <g font-family="Arial, Helvetica, sans-serif"
+    <g font-family="Arial, sans-serif"
        font-size="11"
        fill="#94A3B8">
 
-      <text x="66" y="401">
+      <text x="66" y="407">
         COMPUTER SCIENCE &amp; ENGINEERING
       </text>
 
-      <text x="600" y="401" text-anchor="middle">
+      <text x="600" y="407" text-anchor="middle">
         BANGLADESH
       </text>
 
-      <text x="1132" y="401" text-anchor="end">
+      <text x="1134" y="407" text-anchor="end">
         600+ PROBLEMS SOLVED
       </text>
     </g>
 
-    <!-- Decorative accent -->
-    <rect x="65" y="415" width="1070" height="3"
-          rx="1.5"
-          fill="url(#accentGradient)"/>
+    <rect x="65" y="422" width="1070" height="3"
+          rx="1.5" fill="url(#accent)"/>
 
   </g>
 </svg>
