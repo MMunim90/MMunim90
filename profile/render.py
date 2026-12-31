@@ -593,6 +593,18 @@ def generate_readme(config):
 
 </div>
 
+## 📊 GitHub Contribution Activity
+
+<div align="center">
+
+<img
+    src="https://github-readme-activity-graph.vercel.app/graph?username={username}&bg_color=0B1120&color=38BDF8&line=8B5CF6&point=22D3EE&area=true&hide_border=true"
+    width="100%"
+    alt="GitHub Contribution Activity Graph"
+/>
+
+</div>
+
 """
 
     for card in cards:
