@@ -57,6 +57,15 @@
 </div>
 
 
+<div align="center">
+
+<img src="./profile/assets/divider.svg"
+     width="100%"
+     alt="Section divider"/>
+
+</div>
+
+
 <a id="technology-stack"></a>
 
 ## Tech Stack
@@ -66,6 +75,15 @@
 <img src="./profile/cards/03-stack.svg"
      width="100%"
      alt="Tech Stack"/>
+
+</div>
+
+
+<div align="center">
+
+<img src="./profile/assets/divider.svg"
+     width="100%"
+     alt="Section divider"/>
 
 </div>
 
@@ -83,6 +101,15 @@
 </div>
 
 
+<div align="center">
+
+<img src="./profile/assets/divider.svg"
+     width="100%"
+     alt="Section divider"/>
+
+</div>
+
+
 <a id="competitive-programming"></a>
 
 ## Competitive Programming
@@ -92,6 +119,15 @@
 <img src="./profile/cards/05-contributions.svg"
      width="100%"
      alt="Competitive Programming"/>
+
+</div>
+
+
+<div align="center">
+
+<img src="./profile/assets/divider.svg"
+     width="100%"
+     alt="Section divider"/>
 
 </div>
 
@@ -109,6 +145,15 @@
 </div>
 
 
+<div align="center">
+
+<img src="./profile/assets/divider.svg"
+     width="100%"
+     alt="Section divider"/>
+
+</div>
+
+
 <a id="featured-projects"></a>
 
 ## Featured Projects
@@ -122,6 +167,15 @@
 </div>
 
 
+<div align="center">
+
+<img src="./profile/assets/divider.svg"
+     width="100%"
+     alt="Section divider"/>
+
+</div>
+
+
 <a id="learning-interests"></a>
 
 ## Learning & Interests
@@ -131,6 +185,15 @@
 <img src="./profile/cards/07-journey.svg"
      width="100%"
      alt="Learning &amp; Interests"/>
+
+</div>
+
+
+<div align="center">
+
+<img src="./profile/assets/divider.svg"
+     width="100%"
+     alt="Section divider"/>
 
 </div>
 
