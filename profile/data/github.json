@@ -13,8 +13,8 @@
         "total_stars": 33,
         "total_forks": 0,
         "languages": {
+            "Python": 22,
             "PLpgSQL": 1,
-            "Python": 21,
             "JavaScript": 83,
             "HTML": 43,
             "TypeScript": 8,
@@ -27,6 +27,15 @@
             "Java": 1
         },
         "recent_repositories": [
+            {
+                "name": "MMunim90",
+                "description": null,
+                "url": "https://github.com/MMunim90/MMunim90",
+                "language": "Python",
+                "stars": 0,
+                "forks": 0,
+                "updated_at": "2026-12-31T18:34:54Z"
+            },
             {
                 "name": "SQL-Database-Revision",
                 "description": null,
@@ -71,17 +80,8 @@
                 "stars": 0,
                 "forks": 0,
                 "updated_at": "2026-12-06T10:50:18Z"
-            },
-            {
-                "name": "Colab-Notebooks",
-                "description": null,
-                "url": "https://github.com/MMunim90/Colab-Notebooks",
-                "language": "Jupyter Notebook",
-                "stars": 0,
-                "forks": 0,
-                "updated_at": "2026-11-26T05:24:32Z"
             }
         ]
     },
-    "last_updated": "2026-12-31T18:24:39.211414+00:00"
+    "last_updated": "2026-12-31T18:38:46.582475+00:00"
 }
