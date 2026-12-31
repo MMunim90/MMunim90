@@ -1,219 +1,354 @@
 
 <svg xmlns="http://www.w3.org/2000/svg"
      width="1200"
-     height="380"
-     viewBox="0 0 1200 380"
+     height="420"
+     viewBox="0 0 1200 420"
      role="img"
-     aria-labelledby="title description">
+     aria-labelledby="title desc">
 
-  <title id="title">MD. Shahan Al Munim — Developer Profile</title>
-  <desc id="description">
-    Competitive Programmer, Problem Solver and Software Developer.
-    CSE student with over 600 programming problems solved.
+  <title id="title">MD. Shahan Al Munim — Developer Portfolio</title>
+  <desc id="desc">
+    Competitive Programmer, Problem Solver, Software Developer,
+    and AI Enthusiast. CSE Student with over 600 problems solved.
   </desc>
 
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#080B14"/>
-      <stop offset="55%" stop-color="#101629"/>
-      <stop offset="100%" stop-color="#17132D"/>
+    <!-- Background -->
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#070A13"/>
+      <stop offset="48%" stop-color="#101629"/>
+      <stop offset="100%" stop-color="#17112B"/>
     </linearGradient>
 
-    <linearGradient id="name" x1="0" y1="0" x2="1" y2="0">
+    <!-- Typography -->
+    <linearGradient id="nameGradient" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0%" stop-color="#67E8F9"/>
-      <stop offset="50%" stop-color="#818CF8"/>
+      <stop offset="45%" stop-color="#818CF8"/>
       <stop offset="100%" stop-color="#C084FC"/>
     </linearGradient>
 
-    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+    <!-- Accent -->
+    <linearGradient id="accentGradient" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0%" stop-color="#22D3EE"/>
-      <stop offset="100%" stop-color="#8B5CF6"/>
+      <stop offset="50%" stop-color="#6366F1"/>
+      <stop offset="100%" stop-color="#A855F7"/>
     </linearGradient>
 
-    <linearGradient id="panel" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#172238"/>
-      <stop offset="100%" stop-color="#111827"/>
+    <!-- Glass -->
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1E293B" stop-opacity=".94"/>
+      <stop offset="100%" stop-color="#111827" stop-opacity=".85"/>
     </linearGradient>
 
-    <pattern id="grid" width="36" height="36"
+    <!-- Glow -->
+    <radialGradient id="blueGlow">
+      <stop offset="0%" stop-color="#2563EB" stop-opacity=".32"/>
+      <stop offset="100%" stop-color="#2563EB" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="purpleGlow">
+      <stop offset="0%" stop-color="#9333EA" stop-opacity=".22"/>
+      <stop offset="100%" stop-color="#9333EA" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Grid -->
+    <pattern id="grid" width="32" height="32"
              patternUnits="userSpaceOnUse">
-      <path d="M36 0H0V36"
+      <path d="M32 0H0V32"
             fill="none"
             stroke="#94A3B8"
-            stroke-opacity=".055"/>
+            stroke-opacity=".055"
+            stroke-width="1"/>
     </pattern>
 
-    <clipPath id="rounded">
-      <rect width="1200" height="380" rx="18"/>
+    <!-- Dot pattern -->
+    <pattern id="dots" width="20" height="20"
+             patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1"
+              fill="#94A3B8" opacity=".22"/>
+    </pattern>
+
+    <clipPath id="bannerClip">
+      <rect width="1200" height="420" rx="20"/>
     </clipPath>
   </defs>
 
-  <g clip-path="url(#rounded)">
+  <g clip-path="url(#bannerClip)">
 
-    <!-- Background -->
-    <rect width="1200" height="380" fill="url(#bg)"/>
-    <rect width="1200" height="380" fill="url(#grid)"/>
+    <!-- ===================================== -->
+    <!-- BACKGROUND                            -->
+    <!-- ===================================== -->
 
-    <!-- Ambient shapes -->
-    <circle cx="1080" cy="90" r="210"
-            fill="#4F46E5" opacity=".09"/>
-    <circle cx="1080" cy="90" r="145"
-            fill="none" stroke="#818CF8"
-            stroke-opacity=".12"/>
+    <rect width="1200" height="420" fill="url(#background)"/>
+    <rect width="1200" height="420" fill="url(#grid)"/>
 
-    <circle cx="40" cy="360" r="170"
-            fill="#0891B2" opacity=".06"/>
+    <ellipse cx="1000" cy="100" rx="300" ry="250"
+             fill="url(#blueGlow)"/>
 
-    <!-- Top identity label -->
-    <rect x="66" y="42" width="188" height="29"
-          rx="14.5"
+    <ellipse cx="650" cy="430" rx="350" ry="220"
+             fill="url(#purpleGlow)"/>
+
+    <rect x="870" y="0" width="330" height="420"
+          fill="url(#dots)" opacity=".5"/>
+
+    <!-- Background geometric lines -->
+    <g fill="none" stroke="#64748B"
+       stroke-opacity=".12" stroke-width="1">
+
+      <path d="M750 0L1200 450"/>
+      <path d="M850 0L1200 350"/>
+      <path d="M950 0L1200 250"/>
+
+      <path d="M0 350L350 0"/>
+      <path d="M0 400L400 0"/>
+    </g>
+
+    <!-- ===================================== -->
+    <!-- BRAND MARK                            -->
+    <!-- ===================================== -->
+
+    <rect x="62" y="40" width="42" height="42"
+          rx="12"
           fill="#172338"
           stroke="#334155"/>
 
-    <circle cx="84" cy="56.5" r="4"
-            fill="#34D399"/>
-
-    <text x="98" y="61"
-          font-family="Arial, Helvetica, sans-serif"
-          font-size="11"
-          font-weight="700"
-          letter-spacing="1.5"
-          fill="#CBD5E1">
-      GITHUB PROFILE
+    <text x="83" y="68"
+          text-anchor="middle"
+          font-family="monospace"
+          font-size="20"
+          font-weight="bold"
+          fill="url(#nameGradient)">
+      M
     </text>
 
-    <!-- Greeting -->
-    <text x="68" y="119"
+    <text x="118" y="57"
           font-family="Arial, Helvetica, sans-serif"
-          font-size="18"
+          font-size="12"
+          font-weight="700"
+          letter-spacing="2"
+          fill="#E2E8F0">
+      MMUNIM
+    </text>
+
+    <text x="118" y="73"
+          font-family="Arial, Helvetica, sans-serif"
+          font-size="9"
+          letter-spacing="1.5"
+          fill="#64748B">
+      DEVELOPER / PROBLEM SOLVER
+    </text>
+
+    <!-- Status -->
+    <rect x="928" y="43" width="207" height="34"
+          rx="17"
+          fill="#13251F"
+          stroke="#22543D"/>
+
+    <circle cx="947" cy="60" r="4"
+            fill="#34D399"/>
+
+    <text x="960" y="64"
+          font-family="Arial, Helvetica, sans-serif"
+          font-size="10"
+          font-weight="700"
+          letter-spacing="1"
+          fill="#A7F3D0">
+      ALWAYS LEARNING &amp; BUILDING
+    </text>
+
+    <!-- ===================================== -->
+    <!-- MAIN INTRODUCTION                     -->
+    <!-- ===================================== -->
+
+    <text x="65" y="137"
+          font-family="Arial, Helvetica, sans-serif"
+          font-size="17"
           fill="#94A3B8">
       Hello, I'm
     </text>
 
-    <!-- Name -->
-    <text x="64" y="174"
+    <text x="60" y="198"
           font-family="Arial, Helvetica, sans-serif"
-          font-size="43"
+          font-size="49"
           font-weight="800"
-          letter-spacing="-1.5"
-          fill="url(#name)">
+          letter-spacing="-1.8"
+          fill="url(#nameGradient)">
       MD. Shahan Al Munim
     </text>
 
-    <!-- Professional roles -->
-    <text x="68" y="211"
+    <!-- Role lines -->
+    <text x="65" y="239"
           font-family="Arial, Helvetica, sans-serif"
-          font-size="16"
+          font-size="17"
           font-weight="600"
-          fill="#E2E8F0">
+          fill="#F1F5F9">
       Competitive Programmer
       <tspan fill="#64748B"> / </tspan>
       Problem Solver
     </text>
 
-    <text x="68" y="236"
+    <text x="65" y="267"
           font-family="Arial, Helvetica, sans-serif"
-          font-size="16"
+          font-size="17"
           font-weight="600"
-          fill="#E2E8F0">
+          fill="#F1F5F9">
       Software Developer
       <tspan fill="#64748B"> / </tspan>
       AI Enthusiast
     </text>
 
-    <!-- Tagline -->
-    <text x="68" y="274"
+    <text x="65" y="307"
           font-family="Arial, Helvetica, sans-serif"
           font-size="14"
           fill="#94A3B8">
-      Building solutions through code, logic and continuous learning.
+      Turning logic into solutions and ideas into software.
     </text>
 
-    <!-- Divider -->
-    <rect x="68" y="299" width="650" height="1"
-          fill="#334155" opacity=".8"/>
+    <!-- ===================================== -->
+    <!-- SKILL TAGS                            -->
+    <!-- ===================================== -->
 
-    <!-- Bottom metadata -->
     <g font-family="Arial, Helvetica, sans-serif"
-       font-size="12"
-       fill="#CBD5E1">
+       font-size="11" font-weight="600">
 
-      <circle cx="76" cy="330" r="4" fill="#38BDF8"/>
-      <text x="90" y="334">CSE Student</text>
+      <rect x="65" y="331" width="66" height="27"
+            rx="7" fill="#172338" stroke="#334155"/>
+      <text x="98" y="349"
+            text-anchor="middle" fill="#67E8F9">C / C++</text>
 
-      <circle cx="218" cy="330" r="4" fill="#A78BFA"/>
-      <text x="232" y="334">Bangladesh</text>
+      <rect x="140" y="331" width="77" height="27"
+            rx="7" fill="#172338" stroke="#334155"/>
+      <text x="178.5" y="349"
+            text-anchor="middle" fill="#A5B4FC">REACT</text>
 
-      <circle cx="365" cy="330" r="4" fill="#34D399"/>
-      <text x="379" y="334">600+ Problems Solved</text>
+      <rect x="226" y="331" width="89" height="27"
+            rx="7" fill="#172338" stroke="#334155"/>
+      <text x="270.5" y="349"
+            text-anchor="middle" fill="#C4B5FD">NEXT.JS</text>
+
+      <rect x="324" y="331" width="85" height="27"
+            rx="7" fill="#172338" stroke="#334155"/>
+      <text x="366.5" y="349"
+            text-anchor="middle" fill="#86EFAC">PYTHON</text>
+
+      <rect x="418" y="331" width="74" height="27"
+            rx="7" fill="#172338" stroke="#334155"/>
+      <text x="455" y="349"
+            text-anchor="middle" fill="#FDE68A">SQL</text>
     </g>
 
-    <!-- Right coding panel -->
-    <rect x="785" y="75" width="345" height="224"
-          rx="13"
-          fill="url(#panel)"
-          stroke="#334155"
-          stroke-width="1"/>
+    <!-- ===================================== -->
+    <!-- RIGHT TERMINAL                        -->
+    <!-- ===================================== -->
 
-    <!-- Terminal header -->
-    <path d="M798 75H1117Q1130 75 1130 88V111H785V88Q785 75 798 75Z"
+    <rect x="765" y="112" width="365" height="230"
+          rx="14"
+          fill="url(#glass)"
+          stroke="#475569"
+          stroke-opacity=".65"/>
+
+    <!-- Terminal top bar -->
+    <path d="M779 112H1116Q1130 112 1130 126V148H765V126Q765 112 779 112Z"
           fill="#1E293B"/>
 
-    <circle cx="805" cy="93" r="4" fill="#F87171"/>
-    <circle cx="820" cy="93" r="4" fill="#FBBF24"/>
-    <circle cx="835" cy="93" r="4" fill="#34D399"/>
+    <circle cx="787" cy="130" r="4" fill="#F87171"/>
+    <circle cx="802" cy="130" r="4" fill="#FBBF24"/>
+    <circle cx="817" cy="130" r="4" fill="#34D399"/>
 
-    <text x="955" y="97"
+    <text x="948" y="134"
           text-anchor="middle"
           font-family="monospace"
           font-size="11"
           fill="#94A3B8">
-      developer.ts
+      profile.ts
     </text>
 
-    <!-- Code illustration -->
-    <g font-family="monospace" font-size="13">
+    <!-- Terminal code -->
+    <g font-family="monospace" font-size="12">
 
-      <text x="807" y="143" fill="#C084FC">const</text>
-      <text x="850" y="143" fill="#67E8F9">developer</text>
-      <text x="925" y="143" fill="#E2E8F0">= {</text>
+      <text x="790" y="180" fill="#C084FC">const</text>
+      <text x="836" y="180" fill="#67E8F9">munim</text>
+      <text x="882" y="180" fill="#E2E8F0">= {</text>
 
-      <text x="823" y="170" fill="#94A3B8">role:</text>
-      <text x="870" y="170" fill="#A5F3FC">"Problem Solver",</text>
+      <text x="805" y="207" fill="#94A3B8">profession:</text>
+      <text x="895" y="207" fill="#86EFAC">"Developer",</text>
 
-      <text x="823" y="197" fill="#94A3B8">focus:</text>
-      <text x="878" y="197" fill="#C4B5FD">"Software &amp; AI",</text>
+      <text x="805" y="234" fill="#94A3B8">strength:</text>
+      <text x="880" y="234" fill="#FDE68A">"Problem Solving",</text>
 
-      <text x="823" y="224" fill="#94A3B8">solved:</text>
-      <text x="885" y="224" fill="#86EFAC">"600+ Problems",</text>
+      <text x="805" y="261" fill="#94A3B8">problems:</text>
+      <text x="880" y="261" fill="#67E8F9">"600+",</text>
 
-      <text x="823" y="251" fill="#94A3B8">mindset:</text>
-      <text x="895" y="251" fill="#FDE68A">"Always Learning"</text>
+      <text x="805" y="288" fill="#94A3B8">interests:</text>
+      <text x="885" y="288" fill="#C4B5FD">["AI", "ML"]</text>
 
-      <text x="807" y="278" fill="#E2E8F0">};</text>
+      <text x="790" y="317" fill="#E2E8F0">};</text>
     </g>
 
-    <!-- Terminal accent -->
-    <rect x="785" y="299" width="345" height="2"
-          fill="url(#accent)"/>
+    <!-- Terminal bottom accent -->
+    <rect x="765" y="340" width="365" height="2"
+          fill="url(#accentGradient)"/>
 
-    <!-- Right vertical accent -->
-    <rect x="1150" y="42" width="3" height="285"
-          rx="1.5" fill="url(#accent)"/>
+    <!-- ===================================== -->
+    <!-- NEURAL NETWORK / AI VISUALIZATION     -->
+    <!-- ===================================== -->
 
-    <!-- Bottom accent -->
-    <rect x="66" y="363" width="1068" height="3"
-          rx="1.5" fill="url(#accent)"/>
+    <g fill="none" stroke-width="1.3"
+       stroke-opacity=".55">
 
-    <!-- Small decorative label -->
-    <text x="1125" y="345"
-          text-anchor="end"
-          font-family="monospace"
-          font-size="10"
-          letter-spacing="1"
-          fill="#64748B">
-      MMUNIM / 2027
-    </text>
+      <path d="M1050 180L1090 160L1120 190"
+            stroke="#38BDF8"/>
+
+      <path d="M1050 180L1085 220L1120 190"
+            stroke="#8B5CF6"/>
+
+      <path d="M1090 160L1085 220"
+            stroke="#818CF8"/>
+
+      <path d="M1050 180L1020 145"
+            stroke="#22D3EE"/>
+
+      <path d="M1120 190L1148 150"
+            stroke="#A78BFA"/>
+    </g>
+
+    <g>
+      <circle cx="1050" cy="180" r="5" fill="#22D3EE"/>
+      <circle cx="1090" cy="160" r="5" fill="#818CF8"/>
+      <circle cx="1120" cy="190" r="5" fill="#C084FC"/>
+      <circle cx="1085" cy="220" r="5" fill="#38BDF8"/>
+      <circle cx="1020" cy="145" r="4" fill="#22D3EE"/>
+      <circle cx="1148" cy="150" r="4" fill="#A78BFA"/>
+    </g>
+
+    <!-- ===================================== -->
+    <!-- BOTTOM INFORMATION                    -->
+    <!-- ===================================== -->
+
+    <rect x="65" y="377" width="1070" height="1"
+          fill="#334155" opacity=".7"/>
+
+    <g font-family="Arial, Helvetica, sans-serif"
+       font-size="11"
+       fill="#94A3B8">
+
+      <text x="66" y="401">
+        COMPUTER SCIENCE &amp; ENGINEERING
+      </text>
+
+      <text x="600" y="401" text-anchor="middle">
+        BANGLADESH
+      </text>
+
+      <text x="1132" y="401" text-anchor="end">
+        600+ PROBLEMS SOLVED
+      </text>
+    </g>
+
+    <!-- Decorative accent -->
+    <rect x="65" y="415" width="1070" height="3"
+          rx="1.5"
+          fill="url(#accentGradient)"/>
 
   </g>
 </svg>
