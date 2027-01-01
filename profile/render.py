@@ -760,6 +760,7 @@ def generate_readme(config):
         if not card_path.exists():
             continue
 
+        # Generate profile card
         readme += f"""
 <a id="{anchor}"></a>
 
@@ -775,7 +776,91 @@ def generate_readme(config):
 
 """
 
-        # Section divider
+        # ======================================
+        # REAL CLICKABLE SOCIAL LINKS
+        # ======================================
+
+        if anchor == "connect-with-me":
+
+            social_labels = {
+        "github": "GitHub",
+        "linkedin": "LinkedIn",
+        "portfolio": "Portfolio",
+        "youtube": "YouTube",
+        "x": "X",
+        "discord": "Discord",
+        "sololearn": "SoloLearn",
+        "stackoverflow": "Stack Overflow",
+        "kaggle": "Kaggle",
+        "slideshare": "SlideShare"
+    }
+
+    clickable_links = []
+
+    for key, label_text in social_labels.items():
+
+        url = social_links.get(key)
+
+        if url:
+
+            clickable_links.append(
+                f"[**{label_text}**]({url})"
+            )
+
+    if clickable_links:
+
+        readme += (
+            '\n<div align="center">\n\n'
+            + " &nbsp; · &nbsp; ".join(clickable_links)
+            + '\n\n</div>\n\n'
+        )
+
+        # ======================================
+        # REAL CLICKABLE PROJECT LINKS
+        # ======================================
+
+        if anchor == "featured-projects":
+
+            github_data = load_github_data()
+
+            repo_stats = github_data.get("repository_statistics", {})
+            projects = repo_stats.get("recent_repositories", [])
+
+            if projects:
+
+                readme += """
+        ### Explore My Projects
+
+        <div align="center">
+
+        """
+
+                for project in projects[:6]:
+
+                    project_name = project.get("name", "Repository")
+
+                    project_url = (
+                        project.get("html_url")
+                        or project.get("url", "")
+                    )
+
+                    if project_url:
+
+                        readme += (
+                            f"[**{escape(project_name)}**]"
+                            f"({project_url}) &nbsp; "
+                        )
+
+                readme += """
+
+        </div>
+
+        """
+
+        # ======================================
+        # SECTION DIVIDER
+        # ======================================
+
         if index < len(sections) - 1 and divider_path.exists():
 
             readme += """

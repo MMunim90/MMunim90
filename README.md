@@ -57,15 +57,6 @@
 </div>
 
 
-<div align="center">
-
-<img src="./profile/assets/divider.svg"
-     width="100%"
-     alt="Section divider"/>
-
-</div>
-
-
 <a id="technology-stack"></a>
 
 ## Tech Stack
@@ -75,15 +66,6 @@
 <img src="./profile/cards/03-stack.svg"
      width="100%"
      alt="Tech Stack"/>
-
-</div>
-
-
-<div align="center">
-
-<img src="./profile/assets/divider.svg"
-     width="100%"
-     alt="Section divider"/>
 
 </div>
 
@@ -101,15 +83,6 @@
 </div>
 
 
-<div align="center">
-
-<img src="./profile/assets/divider.svg"
-     width="100%"
-     alt="Section divider"/>
-
-</div>
-
-
 <a id="competitive-programming"></a>
 
 ## Competitive Programming
@@ -119,15 +92,6 @@
 <img src="./profile/cards/05-contributions.svg"
      width="100%"
      alt="Competitive Programming"/>
-
-</div>
-
-
-<div align="center">
-
-<img src="./profile/assets/divider.svg"
-     width="100%"
-     alt="Section divider"/>
 
 </div>
 
@@ -145,15 +109,6 @@
 </div>
 
 
-<div align="center">
-
-<img src="./profile/assets/divider.svg"
-     width="100%"
-     alt="Section divider"/>
-
-</div>
-
-
 <a id="featured-projects"></a>
 
 ## Featured Projects
@@ -163,15 +118,6 @@
 <img src="./profile/cards/06-projects.svg"
      width="100%"
      alt="Featured Projects"/>
-
-</div>
-
-
-<div align="center">
-
-<img src="./profile/assets/divider.svg"
-     width="100%"
-     alt="Section divider"/>
 
 </div>
 
@@ -189,15 +135,6 @@
 </div>
 
 
-<div align="center">
-
-<img src="./profile/assets/divider.svg"
-     width="100%"
-     alt="Section divider"/>
-
-</div>
-
-
 <a id="connect-with-me"></a>
 
 ## Connect With Me
@@ -207,6 +144,13 @@
 <img src="./profile/cards/08-connect.svg"
      width="100%"
      alt="Connect With Me"/>
+
+</div>
+
+
+<div align="center">
+
+[**GitHub**](https://github.com/MMunim) &nbsp; · &nbsp; [**LinkedIn**](https://www.linkedin.com/in/m-munim/) &nbsp; · &nbsp; [**Portfolio**](https://mmunim.netlify.app) &nbsp; · &nbsp; [**YouTube**](https://www.youtube.com/@learnlogicwithmunim) &nbsp; · &nbsp; [**X**](https://x.com/__munim__) &nbsp; · &nbsp; [**Discord**](https://discord.gg/eKX8akK3r) &nbsp; · &nbsp; [**SoloLearn**](https://www.sololearn.com/en/profile/29786474) &nbsp; · &nbsp; [**Stack Overflow**](https://stackoverflow.com/users/29070864/munim) &nbsp; · &nbsp; [**Kaggle**](https://www.kaggle.com/munim9) &nbsp; · &nbsp; [**SlideShare**](https://www.slideshare.net/0323643802)
 
 </div>
 
