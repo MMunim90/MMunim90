@@ -915,19 +915,31 @@ def generate_readme(config):
                     f'<a href="{escape(url, quote=True)}" '
                     f'target="_blank" rel="noopener noreferrer">'
                     f'<img src="./profile/cards/social/{filename_social}" '
-                    f'width="100%" alt="{escape(label_text)}"/>'
+                    f'width="23%" alt="{escape(label_text)}"/>'
                     f'</a>'
                 )
 
                 social_items.append(button_html)
 
-            # Display clickable buttons without an HTML table
-            readme += '<div align="center">\n\n'
+            # Display 4 clickable social cards per row without a table
+            readme += '\n<div align="center">\n\n'
 
-            for item in social_items:
-                readme += item + ' &nbsp; '
+            for i in range(0, len(social_items), 4):
 
-            readme += '\n\n</div>\n\n'
+                row_items = social_items[i:i + 4]
+
+                readme += '<div align="center">\n\n'
+
+                for item in row_items:
+                    item = item.replace(
+                        'width="100%"',
+                        'width="23%"'
+                    )
+                    readme += item + ' &nbsp; '
+
+                readme += '\n\n</div>\n\n'
+
+            readme += '</div>\n\n'
 
         else:
 
