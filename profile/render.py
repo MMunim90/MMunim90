@@ -797,33 +797,25 @@ def generate_readme(config):
             "slideshare": "SlideShare"
         }
 
+        # ==========================================
+        # SOCIAL CONNECTION LINKS
+        # ==========================================
+
+        social_links = config.get("social_links", {})
         social_items = []
 
-        for key, label_text in social_labels.items():
-
-            url = social_links.get(key)
-
+        for name, url in social_links.items():
             if url:
-                social_items.append(
-                    f"[{label_text}]({url})"
-                )
+                label_text = name.replace("_", " ").title()
+                social_items.append(f"[{label_text}]({url})")
 
         if social_items:
-
-            readme += """
-    <div align="center">
-
-    ### Find Me Online
-
-    """
-
-            readme += " · ".join(social_items)
-
-            readme += """
-
-    </div>
-
-    """
+            readme += (
+                "\n<div align=\"center\">\n\n"
+                "### Find Me Online\n\n"
+                + " · ".join(social_items)
+                + "\n\n</div>\n\n"
+            )
 
         # ======================================
         # REAL CLICKABLE PROJECT LINKS
