@@ -598,53 +598,80 @@ def generate_journey(config):
 
 
 # ==========================================
-# SOCIAL CONNECTION CARD
+# CLICKABLE SOCIAL BUTTON ASSETS
 # ==========================================
 
 def generate_connect(config):
+
     social_links = config.get("social_links", {})
 
-    content = ""
+    social_dir = CARDS_DIR / "social"
+    social_dir.mkdir(parents=True, exist_ok=True)
 
-    for index, (name, url) in enumerate(social_links.items()):
-        column = index % 3
-        row = index // 3
+    social_labels = {
+        "github": "GitHub",
+        "linkedin": "LinkedIn",
+        "portfolio": "Portfolio",
+        "youtube": "YouTube",
+        "x": "X",
+        "discord": "Discord",
+        "sololearn": "SoloLearn",
+        "stackoverflow": "Stack Overflow",
+        "kaggle": "Kaggle",
+        "slideshare": "SlideShare"
+    }
 
-        x = 40 + column * 350
-        y = 90 + row * 48
+    for name, url in social_links.items():
 
-        content += f"""
-        <a href="{escape(url, quote=True)}">
-            <rect x="{x}" y="{y - 22}"
-                  width="320" height="34"
-                  rx="8" fill="#172338"
-                  stroke="#334155"/>
+        if not url:
+            continue
 
-            <text x="{x + 15}" y="{y}"
-                  font-family="Arial, sans-serif"
-                  font-size="14"
-                  font-weight="600"
-                  fill="#67E8F9">
-                {escape(name.title())}
-            </text>
+        label = social_labels.get(
+            name,
+            name.replace("_", " ").title()
+        )
 
-            <text x="{x + 300}" y="{y}"
-                  text-anchor="end"
-                  font-family="Arial, sans-serif"
-                  font-size="12"
-                  fill="#94A3B8">
-                ↗
-            </text>
-        </a>
-        """
+        filename = name.lower().replace("_", "-") + ".svg"
 
-    rows = (len(social_links) + 2) // 3
-    height = max(150, 100 + rows * 48)
+        svg = f'''<svg xmlns="http://www.w3.org/2000/svg"
+    width="260"
+    height="38"
+    viewBox="0 0 260 38">
 
-    save_card(
-        "08-connect.svg",
-        create_card("LET'S CONNECT", content, height)
-    )
+    <rect
+        x="1"
+        y="1"
+        width="258"
+        height="36"
+        rx="9"
+        fill="#182438"
+        stroke="#334155"
+    />
+
+    <text
+        x="13"
+        y="24"
+        fill="#67E8F9"
+        font-family="Arial, sans-serif"
+        font-size="12"
+        font-weight="bold">{escape(label)}</text>
+
+    <text
+        x="245"
+        y="23"
+        text-anchor="middle"
+        fill="#94A3B8"
+        font-family="Arial, sans-serif"
+        font-size="12">↗</text>
+
+</svg>'''
+
+        (social_dir / filename).write_text(
+            svg,
+            encoding="utf-8"
+        )
+
+    print("Generated: Individual clickable social button assets")
 
 
 
@@ -763,21 +790,94 @@ def generate_readme(config):
         if not card_path.exists():
             continue
 
-        # Generate profile card
-        readme += f"""
-<a id="{anchor}"></a>
+        # ======================================
+        # GENERATE PROFILE SECTIONS
+        # ======================================
 
-## {label}
+        if anchor == "connect-with-me":
 
-<div align="center">
+            readme += f"""
+        <a id="{anchor}"></a>
 
-<img src="./profile/cards/{filename}"
-     width="100%"
-     alt="{escape(label)}"/>
+        ## {label}
 
-</div>
+        ### LET'S CONNECT
 
-"""
+        """
+
+            social_labels = {
+                "github": "GitHub",
+                "linkedin": "LinkedIn",
+                "portfolio": "Portfolio",
+                "youtube": "YouTube",
+                "x": "X",
+                "discord": "Discord",
+                "sololearn": "SoloLearn",
+                "stackoverflow": "Stack Overflow",
+                "kaggle": "Kaggle",
+                "slideshare": "SlideShare"
+            }
+
+            social_items = []
+
+            for name, url in social_links.items():
+
+                if not url:
+                    continue
+
+                label_text = social_labels.get(
+                    name,
+                    name.replace("_", " ").title()
+                )
+
+                filename_social = name.lower().replace("_", "-") + ".svg"
+
+                button_html = (
+                    f'<a href="{escape(url, quote=True)}" '
+                    f'target="_blank" rel="noopener noreferrer">'
+                    f'<img src="./profile/cards/social/{filename_social}" '
+                    f'width="100%" alt="{escape(label_text)}"/>'
+                    f'</a>'
+                )
+
+                social_items.append(button_html)
+
+            # Build a three-column table
+            readme += '<table width="100%">\n'
+
+            for i in range(0, len(social_items), 3):
+
+                row_items = social_items[i:i + 3]
+
+                readme += "<tr>\n"
+
+                for item in row_items:
+                    readme += f'<td width="33%" align="center">{item}</td>\n'
+
+                # Fill remaining cells in the last row
+                for _ in range(3 - len(row_items)):
+                    readme += '<td width="33%"></td>\n'
+
+                readme += "</tr>\n"
+
+            readme += "</table>\n\n"
+
+        else:
+
+            readme += f"""
+        <a id="{anchor}"></a>
+
+        ## {label}
+
+        <div align="center">
+
+        <img src="./profile/cards/{filename}"
+            width="100%"
+            alt="{escape(label)}"/>
+
+        </div>
+
+        """
 
         # ======================================
         # FEATURED PROJECT LINKS

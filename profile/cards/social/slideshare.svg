@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+    width="260"
+    height="38"
+    viewBox="0 0 260 38">
+
+    <rect
+        x="1"
+        y="1"
+        width="258"
+        height="36"
+        rx="9"
+        fill="#182438"
+        stroke="#334155"
+    />
+
+    <text
+        x="13"
+        y="24"
+        fill="#67E8F9"
+        font-family="Arial, sans-serif"
+        font-size="12"
+        font-weight="bold">SlideShare</text>
+
+    <text
+        x="245"
+        y="23"
+        text-anchor="middle"
+        fill="#94A3B8"
+        font-family="Arial, sans-serif"
+        font-size="12">↗</text>
+
+</svg>
