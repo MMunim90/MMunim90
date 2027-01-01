@@ -805,8 +805,7 @@ def generate_readme(config):
 
             if url:
                 social_items.append(
-                    f'<a href="{escape(url, quote=True)}">'
-                    f'{escape(label_text)}</a>'
+                    f"[{label_text}]({url})"
                 )
 
         if social_items:
@@ -818,7 +817,7 @@ def generate_readme(config):
 
     """
 
-            readme += " &nbsp; · &nbsp; ".join(social_items)
+            readme += " · ".join(social_items)
 
             readme += """
 

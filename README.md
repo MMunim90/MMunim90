@@ -152,7 +152,7 @@
 
     ### Find Me Online
 
-    <a href="https://github.com/MMunim90">GitHub</a> &nbsp; · &nbsp; <a href="https://www.linkedin.com/in/m-munim/">LinkedIn</a> &nbsp; · &nbsp; <a href="https://mmunim.netlify.app">Portfolio</a> &nbsp; · &nbsp; <a href="https://www.youtube.com/@learnlogicwithmunim">YouTube</a> &nbsp; · &nbsp; <a href="https://x.com/__munim__">X</a> &nbsp; · &nbsp; <a href="https://discord.gg/eKX8akK3r">Discord</a> &nbsp; · &nbsp; <a href="https://www.sololearn.com/en/profile/29786474">SoloLearn</a> &nbsp; · &nbsp; <a href="https://stackoverflow.com/users/29070864/munim">Stack Overflow</a> &nbsp; · &nbsp; <a href="https://www.kaggle.com/munim9">Kaggle</a> &nbsp; · &nbsp; <a href="https://www.slideshare.net/0323643802">SlideShare</a>
+    [GitHub](https://github.com/MMunim90) · [LinkedIn](https://www.linkedin.com/in/m-munim/) · [Portfolio](https://mmunim.netlify.app) · [YouTube](https://www.youtube.com/@learnlogicwithmunim) · [X](https://x.com/__munim__) · [Discord](https://discord.gg/eKX8akK3r) · [SoloLearn](https://www.sololearn.com/en/profile/29786474) · [Stack Overflow](https://stackoverflow.com/users/29070864/munim) · [Kaggle](https://www.kaggle.com/munim9) · [SlideShare](https://www.slideshare.net/0323643802)
 
     </div>
 
