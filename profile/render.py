@@ -657,6 +657,8 @@ def generate_readme(config):
     username = config.get("username", "MMunim90")
     display_name = config.get("display_name", username)
     social_links = config.get("social_links", {})
+    
+    github_data = load_github_data()
 
     sections = [
         ("about-me", "About Me", "02-about.svg"),
@@ -783,37 +785,43 @@ def generate_readme(config):
         if anchor == "connect-with-me":
 
             social_labels = {
-        "github": "GitHub",
-        "linkedin": "LinkedIn",
-        "portfolio": "Portfolio",
-        "youtube": "YouTube",
-        "x": "X",
-        "discord": "Discord",
-        "sololearn": "SoloLearn",
-        "stackoverflow": "Stack Overflow",
-        "kaggle": "Kaggle",
-        "slideshare": "SlideShare"
-    }
+                "github": "GitHub",
+                "linkedin": "LinkedIn",
+                "portfolio": "Portfolio",
+                "youtube": "YouTube",
+                "x": "X",
+                "discord": "Discord",
+                "sololearn": "SoloLearn",
+                "stackoverflow": "Stack Overflow",
+                "kaggle": "Kaggle",
+                "slideshare": "SlideShare"
+            }
 
-    clickable_links = []
+            readme += """
+<div align="center">
 
-    for key, label_text in social_labels.items():
+### Find Me Online
 
-        url = social_links.get(key)
+"""
 
-        if url:
+            social_items = []
 
-            clickable_links.append(
-                f"[**{label_text}**]({url})"
-            )
+            for key, label_text in social_labels.items():
 
-    if clickable_links:
+                url = social_links.get(key)
 
-        readme += (
-            '\n<div align="center">\n\n'
-            + " &nbsp; · &nbsp; ".join(clickable_links)
-            + '\n\n</div>\n\n'
-        )
+                if url:
+                    social_items.append(
+                        f'<a href="{escape(url, quote=True)}">{label_text}</a>'
+                    )
+
+            readme += " &nbsp; · &nbsp; ".join(social_items)
+
+            readme += """
+
+</div>
+
+"""
 
         # ======================================
         # REAL CLICKABLE PROJECT LINKS
@@ -821,19 +829,19 @@ def generate_readme(config):
 
         if anchor == "featured-projects":
 
-            github_data = load_github_data()
-
             repo_stats = github_data.get("repository_statistics", {})
             projects = repo_stats.get("recent_repositories", [])
 
             if projects:
 
                 readme += """
-        ### Explore My Projects
+<div align="center">
 
-        <div align="center">
+### Explore My Projects
 
-        """
+"""
+
+                project_links = []
 
                 for project in projects[:6]:
 
@@ -845,17 +853,18 @@ def generate_readme(config):
                     )
 
                     if project_url:
-
-                        readme += (
-                            f"[**{escape(project_name)}**]"
-                            f"({project_url}) &nbsp; "
+                        project_links.append(
+                            f'<a href="{escape(project_url, quote=True)}">'
+                            f'{escape(project_name)}</a>'
                         )
+
+                readme += " &nbsp; · &nbsp; ".join(project_links)
 
                 readme += """
 
-        </div>
+</div>
 
-        """
+"""
 
         # ======================================
         # SECTION DIVIDER

@@ -57,6 +57,15 @@
 </div>
 
 
+<div align="center">
+
+<img src="./profile/assets/divider.svg"
+     width="100%"
+     alt="Section divider"/>
+
+</div>
+
+
 <a id="technology-stack"></a>
 
 ## Tech Stack
@@ -66,6 +75,15 @@
 <img src="./profile/cards/03-stack.svg"
      width="100%"
      alt="Tech Stack"/>
+
+</div>
+
+
+<div align="center">
+
+<img src="./profile/assets/divider.svg"
+     width="100%"
+     alt="Section divider"/>
 
 </div>
 
@@ -83,6 +101,15 @@
 </div>
 
 
+<div align="center">
+
+<img src="./profile/assets/divider.svg"
+     width="100%"
+     alt="Section divider"/>
+
+</div>
+
+
 <a id="competitive-programming"></a>
 
 ## Competitive Programming
@@ -92,6 +119,15 @@
 <img src="./profile/cards/05-contributions.svg"
      width="100%"
      alt="Competitive Programming"/>
+
+</div>
+
+
+<div align="center">
+
+<img src="./profile/assets/divider.svg"
+     width="100%"
+     alt="Section divider"/>
 
 </div>
 
@@ -109,6 +145,15 @@
 </div>
 
 
+<div align="center">
+
+<img src="./profile/assets/divider.svg"
+     width="100%"
+     alt="Section divider"/>
+
+</div>
+
+
 <a id="featured-projects"></a>
 
 ## Featured Projects
@@ -122,6 +167,24 @@
 </div>
 
 
+<div align="center">
+
+### Explore My Projects
+
+<a href="https://github.com/MMunim90/MMunim90">MMunim90</a> &nbsp; · &nbsp; <a href="https://github.com/MMunim90/SQL-Database-Revision">SQL-Database-Revision</a> &nbsp; · &nbsp; <a href="https://github.com/MMunim90/DACP-Backend">DACP-Backend</a> &nbsp; · &nbsp; <a href="https://github.com/MMunim90/Developer-Assessment-and-Coding-Platform">Developer-Assessment-and-Coding-Platform</a> &nbsp; · &nbsp; <a href="https://github.com/MMunim90/Angular-Note-App">Angular-Note-App</a> &nbsp; · &nbsp; <a href="https://github.com/MMunim90/EventHive">EventHive</a>
+
+</div>
+
+
+<div align="center">
+
+<img src="./profile/assets/divider.svg"
+     width="100%"
+     alt="Section divider"/>
+
+</div>
+
+
 <a id="learning-interests"></a>
 
 ## Learning & Interests
@@ -131,6 +194,15 @@
 <img src="./profile/cards/07-journey.svg"
      width="100%"
      alt="Learning &amp; Interests"/>
+
+</div>
+
+
+<div align="center">
+
+<img src="./profile/assets/divider.svg"
+     width="100%"
+     alt="Section divider"/>
 
 </div>
 
@@ -150,7 +222,9 @@
 
 <div align="center">
 
-[**GitHub**](https://github.com/MMunim) &nbsp; · &nbsp; [**LinkedIn**](https://www.linkedin.com/in/m-munim/) &nbsp; · &nbsp; [**Portfolio**](https://mmunim.netlify.app) &nbsp; · &nbsp; [**YouTube**](https://www.youtube.com/@learnlogicwithmunim) &nbsp; · &nbsp; [**X**](https://x.com/__munim__) &nbsp; · &nbsp; [**Discord**](https://discord.gg/eKX8akK3r) &nbsp; · &nbsp; [**SoloLearn**](https://www.sololearn.com/en/profile/29786474) &nbsp; · &nbsp; [**Stack Overflow**](https://stackoverflow.com/users/29070864/munim) &nbsp; · &nbsp; [**Kaggle**](https://www.kaggle.com/munim9) &nbsp; · &nbsp; [**SlideShare**](https://www.slideshare.net/0323643802)
+### Find Me Online
+
+<a href="https://github.com/MMunim">GitHub</a> &nbsp; · &nbsp; <a href="https://www.linkedin.com/in/m-munim/">LinkedIn</a> &nbsp; · &nbsp; <a href="https://mmunim.netlify.app">Portfolio</a> &nbsp; · &nbsp; <a href="https://www.youtube.com/@learnlogicwithmunim">YouTube</a> &nbsp; · &nbsp; <a href="https://x.com/__munim__">X</a> &nbsp; · &nbsp; <a href="https://discord.gg/eKX8akK3r">Discord</a> &nbsp; · &nbsp; <a href="https://www.sololearn.com/en/profile/29786474">SoloLearn</a> &nbsp; · &nbsp; <a href="https://stackoverflow.com/users/29070864/munim">Stack Overflow</a> &nbsp; · &nbsp; <a href="https://www.kaggle.com/munim9">Kaggle</a> &nbsp; · &nbsp; <a href="https://www.slideshare.net/0323643802">SlideShare</a>
 
 </div>
 
