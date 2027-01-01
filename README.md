@@ -201,26 +201,11 @@
 
 </div>
 
-<table width="100%">
-<tr>
-<td width="25%" align="center"><a href="https://github.com/MMunim90" target="_blank" rel="noopener noreferrer"><img src="./profile/cards/social/github.svg" width="100%" alt="GitHub"/></a></td>
-<td width="25%" align="center"><a href="https://www.linkedin.com/in/m-munim/" target="_blank" rel="noopener noreferrer"><img src="./profile/cards/social/linkedin.svg" width="100%" alt="LinkedIn"/></a></td>
-<td width="25%" align="center"><a href="https://mmunim.netlify.app" target="_blank" rel="noopener noreferrer"><img src="./profile/cards/social/portfolio.svg" width="100%" alt="Portfolio"/></a></td>
-<td width="25%" align="center"><a href="https://www.youtube.com/@learnlogicwithmunim" target="_blank" rel="noopener noreferrer"><img src="./profile/cards/social/youtube.svg" width="100%" alt="YouTube"/></a></td>
-</tr>
-<tr>
-<td width="25%" align="center"><a href="https://x.com/__munim__" target="_blank" rel="noopener noreferrer"><img src="./profile/cards/social/x.svg" width="100%" alt="X"/></a></td>
-<td width="25%" align="center"><a href="https://discord.gg/eKX8akK3r" target="_blank" rel="noopener noreferrer"><img src="./profile/cards/social/discord.svg" width="100%" alt="Discord"/></a></td>
-<td width="25%" align="center"><a href="https://www.sololearn.com/en/profile/29786474" target="_blank" rel="noopener noreferrer"><img src="./profile/cards/social/sololearn.svg" width="100%" alt="SoloLearn"/></a></td>
-<td width="25%" align="center"><a href="https://stackoverflow.com/users/29070864/munim" target="_blank" rel="noopener noreferrer"><img src="./profile/cards/social/stackoverflow.svg" width="100%" alt="Stack Overflow"/></a></td>
-</tr>
-<tr>
-<td width="25%" align="center"><a href="https://www.kaggle.com/munim9" target="_blank" rel="noopener noreferrer"><img src="./profile/cards/social/kaggle.svg" width="100%" alt="Kaggle"/></a></td>
-<td width="25%" align="center"><a href="https://www.slideshare.net/0323643802" target="_blank" rel="noopener noreferrer"><img src="./profile/cards/social/slideshare.svg" width="100%" alt="SlideShare"/></a></td>
-<td width="25%"></td>
-<td width="25%"></td>
-</tr>
-</table>
+<div align="center">
+
+<a href="https://github.com/MMunim90" target="_blank" rel="noopener noreferrer"><img src="./profile/cards/social/github.svg" width="100%" alt="GitHub"/></a> &nbsp; <a href="https://www.linkedin.com/in/m-munim/" target="_blank" rel="noopener noreferrer"><img src="./profile/cards/social/linkedin.svg" width="100%" alt="LinkedIn"/></a> &nbsp; <a href="https://mmunim.netlify.app" target="_blank" rel="noopener noreferrer"><img src="./profile/cards/social/portfolio.svg" width="100%" alt="Portfolio"/></a> &nbsp; <a href="https://www.youtube.com/@learnlogicwithmunim" target="_blank" rel="noopener noreferrer"><img src="./profile/cards/social/youtube.svg" width="100%" alt="YouTube"/></a> &nbsp; <a href="https://x.com/__munim__" target="_blank" rel="noopener noreferrer"><img src="./profile/cards/social/x.svg" width="100%" alt="X"/></a> &nbsp; <a href="https://discord.gg/eKX8akK3r" target="_blank" rel="noopener noreferrer"><img src="./profile/cards/social/discord.svg" width="100%" alt="Discord"/></a> &nbsp; <a href="https://www.sololearn.com/en/profile/29786474" target="_blank" rel="noopener noreferrer"><img src="./profile/cards/social/sololearn.svg" width="100%" alt="SoloLearn"/></a> &nbsp; <a href="https://stackoverflow.com/users/29070864/munim" target="_blank" rel="noopener noreferrer"><img src="./profile/cards/social/stackoverflow.svg" width="100%" alt="Stack Overflow"/></a> &nbsp; <a href="https://www.kaggle.com/munim9" target="_blank" rel="noopener noreferrer"><img src="./profile/cards/social/kaggle.svg" width="100%" alt="Kaggle"/></a> &nbsp; <a href="https://www.slideshare.net/0323643802" target="_blank" rel="noopener noreferrer"><img src="./profile/cards/social/slideshare.svg" width="100%" alt="SlideShare"/></a> &nbsp; 
+
+</div>
 
 
 

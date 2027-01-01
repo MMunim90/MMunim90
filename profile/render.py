@@ -2,6 +2,8 @@
 from pathlib import Path
 import json
 from html import escape
+import urllib.request
+import xml.etree.ElementTree as ET
 from textwrap import dedent
 
 
@@ -603,7 +605,6 @@ def generate_journey(config):
 # ==========================================
 
 def generate_connect(config):
-
     social_links = config.get("social_links", {})
 
     social_dir = CARDS_DIR / "social"
@@ -622,6 +623,60 @@ def generate_connect(config):
         "slideshare": "SlideShare"
     }
 
+    # Simple Icons slugs and brand colors
+    social_icons = {
+        "github": ("github", "FFFFFF"),
+        "linkedin": ("linkedin", "0A66C2"),
+        "youtube": ("youtube", "FF0000"),
+        "x": ("x", "FFFFFF"),
+        "discord": ("discord", "5865F2"),
+        "sololearn": ("sololearn", "FFFFFF"),
+        "stackoverflow": ("stackoverflow", "F48024"),
+        "kaggle": ("kaggle", "20BEFF"),
+        "slideshare": ("slideshare", "008ED2")
+    }
+
+    def get_icon_path(name):
+        # Generic globe icon for the portfolio
+        if name == "portfolio":
+            return (
+                "M12 2a10 10 0 1 0 0 20a10 10 0 0 0 0-20"
+                "M2 12h20M12 2a15 15 0 0 1 0 20"
+                "M12 2a15 15 0 0 0 0 20"
+            ), "67E8F9"
+
+        icon_info = social_icons.get(name)
+
+        if not icon_info:
+            return None, "67E8F9"
+
+        slug, color = icon_info
+        icon_url = f"https://cdn.simpleicons.org/{slug}/{color}"
+
+        try:
+            request = urllib.request.Request(
+                icon_url,
+                headers={"User-Agent": "Mozilla/5.0"}
+            )
+
+            with urllib.request.urlopen(request, timeout=10) as response:
+                icon_xml = response.read()
+
+            root = ET.fromstring(icon_xml)
+
+            paths = root.findall(".//{http://www.w3.org/2000/svg}path")
+
+            if paths:
+                return " ".join(
+                    path.attrib.get("d", "")
+                    for path in paths
+                ), color
+
+        except Exception as error:
+            print(f"Could not fetch {name} icon: {error}")
+
+        return None, color
+
     for name, url in social_links.items():
 
         if not url:
@@ -634,24 +689,46 @@ def generate_connect(config):
 
         filename = name.lower().replace("_", "-") + ".svg"
 
+        icon_path, icon_color = get_icon_path(name)
+
+        # Fallback if an icon cannot be downloaded
+        if not icon_path:
+            icon_path = (
+                "M12 2a10 10 0 1 0 0 20a10 10 0 0 0 0-20"
+            )
+            icon_color = "67E8F9"
+
         svg = f'''<svg xmlns="http://www.w3.org/2000/svg"
     width="260"
-    height="38"
-    viewBox="0 0 260 38">
+    height="42"
+    viewBox="0 0 260 42">
 
     <rect
         x="1"
         y="1"
         width="258"
-        height="36"
+        height="40"
         rx="9"
         fill="#182438"
         stroke="#334155"
     />
 
-    <text
+    <svg
         x="13"
-        y="24"
+        y="9"
+        width="24"
+        height="24"
+        viewBox="0 0 24 24"
+    >
+        <path
+            d="{escape(icon_path, quote=True)}"
+            fill="#{icon_color}"
+        />
+    </svg>
+
+    <text
+        x="46"
+        y="26"
         fill="#67E8F9"
         font-family="Arial, sans-serif"
         font-size="12"
@@ -659,7 +736,7 @@ def generate_connect(config):
 
     <text
         x="245"
-        y="23"
+        y="26"
         text-anchor="middle"
         fill="#94A3B8"
         font-family="Arial, sans-serif"
@@ -672,7 +749,7 @@ def generate_connect(config):
             encoding="utf-8"
         )
 
-    print("Generated: Individual clickable social button assets")
+    print("Generated: Social buttons with embedded brand icons")
 
 
 
@@ -844,24 +921,13 @@ def generate_readme(config):
 
                 social_items.append(button_html)
 
-            # Four buttons per row
-            readme += '<table width="100%">\n'
+            # Display clickable buttons without an HTML table
+            readme += '<div align="center">\n\n'
 
-            for i in range(0, len(social_items), 4):
+            for item in social_items:
+                readme += item + ' &nbsp; '
 
-                row_items = social_items[i:i + 4]
-
-                readme += "<tr>\n"
-
-                for item in row_items:
-                    readme += f'<td width="25%" align="center">{item}</td>\n'
-
-                for _ in range(4 - len(row_items)):
-                    readme += '<td width="25%"></td>\n'
-
-                readme += "</tr>\n"
-
-            readme += "</table>\n\n"
+            readme += '\n\n</div>\n\n'
 
         else:
 
