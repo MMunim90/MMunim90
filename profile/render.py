@@ -648,6 +648,7 @@ def generate_connect(config):
 
 
 
+
 # ==========================================
 # PREMIUM README GENERATOR
 # ==========================================
@@ -657,7 +658,7 @@ def generate_readme(config):
     username = config.get("username", "MMunim90")
     display_name = config.get("display_name", username)
     social_links = config.get("social_links", {})
-    
+
     github_data = load_github_data()
 
     sections = [
@@ -778,47 +779,8 @@ def generate_readme(config):
 
 """
 
-    # ======================================
-    # REAL CLICKABLE SOCIAL LINKS
-    # ======================================
-
-    if anchor == "connect-with-me":
-
-        social_labels = {
-            "github": "GitHub",
-            "linkedin": "LinkedIn",
-            "portfolio": "Portfolio",
-            "youtube": "YouTube",
-            "x": "X",
-            "discord": "Discord",
-            "sololearn": "SoloLearn",
-            "stackoverflow": "Stack Overflow",
-            "kaggle": "Kaggle",
-            "slideshare": "SlideShare"
-        }
-
-        # ==========================================
-        # SOCIAL CONNECTION LINKS
-        # ==========================================
-
-        social_links = config.get("social_links", {})
-        social_items = []
-
-        for name, url in social_links.items():
-            if url:
-                label_text = name.replace("_", " ").title()
-                social_items.append(f"[{label_text}]({url})")
-
-        if social_items:
-            readme += (
-                "\n<div align=\"center\">\n\n"
-                "### Find Me Online\n\n"
-                + " · ".join(social_items)
-                + "\n\n</div>\n\n"
-            )
-
         # ======================================
-        # REAL CLICKABLE PROJECT LINKS
+        # FEATURED PROJECT LINKS
         # ======================================
 
         if anchor == "featured-projects":
@@ -838,7 +800,6 @@ def generate_readme(config):
                 )
 
                 if project_url:
-
                     project_links.append(
                         f'<a href="{escape(project_url, quote=True)}">'
                         f'{escape(project_name)}</a>'
@@ -847,24 +808,25 @@ def generate_readme(config):
             if project_links:
 
                 readme += """
-        <div align="center">
+<div align="center">
 
-        ### Explore My Projects
+### Explore My Projects
 
-        """
+"""
 
                 readme += " &nbsp; · &nbsp; ".join(project_links)
 
                 readme += """
 
-        </div>
+</div>
 
-        """
+"""
 
         # ======================================
         # SECTION DIVIDER
         # ======================================
 
+        # Add divider after every section except the last one.
         if index < len(sections) - 1 and divider_path.exists():
 
             readme += """
@@ -900,6 +862,7 @@ def generate_readme(config):
 """
 
     if footer_path.exists():
+
         readme += """
 <img src="./profile/assets/footer.svg"
      width="100%"
@@ -920,6 +883,7 @@ def generate_readme(config):
     README_PATH.write_text(readme, encoding="utf-8")
 
     print("Generated: README.md")
+
 
 
 
