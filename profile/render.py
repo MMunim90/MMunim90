@@ -2,6 +2,7 @@
 from pathlib import Path
 import json
 from html import escape
+from textwrap import dedent
 
 
 # ==========================================
@@ -790,21 +791,22 @@ def generate_readme(config):
         if not card_path.exists():
             continue
 
-        # ======================================
-        # GENERATE PROFILE SECTIONS
-        # ======================================
-
         if anchor == "connect-with-me":
 
-            readme += f"""
-        <a id="{anchor}"></a>
+            readme += dedent(f"""\
+                <a id="{anchor}"></a>
 
-        ## {label}
+                ## {label}
 
-        ### LET'S CONNECT
+                <div align="center">
 
-        """
+                ### LET'S CONNECT
 
+                </div>
+
+            """)
+
+            # Social buttons
             social_labels = {
                 "github": "GitHub",
                 "linkedin": "LinkedIn",
@@ -842,21 +844,20 @@ def generate_readme(config):
 
                 social_items.append(button_html)
 
-            # Build a three-column table
+            # Four buttons per row
             readme += '<table width="100%">\n'
 
-            for i in range(0, len(social_items), 3):
+            for i in range(0, len(social_items), 4):
 
-                row_items = social_items[i:i + 3]
+                row_items = social_items[i:i + 4]
 
                 readme += "<tr>\n"
 
                 for item in row_items:
-                    readme += f'<td width="33%" align="center">{item}</td>\n'
+                    readme += f'<td width="25%" align="center">{item}</td>\n'
 
-                # Fill remaining cells in the last row
-                for _ in range(3 - len(row_items)):
-                    readme += '<td width="33%"></td>\n'
+                for _ in range(4 - len(row_items)):
+                    readme += '<td width="25%"></td>\n'
 
                 readme += "</tr>\n"
 
@@ -864,20 +865,20 @@ def generate_readme(config):
 
         else:
 
-            readme += f"""
-        <a id="{anchor}"></a>
+            readme += dedent(f"""\
+                <a id="{anchor}"></a>
 
-        ## {label}
+                ## {label}
 
-        <div align="center">
+                <div align="center">
 
-        <img src="./profile/cards/{filename}"
-            width="100%"
-            alt="{escape(label)}"/>
+                <img src="./profile/cards/{filename}"
+                    width="100%"
+                    alt="{escape(label)}"/>
 
-        </div>
+                </div>
 
-        """
+            """)
 
         # ======================================
         # FEATURED PROJECT LINKS
@@ -907,38 +908,33 @@ def generate_readme(config):
 
             if project_links:
 
-                readme += """
-<div align="center">
+                readme += dedent("""\
+                    <div align="center">
 
-### Explore My Projects
+                    ### Explore My Projects
 
-"""
+                """)
 
                 readme += " &nbsp; · &nbsp; ".join(project_links)
 
-                readme += """
-
-</div>
-
-"""
+                readme += "\n\n</div>\n\n"
 
         # ======================================
         # SECTION DIVIDER
         # ======================================
 
-        # Add divider after every section except the last one.
         if index < len(sections) - 1 and divider_path.exists():
 
-            readme += """
-<div align="center">
+            readme += dedent("""\
+                <div align="center">
 
-<img src="./profile/assets/divider.svg"
-     width="100%"
-     alt="Section divider"/>
+                <img src="./profile/assets/divider.svg"
+                    width="100%"
+                    alt="Section divider"/>
 
-</div>
+                </div>
 
-"""
+            """)
 
     # ======================================
     # PREMIUM FOOTER
