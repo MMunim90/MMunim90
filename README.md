@@ -136,10 +136,8 @@
 <div align="center">
 
 <img src="./profile/cards/github-contribution-summary.svg"
-     width="49%"
-     alt="GitHub Contribution Summary"/>&nbsp;&nbsp;<img src="./profile/cards/github-top-languages.svg"
-     width="49%"
-     alt="GitHub Top Languages"/>
+     width="100%"
+     alt="GitHub Contribution Summary"/>
 
 </div>
 
