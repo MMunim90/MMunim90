@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg"
-    width="205"
-    height="48"
-    viewBox="0 0 205 48">
+    width="133"
+    height="36"
+    viewBox="0 0 133 36">
 
     <defs>
         <linearGradient id="nav-gradient"
@@ -12,25 +12,23 @@
         </linearGradient>
     </defs>
 
-    <rect x="1" y="1"
-          width="203"
-          height="46"
-          rx="10"
+    <rect x="0.5" y="0.5"
+          width="132" height="35"
+          rx="7"
           fill="#111827"
           stroke="#263247"/>
 
     <rect x="1" y="1"
-          width="4"
-          height="46"
-          rx="2"
+          width="3" height="34"
+          rx="1.5"
           fill="url(#nav-gradient)"/>
 
-    <text x="102.5"
-          y="30"
+    <text x="66.5"
+          y="23"
           text-anchor="middle"
           font-family="Arial, sans-serif"
-          font-size="13"
-          font-weight="700"
+          font-size="11"
+          font-weight="600"
           fill="#E5E7EB">
         Connect With Me
     </text>
