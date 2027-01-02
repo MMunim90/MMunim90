@@ -159,13 +159,18 @@
 
 </div>
 
-<div align="center">
+<a id="featured-projects"></a>
 
-### Explore My Projects
+## Featured Projects
 
-<a href="https://github.com/MMunim90/MMunim90">MMunim90</a> &nbsp; · &nbsp; <a href="https://github.com/MMunim90/SQL-Database-Revision">SQL-Database-Revision</a> &nbsp; · &nbsp; <a href="https://github.com/MMunim90/DACP-Backend">DACP-Backend</a> &nbsp; · &nbsp; <a href="https://github.com/MMunim90/Developer-Assessment-and-Coding-Platform">Developer-Assessment-and-Coding-Platform</a> &nbsp; · &nbsp; <a href="https://github.com/MMunim90/Angular-Note-App">Angular-Note-App</a> &nbsp; · &nbsp; <a href="https://github.com/MMunim90/EventHive">EventHive</a>
-
-</div>
+<p align="center">
+<a href="https://github.com/MMunim90/Developer-Assessment-and-Coding-Platform" target="_blank" rel="noopener noreferrer"><img src="./profile/cards/projects/dacp.svg" width="380" alt="DACP" /></a>
+<a href="https://github.com/Alireja-khan/Mecha-Link" target="_blank" rel="noopener noreferrer"><img src="./profile/cards/projects/mechalink.svg" width="380" alt="MechaLink" /></a>
+<a href="https://github.com/MMunim90/EventHive" target="_blank" rel="noopener noreferrer"><img src="./profile/cards/projects/eventhive.svg" width="380" alt="EventHive" /></a>
+<a href="https://github.com/MMunim90/real-estate-platform-client" target="_blank" rel="noopener noreferrer"><img src="./profile/cards/projects/brickbase.svg" width="380" alt="BrickBase" /></a>
+<a href="https://github.com/MMunim90/LibraryHub---Library-Management-System" target="_blank" rel="noopener noreferrer"><img src="./profile/cards/projects/libraryhub.svg" width="380" alt="LibraryHub" /></a>
+<a href="https://github.com/MMunim90/student-life-client" target="_blank" rel="noopener noreferrer"><img src="./profile/cards/projects/student-life.svg" width="380" alt="Student Life" /></a>
+</p>
 
 <div align="center">
 

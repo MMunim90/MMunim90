@@ -349,170 +349,291 @@ def generate_github_stats(github_data):
         create_card("LIVE GITHUB STATISTICS", content, 370)
     )
     
+
+# ==========================================
+# FEATURED PROJECT CONFIGURATION
+# ==========================================
+
+FEATURED_PROJECTS = [
+    {
+        "name": "DACP",
+        "category": "DEVELOPER PLATFORM",
+        "description": "A coding platform featuring programming challenges, contests, developer profiles, and rating systems.",
+        "details": ["CHALLENGES", "CONTESTS", "RATINGS"],
+        "url": "https://github.com/MMunim90/Developer-Assessment-and-Coding-Platform"
+    },
+    {
+        "name": "MechaLink",
+        "category": "COLLABORATIVE PROJECT",
+        "description": "A collaborative web application showcasing connected services and application workflows.",
+        "details": ["WEB APPLICATION", "COLLABORATION", "DEVELOPMENT"],
+        "url": "https://github.com/Alireja-khan/Mecha-Link"
+    },
+    {
+        "name": "EventHive",
+        "category": "EVENT MANAGEMENT",
+        "description": "An event-focused platform designed to bring event discovery and management into one place.",
+        "details": ["EVENTS", "DISCOVERY", "MANAGEMENT"],
+        "url": "https://github.com/MMunim90/EventHive"
+    },
+    {
+        "name": "BrickBase",
+        "category": "REAL ESTATE PLATFORM",
+        "description": "A real estate marketplace for discovering properties, managing listings, and connecting buyers with agents.",
+        "details": ["PROPERTIES", "LISTINGS", "DASHBOARD"],
+        "url": "https://github.com/MMunim90/real-estate-platform-client"
+    },
+    {
+        "name": "LibraryHub",
+        "category": "LIBRARY MANAGEMENT",
+        "description": "A library management application designed to organize books, members, borrowing, and library operations.",
+        "details": ["BOOKS", "MEMBERS", "MANAGEMENT"],
+        "url": "https://github.com/MMunim90/LibraryHub---Library-Management-System"
+    },
+    {
+        "name": "Student Life",
+        "category": "STUDENT PRODUCTIVITY",
+        "description": "A student-focused application bringing everyday academic and productivity tools together.",
+        "details": ["STUDENT TOOLS", "PRODUCTIVITY", "ACADEMIC"],
+        "url": "https://github.com/MMunim90/student-life-client"
+    }
+]
+
     
 
 # ==========================================
-# PREMIUM GITHUB PROJECT SHOWCASE
+# PREMIUM INDIVIDUAL PROJECT CARDS
 # ==========================================
 
-def generate_projects(github_data):
+def generate_projects(github_data=None):
+    """Generate six individual featured project SVG cards."""
 
-    if not github_data:
-        return
+    output_dir = CARDS_DIR / "projects"
+    output_dir.mkdir(parents=True, exist_ok=True)
 
-    repo_stats = github_data.get("repository_statistics", {})
-    repositories = repo_stats.get("recent_repositories", [])
+    for index, project in enumerate(FEATURED_PROJECTS, start=1):
 
-    # Display maximum 6 repositories
-    repositories = repositories[:6]
+        name = project["name"]
+        category = project["category"]
+        description = project["description"]
+        details = project["details"]
 
-    content = ""
+        width = 380
+        height = 190
 
-    if not repositories:
-        content = """
-        <text x="40" y="110"
-              font-family="Arial, sans-serif"
-              font-size="16"
-              fill="#94A3B8">
-            No public repositories available yet.
-        </text>
-        """
+        # Technology / feature tags
+        tag_markup = ""
+        tag_x = 22
 
-    for index, repo in enumerate(repositories):
+        for tag in details:
 
-        # Two-column layout
-        column = index % 2
-        row = index // 2
+            tag_width = max(65, len(tag) * 6 + 18)
 
-        x = 40 + column * 515
-        y = 85 + row * 145
+            tag_markup += f"""
+                <rect
+                    x="{tag_x}"
+                    y="125"
+                    width="{tag_width}"
+                    height="23"
+                    rx="6"
+                    fill="#1B2638"
+                    stroke="#334155"
+                    stroke-width="0.7"
+                />
 
-        card_width = 495
-        card_height = 125
+                <text
+                    x="{tag_x + tag_width / 2}"
+                    y="140"
+                    text-anchor="middle"
+                    font-family="Arial, sans-serif"
+                    font-size="8"
+                    font-weight="600"
+                    letter-spacing="0.3"
+                    fill="#CBD5E1">
+                    {escape(tag)}
+                </text>
+            """
 
-        name = repo.get("name", "Untitled Repository")
+            tag_x += tag_width + 7
 
-        description = (
-            repo.get("description")
-            or "No description provided."
-        )
+        # Project description wrapping
+        description_lines = []
 
-        # Keep description within the card
-        if len(description) > 58:
-            description = description[:55] + "..."
+        words = description.split()
+        current_line = ""
 
-        language = repo.get("language") or "Not specified"
+        for word in words:
 
-        stars = repo.get("stars", 0)
-        forks = repo.get("forks", 0)
+            test_line = (
+                f"{current_line} {word}".strip()
+            )
 
-        url = repo.get("url", "#")
+            if len(test_line) > 48:
+                description_lines.append(current_line)
+                current_line = word
+            else:
+                current_line = test_line
 
-        content += f"""
-        <a href="{escape(url, quote=True)}">
+        if current_line:
+            description_lines.append(current_line)
 
-            <!-- Project card background -->
-            <rect x="{x}" y="{y}"
-                  width="{card_width}"
-                  height="{card_height}"
-                  rx="12"
-                  fill="#111C2E"
-                  stroke="#334155"/>
+        description_markup = ""
 
-            <!-- Accent line -->
-            <rect x="{x}" y="{y}"
-                  width="4"
-                  height="{card_height}"
-                  rx="2"
-                  fill="url(#accent)"/>
+        for line_index, line in enumerate(description_lines[:2]):
 
-            <!-- Repository icon -->
-            <rect x="{x + 20}" y="{y + 17}"
-                  width="34" height="34"
-                  rx="8"
-                  fill="#1E293B"/>
+            description_markup += f"""
+                <text
+                    x="22"
+                    y="{88 + line_index * 17}"
+                    font-family="Arial, sans-serif"
+                    font-size="11"
+                    fill="#94A3B8">
+                    {escape(line)}
+                </text>
+            """
 
-            <text x="{x + 37}" y="{y + 40}"
-                  text-anchor="middle"
-                  font-family="Arial, sans-serif"
-                  font-size="17"
-                  fill="#67E8F9">
-                &lt;/&gt;
+        # Individual SVG card
+        svg = f'''<svg xmlns="http://www.w3.org/2000/svg"
+            width="{width}"
+            height="{height}"
+            viewBox="0 0 {width} {height}">
+
+            <defs>
+                <linearGradient id="card-bg"
+                    x1="0" y1="0" x2="1" y2="1">
+
+                    <stop offset="0%"
+                        stop-color="#151B2B"/>
+
+                    <stop offset="100%"
+                        stop-color="#0B1120"/>
+                </linearGradient>
+
+                <linearGradient id="accent"
+                    x1="0" y1="0" x2="1" y2="0">
+
+                    <stop offset="0%"
+                        stop-color="#38BDF8"/>
+
+                    <stop offset="100%"
+                        stop-color="#8B5CF6"/>
+                </linearGradient>
+            </defs>
+
+            <!-- Main card -->
+            <rect
+                x="1"
+                y="1"
+                width="378"
+                height="188"
+                rx="14"
+                fill="url(#card-bg)"
+                stroke="#263247"
+                stroke-width="1.2"
+            />
+
+            <!-- Top accent -->
+            <rect
+                x="18"
+                y="1"
+                width="85"
+                height="3"
+                rx="2"
+                fill="url(#accent)"
+            />
+
+            <!-- Project number -->
+            <text
+                x="22"
+                y="29"
+                font-family="Arial, sans-serif"
+                font-size="11"
+                font-weight="700"
+                letter-spacing="1"
+                fill="#64748B">
+                PROJECT / {index:02d}
             </text>
 
-            <!-- Project name -->
-            <text x="{x + 68}" y="{y + 39}"
-                  font-family="Arial, sans-serif"
-                  font-size="16"
-                  font-weight="700"
-                  fill="#67E8F9">
+            <!-- Category -->
+            <text
+                x="358"
+                y="29"
+                text-anchor="end"
+                font-family="Arial, sans-serif"
+                font-size="8"
+                font-weight="700"
+                letter-spacing="0.5"
+                fill="#8B5CF6">
+                {escape(category)}
+            </text>
+
+            <!-- Project title -->
+            <text
+                x="22"
+                y="66"
+                font-family="Arial, sans-serif"
+                font-size="21"
+                font-weight="700"
+                fill="#F1F5F9">
                 {escape(name)}
             </text>
 
-            <!-- Open project indicator -->
-            <text x="{x + 465}" y="{y + 38}"
-                  text-anchor="end"
-                  font-family="Arial, sans-serif"
-                  font-size="13"
-                  fill="#8B5CF6">
-                ↗
-            </text>
-
             <!-- Description -->
-            <text x="{x + 20}" y="{y + 76}"
-                  font-family="Arial, sans-serif"
-                  font-size="12"
-                  fill="#CBD5E1">
-                {escape(description)}
-            </text>
+            {description_markup}
+
+            <!-- Feature tags -->
+            {tag_markup}
 
             <!-- Divider -->
-            <line x1="{x + 20}" y1="{y + 91}"
-                  x2="{x + 475}" y2="{y + 91}"
-                  stroke="#253247"/>
+            <line
+                x1="22"
+                y1="160"
+                x2="358"
+                y2="160"
+                stroke="#263247"
+                stroke-width="1"
+            />
 
-            <!-- Language -->
-            <circle cx="{x + 25}" cy="{y + 108}"
-                    r="4" fill="#22D3EE"/>
+            <!-- Repository indicator -->
+            <circle
+                cx="28"
+                cy="175"
+                r="4"
+                fill="#38BDF8"
+            />
 
-            <text x="{x + 36}" y="{y + 112}"
-                  font-family="Arial, sans-serif"
-                  font-size="11"
-                  fill="#94A3B8">
-                {escape(language)}
+            <text
+                x="39"
+                y="179"
+                font-family="Arial, sans-serif"
+                font-size="10"
+                font-weight="600"
+                fill="#94A3B8">
+                GITHUB REPOSITORY
             </text>
 
-            <!-- Stars -->
-            <text x="{x + 350}" y="{y + 112}"
-                  font-family="Arial, sans-serif"
-                  font-size="11"
-                  fill="#CBD5E1">
-                ★ {stars}
+            <!-- Arrow -->
+            <text
+                x="356"
+                y="180"
+                text-anchor="end"
+                font-family="Arial, sans-serif"
+                font-size="15"
+                font-weight="700"
+                fill="#38BDF8">
+                &#8599;
             </text>
 
-            <!-- Forks -->
-            <text x="{x + 415}" y="{y + 112}"
-                  font-family="Arial, sans-serif"
-                  font-size="11"
-                  fill="#CBD5E1">
-                ⑂ {forks}
-            </text>
+        </svg>'''
 
-        </a>
-        """
+        filename = f"{safe_slug(name)}.svg"
 
-    rows = (len(repositories) + 1) // 2
-
-    height = max(155, 85 + rows * 145)
-
-    save_card(
-        "06-projects.svg",
-        create_card(
-            "FEATURED GITHUB PROJECTS",
-            content,
-            height
+        (output_dir / filename).write_text(
+            svg,
+            encoding="utf-8"
         )
-    )
+
+    print("Six featured project cards generated.")
 
 
 # ==========================================
@@ -1196,53 +1317,33 @@ def generate_readme(config):
 
 
 
-            # ======================================
-            # FEATURED PROJECT LINKS
-            # ======================================
+        # ======================================
+        # FEATURED PROJECTS
+        # ======================================
 
-            if anchor == "featured-projects":
+        if anchor == "featured-projects":
 
-                repo_stats = github_data.get(
-                    "repository_statistics", {}
-                )
+            readme += f'<a id="{anchor}"></a>\n\n'
+            readme += f"## {label}\n\n"
 
-                projects = repo_stats.get(
-                    "recent_repositories", []
-                )
+            project_items = [
+                {
+                    "name": project["name"],
+                    "url": project["url"]
+                }
+                for project in FEATURED_PROJECTS
+            ]
 
-                project_links = []
+            readme += generate_linked_cards(
+                project_items,
+                folder="projects",
+                columns=2,
+                width=380
+            )
 
-                for project in projects[:6]:
+            readme += "\n"
 
-                    project_name = project.get(
-                        "name", "Repository"
-                    )
 
-                    project_url = (
-                        project.get("html_url")
-                        or project.get("url", "")
-                    )
-
-                    if project_url:
-                        project_links.append(
-                            f'<a href="{escape(project_url, quote=True)}">'
-                            f'{escape(project_name)}</a>'
-                        )
-
-                if project_links:
-
-                    readme += dedent("""\
-                        <div align="center">
-
-                        ### Explore My Projects
-
-                    """)
-
-                    readme += " &nbsp; · &nbsp; ".join(
-                        project_links
-                    )
-
-                    readme += "\n\n</div>\n\n"
 
         # ======================================
         # SECTION DIVIDER
