@@ -987,8 +987,9 @@ def generate_contributions(config):
     
     
 
+
 # ==========================================
-# GITHUB CONTRIBUTION SUMMARY CARD
+# PREMIUM GITHUB CONTRIBUTION SUMMARY CARD
 # ==========================================
 
 def generate_contribution_summary_card():
@@ -1011,8 +1012,9 @@ def generate_contribution_summary_card():
 
     svg = [
         '<svg xmlns="http://www.w3.org/2000/svg"',
-        '     width="495" height="240" viewBox="0 0 495 240"',
+        '     width="495" height="190" viewBox="0 0 495 190"',
         '     role="img" aria-label="GitHub contribution summary">',
+
         '<defs>',
         '  <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">',
         '    <stop offset="0%" stop-color="#22D3EE"/>',
@@ -1020,9 +1022,11 @@ def generate_contribution_summary_card():
         '  </linearGradient>',
         '</defs>',
 
+        # Background
         '<rect x="1" y="1" width="493" height="188" rx="12"',
         '      fill="#0B1120" stroke="#253247"/>',
 
+        # Header
         '<text x="18" y="25" fill="#E2E8F0"',
         '      font-family="Arial, sans-serif"',
         '      font-size="12" font-weight="700"',
@@ -1032,7 +1036,10 @@ def generate_contribution_summary_card():
         '      stroke="#253247"/>',
     ]
 
-    # Top row: three metrics
+    # ======================================
+    # TOP METRICS
+    # ======================================
+
     for i, (label, value, detail) in enumerate(top_metrics):
 
         x = 18 + i * 160
@@ -1054,12 +1061,19 @@ def generate_contribution_summary_card():
             f'  {escape(detail)}</text>',
         ])
 
-    # Subtle separator
+    # ======================================
+    # METRIC SEPARATOR
+    # ======================================
+
     svg.append(
-        '<line x1="18" y1="119" x2="477" y2="119" stroke="#253247"/>'
+        '<line x1="18" y1="119" x2="477" y2="119" '
+        'stroke="#253247"/>'
     )
 
-    # Bottom row: two metrics
+    # ======================================
+    # BOTTOM METRICS
+    # ======================================
+
     for i, (label, value, detail) in enumerate(bottom_metrics):
 
         x = 18 + i * 240
@@ -1081,12 +1095,15 @@ def generate_contribution_summary_card():
             f'  {escape(detail)}</text>',
         ])
 
+    # ======================================
+    # CLOSE SVG
+    # ======================================
+
     svg.append('</svg>')
 
     output_path.write_text("\n".join(svg), encoding="utf-8")
 
     print("Generated: github-contribution-summary.svg")
-
 
 
 # ==========================================
@@ -1533,11 +1550,11 @@ def generate_readme(config):
             if card_path.exists():
 
                 readme += (
-                    '<div align="center">\n'
+                    '<div align="center">'
                     f'<img src="./profile/cards/{filename}" '
                     'width="100%" '
                     'alt="GitHub Statistics"/>'
-                    '</div>\n'
+                    '</div>'
                 )
 
             # ======================================
@@ -1547,11 +1564,11 @@ def generate_readme(config):
             generate_contribution_summary_card()
 
             # ======================================
-            # GITHUB CONTRIBUTION SUMMARY
+            # CONTRIBUTION SUMMARY CARD
             # ======================================
 
             readme += (
-                '<div align="center">\n'
+                '<div align="center">'
                 '<img src="./profile/cards/github-contribution-summary.svg" '
                 'width="100%" '
                 'alt="GitHub Contribution Summary"/>'

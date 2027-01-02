@@ -125,10 +125,7 @@
 
 ## GitHub Statistics
 
-<div align="center">
-<img src="./profile/cards/06-github-stats.svg" width="100%" alt="GitHub Statistics"/></div>
-<div align="center">
-<img src="./profile/cards/github-contribution-summary.svg" width="100%" alt="GitHub Contribution Summary"/></div>
+<div align="center"><img src="./profile/cards/06-github-stats.svg" width="100%" alt="GitHub Statistics"/></div><div align="center"><img src="./profile/cards/github-contribution-summary.svg" width="100%" alt="GitHub Contribution Summary"/></div>
 
 <div align="center">
 
