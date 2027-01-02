@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+    width="225"
+    height="48"
+    viewBox="0 0 225 48">
+
+    <defs>
+        <linearGradient id="nav-gradient"
+                        x1="0%" y1="0%"
+                        x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#A78BFA"/>
+            <stop offset="100%" stop-color="#8B5CF6"/>
+        </linearGradient>
+    </defs>
+
+    <rect x="1" y="1"
+          width="223"
+          height="46"
+          rx="10"
+          fill="#111827"
+          stroke="#263247"/>
+
+    <rect x="1" y="1"
+          width="4"
+          height="46"
+          rx="2"
+          fill="url(#nav-gradient)"/>
+
+    <text x="112.5"
+          y="30"
+          text-anchor="middle"
+          font-family="Arial, sans-serif"
+          font-size="13"
+          font-weight="700"
+          fill="#E5E7EB">
+        Featured Projects
+    </text>
+
+    </svg>
