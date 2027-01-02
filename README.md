@@ -13,11 +13,11 @@
 
 <div align="center">
 
-<a href="#technology-stack"><img src="https://img.shields.io/badge/Tech%20Stack-0B1120?style=for-the-badge&labelColor=151B2B&color=0B1120" alt="Tech Stack"/></a>
-<a href="#competitive-programming"><img src="https://img.shields.io/badge/Competitive%20Programming-0B1120?style=for-the-badge&labelColor=151B2B&color=0B1120" alt="Competitive Programming"/></a>
-<a href="#github-statistics"><img src="https://img.shields.io/badge/GitHub%20Statistics-0B1120?style=for-the-badge&labelColor=151B2B&color=0B1120" alt="GitHub Statistics"/></a>
-<a href="#featured-projects"><img src="https://img.shields.io/badge/Featured%20Projects-0B1120?style=for-the-badge&labelColor=151B2B&color=0B1120" alt="Featured Projects"/></a>
-<a href="#connect-with-me"><img src="https://img.shields.io/badge/Connect%20With%20Me-0B1120?style=for-the-badge&labelColor=151B2B&color=0B1120" alt="Connect With Me"/></a>
+<a href="#technology-stack" style="text-decoration:none;"><img src="https://img.shields.io/badge/Tech%20Stack-0B1120?style=for-the-badge&logoColor=38BDF8&labelColor=151B2B" alt="Tech Stack" /></a>&nbsp;&nbsp;
+<a href="#competitive-programming" style="text-decoration:none;"><img src="https://img.shields.io/badge/Competitive%20Programming-0B1120?style=for-the-badge&logoColor=38BDF8&labelColor=151B2B" alt="Competitive Programming" /></a>&nbsp;&nbsp;
+<a href="#github-statistics" style="text-decoration:none;"><img src="https://img.shields.io/badge/GitHub%20Statistics-0B1120?style=for-the-badge&logoColor=38BDF8&labelColor=151B2B" alt="GitHub Statistics" /></a>&nbsp;&nbsp;
+<a href="#featured-projects" style="text-decoration:none;"><img src="https://img.shields.io/badge/Featured%20Projects-0B1120?style=for-the-badge&logoColor=38BDF8&labelColor=151B2B" alt="Featured Projects" /></a>&nbsp;&nbsp;
+<a href="#connect-with-me" style="text-decoration:none;"><img src="https://img.shields.io/badge/Connect%20With%20Me-0B1120?style=for-the-badge&logoColor=38BDF8&labelColor=151B2B" alt="Connect With Me" /></a>&nbsp;&nbsp;
 
 
 </div>

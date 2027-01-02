@@ -1106,6 +1106,7 @@ def generate_linked_cards(
 
 
 
+
 # ==========================================
 # PREMIUM README GENERATOR
 # ==========================================
@@ -1148,23 +1149,41 @@ def generate_readme(config):
 </div>
 
 ---
+"""
 
+    # ======================================
+    # PREMIUM NAVIGATION
+    # ======================================
+
+    navigation_items = [
+        ("Tech Stack", "technology-stack", "#0891B2"),
+        ("Competitive Programming", "competitive-programming", "#2563EB"),
+        ("GitHub Statistics", "github-statistics", "#7C3AED"),
+        ("Featured Projects", "featured-projects", "#6D28D9"),
+        ("Connect With Me", "connect-with-me", "#0F766E")
+    ]
+
+    readme += """
 ## Navigation
 
 <div align="center">
 
 """
 
-    # ======================================
-    # NAVIGATION
-    # ======================================
+    for label, anchor, accent in navigation_items:
 
-    navigation_links = []
+        width = max(150, len(label) * 9 + 45)
 
-    for anchor, label, _ in sections:
-        navigation_links.append(f"[{label}](#{anchor})")
-
-    readme += " · ".join(navigation_links)
+        readme += (
+            f'<a href="#{anchor}" style="text-decoration:none;">'
+            f'<img src="https://img.shields.io/badge/'
+            f'{label.replace(" ", "%20")}-0B1120'
+            f'?style=for-the-badge'
+            f'&logoColor=38BDF8'
+            f'&labelColor=151B2B'
+            f'" alt="{escape(label, quote=True)}" />'
+            f'</a>&nbsp;&nbsp;\n'
+        )
 
     readme += """
 
@@ -1195,13 +1214,11 @@ def generate_readme(config):
 
 """
 
-
     # ======================================
     # PROFILE SECTIONS
     # ======================================
 
     for index, (anchor, label, filename) in enumerate(sections):
-
 
         # ======================================
         # COMPETITIVE PROGRAMMING
@@ -1224,7 +1241,6 @@ def generate_readme(config):
             )
 
             readme += "\n"
-
 
         # ======================================
         # CONNECT WITH ME
@@ -1253,9 +1269,7 @@ def generate_readme(config):
                     ),
                     "url": url
                 }
-                for platform, url in config.get(
-                    "social_links", {}
-                ).items()
+                for platform, url in social_links.items()
                 if url
             ]
 
@@ -1270,8 +1284,6 @@ def generate_readme(config):
             )
 
             readme += "\n"
-            
-            
 
         # ======================================
         # FEATURED PROJECTS
@@ -1299,8 +1311,6 @@ def generate_readme(config):
 
             readme += "\n"
 
-
-
         # ======================================
         # OTHER PROFILE SECTIONS
         # ======================================
@@ -1309,15 +1319,7 @@ def generate_readme(config):
 
             card_path = CARDS_DIR / filename
 
-            # Skip missing card files only for regular sections
-            if (
-                anchor not in {
-                    "competitive-programming",
-                    "connect-with-me",
-                    "featured-projects"
-                }
-                and not card_path.exists()
-            ):
+            if not card_path.exists():
                 continue
 
             readme += (
@@ -1330,8 +1332,6 @@ def generate_readme(config):
                 '</div>\n\n'
             )
 
-
-
         # ======================================
         # SECTION DIVIDER
         # ======================================
@@ -1342,39 +1342,28 @@ def generate_readme(config):
                 <div align="center">
 
                 <img src="./profile/assets/divider.svg"
-                    width="100%"
-                    alt="Section divider"/>
+                     width="100%"
+                     alt="Section divider"/>
 
                 </div>
 
             """)
 
-
     # ======================================
     # PREMIUM FOOTER
     # ======================================
 
-    readme += """
+    readme += "\n\n---\n\n"
 
----
-
-<div align="center">
-
-"""
     if footer_path.exists():
 
-        readme += """
-<img src="./profile/assets/footer.svg"
-     width="100%"
-     alt="Profile footer"/>
-
-"""
-
-    """
-
-
-</div>
-"""
+        readme += (
+            '<div align="center">\n\n'
+            '<img src="./profile/assets/footer.svg" '
+            'width="100%" '
+            'alt="MD. Shahan Al Munim - Developer Profile Footer"/>\n\n'
+            '</div>\n'
+        )
 
     # ======================================
     # SAVE README
@@ -1383,8 +1372,6 @@ def generate_readme(config):
     README_PATH.write_text(readme, encoding="utf-8")
 
     print("Generated: README.md")
-
-
 
 
 # ==========================================
