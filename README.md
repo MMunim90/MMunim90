@@ -13,7 +13,12 @@
 
 <div align="center">
 
-[About Me](#about-me) · [Tech Stack](#technology-stack) · [Problem Solving](#problem-solving) · [Competitive Programming](#competitive-programming) · [GitHub Statistics](#github-statistics) · [Featured Projects](#featured-projects) · [Learning & Interests](#learning-interests) · [Connect With Me](#connect-with-me)
+<a href="#technology-stack"><img src="https://img.shields.io/badge/Tech%20Stack-0B1120?style=for-the-badge&labelColor=151B2B&color=0B1120" alt="Tech Stack"/></a>
+<a href="#competitive-programming"><img src="https://img.shields.io/badge/Competitive%20Programming-0B1120?style=for-the-badge&labelColor=151B2B&color=0B1120" alt="Competitive Programming"/></a>
+<a href="#github-statistics"><img src="https://img.shields.io/badge/GitHub%20Statistics-0B1120?style=for-the-badge&labelColor=151B2B&color=0B1120" alt="GitHub Statistics"/></a>
+<a href="#featured-projects"><img src="https://img.shields.io/badge/Featured%20Projects-0B1120?style=for-the-badge&labelColor=151B2B&color=0B1120" alt="Featured Projects"/></a>
+<a href="#connect-with-me"><img src="https://img.shields.io/badge/Connect%20With%20Me-0B1120?style=for-the-badge&labelColor=151B2B&color=0B1120" alt="Connect With Me"/></a>
+
 
 </div>
 
@@ -49,8 +54,8 @@
 <div align="center">
 
 <img src="./profile/assets/divider.svg"
-    width="100%"
-    alt="Section divider"/>
+     width="100%"
+     alt="Section divider"/>
 
 </div>
 
@@ -69,8 +74,8 @@
 <div align="center">
 
 <img src="./profile/assets/divider.svg"
-    width="100%"
-    alt="Section divider"/>
+     width="100%"
+     alt="Section divider"/>
 
 </div>
 
@@ -89,8 +94,8 @@
 <div align="center">
 
 <img src="./profile/assets/divider.svg"
-    width="100%"
-    alt="Section divider"/>
+     width="100%"
+     alt="Section divider"/>
 
 </div>
 
@@ -113,8 +118,8 @@
 <div align="center">
 
 <img src="./profile/assets/divider.svg"
-    width="100%"
-    alt="Section divider"/>
+     width="100%"
+     alt="Section divider"/>
 
 </div>
 
@@ -133,8 +138,8 @@
 <div align="center">
 
 <img src="./profile/assets/divider.svg"
-    width="100%"
-    alt="Section divider"/>
+     width="100%"
+     alt="Section divider"/>
 
 </div>
 
@@ -154,8 +159,8 @@
 <div align="center">
 
 <img src="./profile/assets/divider.svg"
-    width="100%"
-    alt="Section divider"/>
+     width="100%"
+     alt="Section divider"/>
 
 </div>
 
@@ -174,8 +179,8 @@
 <div align="center">
 
 <img src="./profile/assets/divider.svg"
-    width="100%"
-    alt="Section divider"/>
+     width="100%"
+     alt="Section divider"/>
 
 </div>
 
