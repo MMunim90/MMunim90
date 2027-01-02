@@ -985,7 +985,7 @@ def generate_contributions(config):
     print("Competitive programming cards generated.")
     
     
-    
+
 
 
 # ==========================================
@@ -1000,110 +1000,191 @@ def generate_contribution_summary_card():
     output_path = output_dir / "github-contribution-summary.svg"
 
     top_metrics = [
-        ("ALL-TIME CONTRIBUTIONS", "3,067", "Total contributions"),
-        ("1 YEAR TOTAL", "1,642", "Contributions"),
-        ("BUSIEST DAY", "26", "Jan 2, 2027"),
+        ("ALL-TIME CONTRIBUTIONS", "3,067", "Total contributions", "#22D3EE"),
+        ("1 YEAR TOTAL", "1,642", "Contributions", "#8B5CF6"),
+        ("BUSIEST DAY", "26", "Jan 2, 2027", "#38BDF8"),
     ]
 
     bottom_metrics = [
-        ("LONGEST STREAK", "112 Days", "Personal best"),
-        ("CURRENT STREAK", "10 Days", "Keep it going"),
+        ("LONGEST STREAK", "112 Days", "Personal best", "#A78BFA"),
+        ("CURRENT STREAK", "10 Days", "Keep it going", "#34D399"),
     ]
 
     svg = [
         '<svg xmlns="http://www.w3.org/2000/svg"',
-        '     width="495" height="210" viewBox="0 0 495 210"',
+        '     width="495" height="230" viewBox="0 0 495 230"',
         '     role="img" aria-label="GitHub contribution summary">',
 
+        # ======================================
+        # DEFINITIONS
+        # ======================================
+
         '<defs>',
-        '  <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">',
+
+        '  <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">',
         '    <stop offset="0%" stop-color="#22D3EE"/>',
         '    <stop offset="100%" stop-color="#8B5CF6"/>',
         '  </linearGradient>',
+
+        '  <linearGradient id="bottomAccent" x1="0" y1="0" x2="1" y2="0">',
+        '    <stop offset="0%" stop-color="#22D3EE" stop-opacity="0.8"/>',
+        '    <stop offset="100%" stop-color="#8B5CF6" stop-opacity="0.8"/>',
+        '  </linearGradient>',
+
         '</defs>',
 
-        # Background
-        '<rect x="1" y="1" width="493" height="208" rx="12"',
-        '      fill="#0B1120" stroke="#253247"/>',
+        # ======================================
+        # MAIN BACKGROUND
+        # ======================================
 
-        # Header
-        '<text x="18" y="25" fill="#E2E8F0"',
+        '<rect x="1" y="1" width="493" height="228" rx="14"',
+        '      fill="#0B1120" stroke="#253247" stroke-width="1"/>',
+
+        # Top accent
+        '<rect x="18" y="15" width="3" height="25" rx="2"',
+        '      fill="url(#accent)"/>',
+
+        # ======================================
+        # HEADER
+        # ======================================
+
+        '<text x="31" y="27" fill="#F1F5F9"',
         '      font-family="Arial, sans-serif"',
-        '      font-size="12" font-weight="700"',
-        '      letter-spacing="1.1">CONTRIBUTION SNAPSHOT</text>',
+        '      font-size="13" font-weight="700"',
+        '      letter-spacing="0.8">',
+        '  CONTRIBUTION SNAPSHOT',
+        '</text>',
 
-        '<line x1="18" y1="36" x2="477" y2="36"',
+        '<text x="31" y="43" fill="#64748B"',
+        '      font-family="Arial, sans-serif"',
+        '      font-size="9">',
+        '  Your GitHub contribution milestones',
+        '</text>',
+
+        # Header badge
+        '<rect x="378" y="17" width="99" height="21" rx="10"',
+        '      fill="#172338" stroke="#334155"/>',
+
+        '<circle cx="390" cy="27.5" r="3" fill="#34D399"/>',
+
+        '<text x="400" y="31" fill="#94A3B8"',
+        '      font-family="Arial, sans-serif"',
+        '      font-size="8" font-weight="700"',
+        '      letter-spacing="0.5">',
+        '  PROFILE STATS',
+        '</text>',
+
+        # Header separator
+        '<line x1="18" y1="56" x2="477" y2="56"',
         '      stroke="#253247"/>',
     ]
 
     # ======================================
-    # TOP METRICS
+    # TOP METRIC PANELS
     # ======================================
 
-    for i, (label, value, detail) in enumerate(top_metrics):
+    for index, (label, value, detail, color) in enumerate(top_metrics):
 
-        x = 18 + i * 160
+        x = 18 + index * 153
 
         svg.extend([
-            f'<text x="{x}" y="58" fill="#94A3B8"',
-            '      font-family="Arial, sans-serif"',
-            '      font-size="9" font-weight="600">',
-            f'  {escape(label)}</text>',
 
-            f'<text x="{x}" y="88" fill="#F8FAFC"',
-            '      font-family="Arial, sans-serif"',
-            '      font-size="23" font-weight="700">',
-            f'  {escape(value)}</text>',
+            # Panel
+            f'<rect x="{x}" y="69" width="145" height="68" rx="9"',
+            '      fill="#111C2E" stroke="#263750"/>',
 
-            f'<text x="{x}" y="105" fill="#64748B"',
+            # Accent indicator
+            f'<rect x="{x + 12}" y="81" width="3" height="12" rx="2"',
+            f'      fill="{color}"/>',
+
+            # Label
+            f'<text x="{x + 22}" y="90" fill="#94A3B8"',
             '      font-family="Arial, sans-serif"',
-            '      font-size="9">',
-            f'  {escape(detail)}</text>',
+            '      font-size="8" font-weight="700"',
+            '      letter-spacing="0.3">',
+            f'  {escape(label)}',
+            '</text>',
+
+            # Value
+            f'<text x="{x + 12}" y="119" fill="#F8FAFC"',
+            '      font-family="Arial, sans-serif"',
+            '      font-size="23" font-weight="800">',
+            f'  {escape(value)}',
+            '</text>',
+
+            # Detail
+            f'<text x="{x + 82}" y="119" fill="#64748B"',
+            '      font-family="Arial, sans-serif"',
+            '      font-size="8">',
+            f'  {escape(detail)}',
+            '</text>',
         ])
 
     # ======================================
-    # METRIC SEPARATOR
+    # BOTTOM METRIC PANELS
     # ======================================
 
-    svg.append(
-        '<line x1="18" y1="119" x2="477" y2="119" '
-        'stroke="#253247"/>'
-    )
+    for index, (label, value, detail, color) in enumerate(bottom_metrics):
 
-    # ======================================
-    # BOTTOM METRICS
-    # ======================================
-
-    for i, (label, value, detail) in enumerate(bottom_metrics):
-
-        x = 18 + i * 240
+        x = 18 + index * 239
 
         svg.extend([
-            f'<text x="{x}" y="140" fill="#94A3B8"',
-            '      font-family="Arial, sans-serif"',
-            '      font-size="9" font-weight="600">',
-            f'  {escape(label)}</text>',
 
-            f'<text x="{x}" y="165" fill="url(#accent)"',
-            '      font-family="Arial, sans-serif"',
-            '      font-size="21" font-weight="700">',
-            f'  {escape(value)}</text>',
+            # Panel
+            f'<rect x="{x}" y="150" width="231" height="62" rx="9"',
+            '      fill="#111C2E" stroke="#263750"/>',
 
-            f'<text x="{x + 105}" y="164" fill="#64748B"',
+            # Accent indicator
+            f'<rect x="{x + 13}" y="162" width="3" height="12" rx="2"',
+            f'      fill="{color}"/>',
+
+            # Label
+            f'<text x="{x + 23}" y="171" fill="#94A3B8"',
+            '      font-family="Arial, sans-serif"',
+            '      font-size="8" font-weight="700"',
+            '      letter-spacing="0.4">',
+            f'  {escape(label)}',
+            '</text>',
+
+            # Value
+            f'<text x="{x + 13}" y="197" fill="{color}"',
+            '      font-family="Arial, sans-serif"',
+            '      font-size="20" font-weight="800">',
+            f'  {escape(value)}',
+            '</text>',
+
+            # Detail
+            f'<text x="{x + 120}" y="196" fill="#64748B"',
             '      font-family="Arial, sans-serif"',
             '      font-size="9">',
-            f'  {escape(detail)}</text>',
+            f'  {escape(detail)}',
+            '</text>',
         ])
 
     # ======================================
-    # CLOSE SVG
+    # BOTTOM ACCENT
     # ======================================
 
-    svg.append('</svg>')
+    svg.extend([
+
+        '<rect x="18" y="222" width="459" height="2" rx="1"',
+        '      fill="#253247"/>',
+
+        '<rect x="18" y="222" width="155" height="2" rx="1"',
+        '      fill="url(#bottomAccent)"/>',
+
+        '</svg>',
+    ])
+
+    # ======================================
+    # SAVE SVG
+    # ======================================
 
     output_path.write_text("\n".join(svg), encoding="utf-8")
 
     print("Generated: github-contribution-summary.svg")
+
+
 
 
 # ==========================================
