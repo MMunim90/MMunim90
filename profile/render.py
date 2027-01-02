@@ -1174,7 +1174,14 @@ def generate_readme(config):
 
             card_path = CARDS_DIR / filename
 
-            if not card_path.exists():
+            # Skip missing card files only for regular sections
+            if (
+                anchor not in {
+                    "competitive-programming",
+                    "connect-with-me"
+                }
+                and not card_path.exists()
+            ):
                 continue
 
             readme += (
