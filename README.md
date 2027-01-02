@@ -22,7 +22,7 @@
 
 <div align="center">
 
-[About Me](#about-me) · [Tech Stack](#technology-stack) · [Problem Solving](#problem-solving) · [Competitive Programming](#competitive-programming) · [GitHub Statistics](#github-statistics) · [Featured Projects](#featured-projects) · [Learning & Interests](#learning-interests) · [Connect With Me](#connect-with-me)
+[About Me](#about-me) · [Tech Stack](#technology-stack) · [Problem Solving](#problem-solving) · [Competitive Programming](#competitive-programming) · [GitHub Statistics](#github-statistics) · [Learning & Interests](#learning-interests) · [Connect With Me](#connect-with-me)
 
 </div>
 
@@ -138,39 +138,6 @@
      alt="GitHub Statistics"/>
 
 </div>
-
-<div align="center">
-
-<img src="./profile/assets/divider.svg"
-    width="100%"
-    alt="Section divider"/>
-
-</div>
-
-<a id="featured-projects"></a>
-
-## Featured Projects
-
-<div align="center">
-
-<img src="./profile/cards/06-projects.svg"
-     width="100%"
-     alt="Featured Projects"/>
-
-</div>
-
-<a id="featured-projects"></a>
-
-## Featured Projects
-
-<p align="center">
-<a href="https://github.com/MMunim90/Developer-Assessment-and-Coding-Platform" target="_blank" rel="noopener noreferrer"><img src="./profile/cards/projects/dacp.svg" width="380" alt="DACP" /></a>
-<a href="https://github.com/Alireja-khan/Mecha-Link" target="_blank" rel="noopener noreferrer"><img src="./profile/cards/projects/mechalink.svg" width="380" alt="MechaLink" /></a>
-<a href="https://github.com/MMunim90/EventHive" target="_blank" rel="noopener noreferrer"><img src="./profile/cards/projects/eventhive.svg" width="380" alt="EventHive" /></a>
-<a href="https://github.com/MMunim90/real-estate-platform-client" target="_blank" rel="noopener noreferrer"><img src="./profile/cards/projects/brickbase.svg" width="380" alt="BrickBase" /></a>
-<a href="https://github.com/MMunim90/LibraryHub---Library-Management-System" target="_blank" rel="noopener noreferrer"><img src="./profile/cards/projects/libraryhub.svg" width="380" alt="LibraryHub" /></a>
-<a href="https://github.com/MMunim90/student-life-client" target="_blank" rel="noopener noreferrer"><img src="./profile/cards/projects/student-life.svg" width="380" alt="Student Life" /></a>
-</p>
 
 <div align="center">
 
