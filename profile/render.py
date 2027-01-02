@@ -1133,7 +1133,7 @@ def generate_readme(config):
                 cp_items,
                 folder="competitive",
                 columns=3,
-                width=300
+                width=250
             )
 
             readme += "\n"
@@ -1179,7 +1179,7 @@ def generate_readme(config):
                 social_items,
                 folder="social",
                 columns=4,
-                width=225
+                width=160
             )
 
             readme += "\n"
