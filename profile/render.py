@@ -1124,6 +1124,7 @@ def generate_readme(config):
         ("problem-solving", "Problem Solving", "04-stats.svg"),
         ("competitive-programming", "Competitive Programming", "05-contributions.svg"),
         ("github-statistics", "GitHub Statistics", "06-github-stats.svg"),
+        ("featured-projects", "Featured Projects", "06-projects.svg"),
         ("learning-interests", "Learning & Interests", "07-journey.svg"),
         ("connect-with-me", "Connect With Me", "08-connect.svg"),
     ]
