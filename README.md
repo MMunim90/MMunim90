@@ -127,15 +127,16 @@
 
 <div align="center">
 
-<a href="https://github.com/MMunim90">
-<img src="./profile/cards/github-contribution-summary.svg"
-     width="49%"
-     alt="GitHub Contribution Summary"/>
-</a><a href="https://github.com/MMunim90">
-<img src="https://github-readme-stats.vercel.app/api/top-langs/?username=MMunim90&amp;layout=compact&amp;langs_count=20&amp;card_width=495&amp;title_color=38BDF8&amp;text_color=C9D1D9&amp;bg_color=0B1120&amp;hide_border=true"
-     width="49%"
-     alt="GitHub Top Languages"/>
-</a>
+<table>
+<tr>
+<td width="50%" align="center">
+<img src="./profile/cards/github-contribution-summary.svg" width="100%" alt="GitHub Contribution Summary"/>
+</td>
+<td width="50%" align="center">
+<img src="https://github-readme-stats.vercel.app/api/top-langs/?username=MMunim90&layout=compact&langs_count=20&card_width=495&title_color=38BDF8&text_color=C9D1D9&bg_color=0B1120&hide_border=true" width="100%" alt="GitHub Top Languages"/>
+</td>
+</tr>
+</table>
 
 </div>
 

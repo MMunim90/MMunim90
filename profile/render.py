@@ -1371,7 +1371,7 @@ def generate_readme(config):
 
     for index, (anchor, label, filename) in enumerate(sections):
 
-                # ======================================
+        # ======================================
         # COMPETITIVE PROGRAMMING
         # ======================================
 
@@ -1432,6 +1432,7 @@ def generate_readme(config):
 """)
             
 
+
         # ======================================
         # GITHUB STATISTICS
         # ======================================
@@ -1441,10 +1442,13 @@ def generate_readme(config):
             readme += f'<a id="{anchor}"></a>\n\n'
             readme += f"## {label}\n\n"
 
-            # Generate contribution summary SVG
+            # Generate contribution summary card
             generate_contribution_summary_card()
 
-            # Top languages card
+            # ======================================
+            # TOP LANGUAGES URL
+            # ======================================
+
             top_languages_url = (
                 "https://github-readme-stats.vercel.app/api/top-langs/"
                 f"?username={username}"
@@ -1457,22 +1461,34 @@ def generate_readme(config):
                 "&hide_border=true"
             )
 
-            readme += dedent(f"""\
-<div align="center">
+            # ======================================
+            # DISPLAY BOTH CARDS
+            # ======================================
 
-<a href="https://github.com/{username}">
-<img src="./profile/cards/github-contribution-summary.svg"
-     width="49%"
-     alt="GitHub Contribution Summary"/>
-</a><a href="https://github.com/{username}">
-<img src="{top_languages_url.replace('&', '&amp;')}"
-     width="49%"
-     alt="GitHub Top Languages"/>
-</a>
+            readme += (
+                '<div align="center">\n\n'
 
-</div>
+                '<table>\n'
+                '<tr>\n'
 
-""")
+                '<td width="50%" align="center">\n'
+                '<img src="./profile/cards/github-contribution-summary.svg" '
+                'width="100%" '
+                'alt="GitHub Contribution Summary"/>\n'
+                '</td>\n'
+
+                '<td width="50%" align="center">\n'
+                f'<img src="{top_languages_url}" '
+                'width="100%" '
+                'alt="GitHub Top Languages"/>\n'
+                '</td>\n'
+
+                '</tr>\n'
+                '</table>\n\n'
+
+                '</div>\n\n'
+            )
+
 
 
         # ======================================
