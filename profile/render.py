@@ -1061,17 +1061,12 @@ def generate_connect(config):
 
 
 
-# ==========================================
-# PREMIUM LINKED CARDS
-# ==========================================
-
 def generate_linked_cards(
     items,
     folder,
     columns=3,
     width=300
 ):
-
     cards = []
 
     for item in items:
@@ -1092,8 +1087,7 @@ def generate_linked_cards(
             f'rel="noopener noreferrer">'
             f'<img src="{image_path}" '
             f'width="{width}" '
-            f'alt="{escape(name, quote=True)}" '
-            f'style="vertical-align:middle;" />'
+            f'alt="{escape(name, quote=True)}" />'
             f'</a>'
         )
 
@@ -1102,24 +1096,10 @@ def generate_linked_cards(
     if not cards:
         return ""
 
-    # ======================================
-    # CARD SPACING
-    # ======================================
-
-    rows = []
-
-    for i in range(0, len(cards), columns):
-
-        row_cards = cards[i:i + columns]
-
-        rows.append(
-            '&nbsp;&nbsp;&nbsp;&nbsp;'.join(row_cards)
-        )
-
     return (
-        '<div align="center">\n\n'
-        + '\n\n'.join(rows)
-        + '\n\n</div>\n'
+        '<p align="center">\n'
+        + '\n'.join(cards)
+        + '\n</p>\n'
     )
 
 
