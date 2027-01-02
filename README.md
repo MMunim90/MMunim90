@@ -7,15 +7,6 @@
 
 </div>
 
-<div align="center">
-
-**Competitive Programmer | Problem Solver | Software Developer**
-
-[GitHub](https://github.com/MMunim90)
- · [Portfolio](https://mmunim.netlify.app)
-
-</div>
-
 ---
 
 ## Navigation
@@ -211,16 +202,8 @@
 
 <div align="center">
 
-### Thanks for visiting my GitHub profile!
-
-[Visit My Portfolio](https://mmunim.netlify.app) · [Follow Me on GitHub](https://github.com/MMunim90)
-
 
 <img src="./profile/assets/footer.svg"
      width="100%"
      alt="Profile footer"/>
 
-
-<sub>Built with passion, curiosity, and continuous learning.</sub>
-
-</div>

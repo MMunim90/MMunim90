@@ -1147,20 +1147,6 @@ def generate_readme(config):
 
 </div>
 
-<div align="center">
-
-**Competitive Programmer | Problem Solver | Software Developer**
-
-[GitHub](https://github.com/{username})
-"""
-
-    if portfolio:
-        readme += f" · [Portfolio]({portfolio})"
-
-    readme += """
-
-</div>
-
 ---
 
 ## Navigation
@@ -1374,17 +1360,7 @@ def generate_readme(config):
 
 <div align="center">
 
-### Thanks for visiting my GitHub profile!
-
 """
-
-    if portfolio:
-        readme += f"[Visit My Portfolio]({portfolio}) · "
-
-    readme += f"""[Follow Me on GitHub](https://github.com/{username})
-
-"""
-
     if footer_path.exists():
 
         readme += """
@@ -1394,8 +1370,8 @@ def generate_readme(config):
 
 """
 
-    readme += """
-<sub>Built with passion, curiosity, and continuous learning.</sub>
+    """
+
 
 </div>
 """
