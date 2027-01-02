@@ -1002,6 +1002,131 @@ def generate_contribution_summary_card():
     output_path.write_text("\n".join(svg), encoding="utf-8")
 
     print("Generated: github-contribution-summary.svg")
+    
+    
+
+# ==========================================
+# GITHUB TOP LANGUAGES CARD
+# ==========================================
+
+def generate_top_languages_card():
+
+    output_dir = CARDS_DIR
+    output_dir.mkdir(parents=True, exist_ok=True)
+
+    output_path = output_dir / "github-top-languages.svg"
+
+    svg = """<svg xmlns="http://www.w3.org/2000/svg" width="590" height="240" viewBox="0 0 590 240">
+<style>
+@keyframes grow {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+}
+@keyframes glow {
+    0%,100% { opacity: .45; }
+    50% { opacity: .9; }
+}
+.bar {
+    transform-box: fill-box;
+    transform-origin: left;
+    animation: grow 1s ease-out both;
+}
+.gl { animation: glow 4s ease-in-out infinite; }
+</style>
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#0b0f1a"/>
+    <stop offset=".55" stop-color="#101a33"/>
+    <stop offset="1" stop-color="#0a1626"/>
+</linearGradient>
+<linearGradient id="ac" x1="0" x2="1">
+    <stop offset="0" stop-color="#00d9ff"/>
+    <stop offset="1" stop-color="#a78bfa"/>
+</linearGradient>
+<radialGradient id="o" cx=".5" cy=".5" r=".5">
+    <stop offset="0" stop-color="#00d9ff" stop-opacity=".22"/>
+    <stop offset="1" stop-color="#00d9ff" stop-opacity="0"/>
+</radialGradient>
+</defs>
+
+<rect x="1" y="1" width="588" height="238" rx="22"
+      fill="url(#bg)" stroke="#1e2a44" stroke-width="2"/>
+
+<circle cx="530" cy="30" r="150" fill="url(#o)" class="gl"/>
+
+<text x="32" y="46" font-size="19" font-weight="800"
+      fill="#fff" font-family="Arial,sans-serif">Top Languages</text>
+
+<text x="32" y="68" font-size="12" fill="#8fa3b8"
+      font-family="Arial,sans-serif">by code size across public repos</text>
+
+<!-- Language distribution bar -->
+<rect x="32" y="92" width="323.7" height="12" rx="6" fill="#3178c6"/>
+<rect x="357.7" y="92" width="147" height="12" rx="6" fill="#f7df1e"/>
+<rect x="506.6" y="92" width="27.7" height="12" rx="6" fill="#4b8bbe"/>
+<rect x="536.3" y="92" width="9.5" height="12" rx="6" fill="#00d9ff"/>
+<rect x="547.8" y="92" width="3.3" height="12" rx="6" fill="#8b5cf6"/>
+<rect x="553.1" y="92" width="2.9" height="12" rx="6" fill="#c6538c"/>
+
+<!-- TypeScript -->
+<g>
+    <circle cx="38" cy="138" r="6" fill="#3178c6"/>
+    <text x="52" y="142" font-size="14" fill="#e6edf3"
+          font-family="Arial,sans-serif" font-weight="600">TypeScript</text>
+    <text x="272" y="142" text-anchor="end" font-size="13"
+          fill="#8fa3b8" font-family="Consolas,monospace">61.9%</text>
+</g>
+
+<!-- JavaScript -->
+<g>
+    <circle cx="308" cy="138" r="6" fill="#f7df1e"/>
+    <text x="322" y="142" font-size="14" fill="#e6edf3"
+          font-family="Arial,sans-serif" font-weight="600">JavaScript</text>
+    <text x="542" y="142" text-anchor="end" font-size="13"
+          fill="#8fa3b8" font-family="Consolas,monospace">28.3%</text>
+</g>
+
+<!-- Python -->
+<g>
+    <circle cx="38" cy="168" r="6" fill="#4b8bbe"/>
+    <text x="52" y="172" font-size="14" fill="#e6edf3"
+          font-family="Arial,sans-serif" font-weight="600">Python</text>
+    <text x="272" y="172" text-anchor="end" font-size="13"
+          fill="#8fa3b8" font-family="Consolas,monospace">5.6%</text>
+</g>
+
+<!-- MDX -->
+<g>
+    <circle cx="308" cy="168" r="6" fill="#00d9ff"/>
+    <text x="322" y="172" font-size="14" fill="#e6edf3"
+          font-family="Arial,sans-serif" font-weight="600">MDX</text>
+    <text x="542" y="172" text-anchor="end" font-size="13"
+          fill="#8fa3b8" font-family="Consolas,monospace">2.2%</text>
+</g>
+
+<!-- CSS -->
+<g>
+    <circle cx="38" cy="198" r="6" fill="#8b5cf6"/>
+    <text x="52" y="202" font-size="14" fill="#e6edf3"
+          font-family="Arial,sans-serif" font-weight="600">CSS</text>
+    <text x="272" y="202" text-anchor="end" font-size="13"
+          fill="#8fa3b8" font-family="Consolas,monospace">1.0%</text>
+</g>
+
+<!-- SCSS -->
+<g>
+    <circle cx="308" cy="198" r="6" fill="#c6538c"/>
+    <text x="322" y="202" font-size="14" fill="#e6edf3"
+          font-family="Arial,sans-serif" font-weight="600">SCSS</text>
+    <text x="542" y="202" text-anchor="end" font-size="13"
+          fill="#8fa3b8" font-family="Consolas,monospace">0.9%</text>
+</g>
+
+</svg>"""
+
+    output_path.write_text(svg, encoding="utf-8")
+
+    print("Generated: github-top-languages.svg")
 
 
 
@@ -1370,7 +1495,7 @@ def generate_readme(config):
 
     for index, (anchor, label, filename) in enumerate(sections):
 
-                # ======================================
+        # ======================================
         # COMPETITIVE PROGRAMMING
         # ======================================
 
@@ -1429,6 +1554,69 @@ def generate_readme(config):
 </div>
 
 """)
+            
+            
+
+        # ======================================
+        # GITHUB STATISTICS
+        # ======================================
+
+        elif anchor == "github-statistics":
+
+            readme += f'<a id="{anchor}"></a>\n\n'
+            readme += f"## {label}\n\n"
+
+            # ======================================
+            # EXISTING GITHUB STATISTICS CARD
+            # ======================================
+
+            card_path = CARDS_DIR / filename
+
+            if card_path.exists():
+
+                readme += (
+                    '<div align="center">\n\n'
+                    f'<img src="./profile/cards/{filename}"\n'
+                    '     width="100%"\n'
+                    '     alt="GitHub Statistics"/>\n\n'
+                    '</div>\n\n'
+                )
+
+            # ======================================
+            # GENERATE ADDITIONAL CARDS
+            # ======================================
+
+            generate_contribution_summary_card()
+            generate_top_languages_card()
+
+            # ======================================
+            # CONTRIBUTION + LANGUAGE CARDS
+            # ======================================
+
+            readme += (
+                '<div align="center">\n\n'
+
+                '<table>\n'
+                '<tr>\n'
+
+                '<td width="50%" align="center" valign="middle">\n'
+                '<img src="./profile/cards/github-contribution-summary.svg"\n'
+                '     width="100%"\n'
+                '     alt="GitHub Contribution Summary"/>\n'
+                '</td>\n'
+
+                '<td width="50%" align="center" valign="middle">\n'
+                '<img src="./profile/cards/github-top-languages.svg"\n'
+                '     width="100%"\n'
+                '     alt="GitHub Top Languages"/>\n'
+                '</td>\n'
+
+                '</tr>\n'
+                '</table>\n\n'
+
+                '</div>\n\n'
+            )
+
 
 
         # ======================================

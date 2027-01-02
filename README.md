@@ -135,6 +135,25 @@
 
 <div align="center">
 
+<table>
+<tr>
+<td width="50%" align="center" valign="middle">
+<img src="./profile/cards/github-contribution-summary.svg"
+     width="100%"
+     alt="GitHub Contribution Summary"/>
+</td>
+<td width="50%" align="center" valign="middle">
+<img src="./profile/cards/github-top-languages.svg"
+     width="100%"
+     alt="GitHub Top Languages"/>
+</td>
+</tr>
+</table>
+
+</div>
+
+<div align="center">
+
 <img src="./profile/assets/divider.svg"
      width="100%"
      alt="Section divider"/>
