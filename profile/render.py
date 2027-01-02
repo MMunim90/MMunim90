@@ -510,53 +510,40 @@ def generate_projects(github_data):
 # ==========================================
 
 def generate_contributions(config):
+    """Generate individual competitive-programming profile buttons."""
     cp = config.get("competitive_programming", {})
     platforms = cp.get("platforms", [])
 
-    content = ""
+    competitive_dir = CARDS_DIR / "competitive"
+    competitive_dir.mkdir(parents=True, exist_ok=True)
 
     for index, platform in enumerate(platforms):
-        column = index % 3
-        row = index // 3
+        name = str(platform.get("name", "Platform"))
+        username = str(platform.get("username", ""))
+        initials = "".join(word[0] for word in name.split()[:2]).upper() or "CP"
+        slug = "".join(c.lower() if c.isalnum() else "-" for c in name).strip("-")
+        filename = f"{slug or f'platform-{index + 1}'}.svg"
 
-        x = 40 + column * 350
-        y = 82 + row * 42
+        svg = f'''<svg xmlns="http://www.w3.org/2000/svg"
+    width="320" height="48" viewBox="0 0 320 48"
+    role="img" aria-label="{escape(name)} profile">
+    <rect x="1" y="1" width="318" height="46" rx="9"
+          fill="#182438" stroke="#334155"/>
+    <rect x="10" y="9" width="30" height="30" rx="8" fill="#263750"/>
+    <text x="25" y="29" text-anchor="middle" font-family="Arial, sans-serif"
+          font-size="11" font-weight="700" fill="#67E8F9">{escape(initials)}</text>
+    <text x="51" y="21" font-family="Arial, sans-serif" font-size="12"
+          font-weight="700" fill="#67E8F9">{escape(name)}</text>
+    <text x="51" y="36" font-family="Arial, sans-serif" font-size="10"
+          fill="#CBD5E1">{escape(username)}</text>
+    <text x="300" y="29" text-anchor="end" font-family="Arial, sans-serif"
+          font-size="12" fill="#94A3B8">↗</text>
+</svg>'''
 
-        name = platform.get("name", "Platform")
-        username = platform.get("username", "")
+        (competitive_dir / filename).write_text(svg, encoding="utf-8")
 
-        content += f"""
-        <a href="{escape(platform.get('url', '#'), quote=True)}">
-            <rect x="{x}" y="{y - 20}"
-                  width="320" height="32"
-                  rx="7" fill="#172338"
-                  stroke="#334155"/>
+    print("Generated: Competitive programming profile buttons")
 
-            <text x="{x + 14}" y="{y}"
-                  font-family="Arial, sans-serif"
-                  font-size="13" font-weight="700"
-                  fill="#67E8F9">
-                {escape(name)}
-            </text>
-
-            <text x="{x + 305}" y="{y}"
-                  text-anchor="end"
-                  font-family="Arial, sans-serif"
-                  font-size="11"
-                  fill="#94A3B8">
-                {escape(username)}
-            </text>
-        </a>
-        """
-
-    rows = (len(platforms) + 2) // 3
-    height = max(150, 100 + rows * 42)
-
-    save_card(
-        "05-contributions.svg",
-        create_card("COMPETITIVE PROGRAMMING PROFILES",
-                    content, height)
-    )
 
 
 # ==========================================
@@ -606,186 +593,82 @@ def generate_journey(config):
 # ==========================================
 
 def generate_connect(config):
-
+    """Generate social buttons using local SVG/WebP icon assets."""
     social_links = config.get("social_links", {})
-
     social_dir = CARDS_DIR / "social"
     social_dir.mkdir(parents=True, exist_ok=True)
-
     icons_dir = PROFILE_DIR / "assets" / "icons"
 
     social_labels = {
-        "github": "GitHub",
-        "linkedin": "LinkedIn",
-        "portfolio": "Portfolio",
-        "youtube": "YouTube",
-        "x": "X",
-        "discord": "Discord",
-        "sololearn": "SoloLearn",
-        "stackoverflow": "Stack Overflow",
-        "kaggle": "Kaggle",
-        "slideshare": "SlideShare"
+        "github": "GitHub", "linkedin": "LinkedIn", "portfolio": "Portfolio",
+        "youtube": "YouTube", "x": "X", "discord": "Discord",
+        "sololearn": "SoloLearn", "stackoverflow": "Stack Overflow",
+        "kaggle": "Kaggle", "slideshare": "SlideShare",
     }
-
     icon_colors = {
-        "github": "FFFFFF",
-        "linkedin": "0A66C2",
-        "youtube": "FF0000",
-        "x": "FFFFFF",
-        "discord": "5865F2",
-        "sololearn": "FFFFFF",
-        "stackoverflow": "F48024",
-        "kaggle": "20BEFF",
-        "slideshare": "008ED2"
+        "github": "FFFFFF", "linkedin": "0A66C2", "youtube": "FF0000",
+        "x": "FFFFFF", "discord": "5865F2", "sololearn": "FFFFFF",
+        "stackoverflow": "F48024", "kaggle": "20BEFF", "slideshare": "008ED2",
     }
 
     for name, url in social_links.items():
-
         if not url:
             continue
-
-        label = social_labels.get(
-            name,
-            name.replace("_", " ").title()
-        )
-
+        label = social_labels.get(name, name.replace("_", " ").title())
         filename = name.lower().replace("_", "-") + ".svg"
 
-        # ======================================
-        # PORTFOLIO CUSTOM ICON
-        # ======================================
-
-        if name == "portfolio":
-
-            icon_path = icons_dir / "portfolio.webp"
-
+        if name in {"portfolio", "linkedin"}:
+            icon_path = icons_dir / f"{name}.webp"
             if not icon_path.exists():
-                print("Missing portfolio icon:", icon_path)
+                print(f"Missing {name} WebP icon: {icon_path}")
                 continue
-
-            image_data = base64.b64encode(
-                icon_path.read_bytes()
-            ).decode("utf-8")
-
-            icon_svg = f'''
-            <image
-                href="data:image/webp;base64,{image_data}"
-                x="0"
-                y="0"
-                width="24"
-                height="24"
-                preserveAspectRatio="xMidYMid meet"
-            />
-            '''
-
-        # ======================================
-        # OTHER BRAND ICONS
-        # ======================================
-
+            image_data = base64.b64encode(icon_path.read_bytes()).decode("utf-8")
+            icon_element = (
+                f'<image href="data:image/webp;base64,{image_data}" '
+                'x="13" y="9" width="24" height="24" '
+                'preserveAspectRatio="xMidYMid meet"/>'
+            )
         else:
-
             icon_path = icons_dir / f"{name}.svg"
-
             if not icon_path.exists():
                 print(f"Missing icon: {icon_path}")
                 continue
-
             try:
-
                 root = ET.parse(icon_path).getroot()
-
-                view_box = root.attrib.get(
-                    "viewBox",
-                    "0 0 24 24"
-                )
-
+                view_box = root.attrib.get("viewBox", "0 0 24 24")
                 paths = []
-
                 for element in root.iter():
-
-                    # Handle SVG namespaces correctly
                     if element.tag.split("}")[-1] == "path":
-
                         path_data = element.attrib.get("d", "")
-
                         if path_data:
                             paths.append(
                                 f'<path d="{escape(path_data, quote=True)}" '
                                 f'fill="#{icon_colors.get(name, "67E8F9")}"/>'
                             )
-
                 if not paths:
                     print(f"No SVG path found for: {name}")
                     continue
-
-                icon_svg = f'''
-                <svg
-                    x="0"
-                    y="0"
-                    width="24"
-                    height="24"
-                    viewBox="{escape(view_box, quote=True)}"
-                >
-                    {"".join(paths)}
-                </svg>
-                '''
-
+                icon_element = (
+                    f'<svg x="13" y="9" width="24" height="24" '
+                    f'viewBox="{escape(view_box, quote=True)}">'
+                    f'{"".join(paths)}</svg>'
+                )
             except (ET.ParseError, OSError) as error:
                 print(f"Error reading {name} icon: {error}")
                 continue
 
-        # ======================================
-        # GENERATE SOCIAL BUTTON
-        # ======================================
-
         svg = f'''<svg xmlns="http://www.w3.org/2000/svg"
-    xmlns:xlink="http://www.w3.org/1999/xlink"
-    width="260"
-    height="42"
-    viewBox="0 0 260 42">
-
-    <rect
-        x="1"
-        y="1"
-        width="258"
-        height="40"
-        rx="9"
-        fill="#182438"
-        stroke="#334155"
-    />
-
-    <svg
-        x="13"
-        y="9"
-        width="24"
-        height="24"
-        viewBox="0 0 24 24"
-    >
-        {icon_svg}
-    </svg>
-
-    <text
-        x="46"
-        y="26"
-        fill="#67E8F9"
-        font-family="Arial, sans-serif"
-        font-size="12"
-        font-weight="bold">{escape(label)}</text>
-
-    <text
-        x="245"
-        y="26"
-        text-anchor="middle"
-        fill="#94A3B8"
-        font-family="Arial, sans-serif"
-        font-size="12">↗</text>
-
+    width="260" height="42" viewBox="0 0 260 42"
+    role="img" aria-label="{escape(label)}">
+    <rect x="1" y="1" width="258" height="40" rx="9"
+          fill="#182438" stroke="#334155"/>
+    {icon_element}
+    <text x="46" y="26" fill="#67E8F9" font-family="Arial, sans-serif"
+          font-size="12" font-weight="bold">{escape(label)}</text>
+    <text x="245" y="26" text-anchor="middle" fill="#94A3B8"
+          font-family="Arial, sans-serif" font-size="12">↗</text>
 </svg>'''
-
-        (social_dir / filename).write_text(
-            svg,
-            encoding="utf-8"
-        )
+        (social_dir / filename).write_text(svg, encoding="utf-8")
 
     print("Generated: Social buttons with local brand icons")
 
@@ -902,85 +785,81 @@ def generate_readme(config):
 
         card_path = CARDS_DIR / filename
 
-        if not card_path.exists():
+        if anchor not in {"connect-with-me", "competitive-programming"} and not card_path.exists():
             continue
 
-        if anchor == "connect-with-me":
-
-            readme += dedent(f"""\
+        if anchor in {"connect-with-me", "competitive-programming"}:
+            readme += dedent(f"""\\
                 <a id="{anchor}"></a>
 
                 ## {label}
 
-                <div align="center">
-
-                ### LET'S CONNECT
-
-                </div>
-
             """)
 
-            # Social buttons
-            social_labels = {
-                "github": "GitHub",
-                "linkedin": "LinkedIn",
-                "portfolio": "Portfolio",
-                "youtube": "YouTube",
-                "x": "X",
-                "discord": "Discord",
-                "sololearn": "SoloLearn",
-                "stackoverflow": "Stack Overflow",
-                "kaggle": "Kaggle",
-                "slideshare": "SlideShare"
-            }
-
-            social_items = []
-
-            for name, url in social_links.items():
-
-                if not url:
-                    continue
-
-                label_text = social_labels.get(
-                    name,
-                    name.replace("_", " ").title()
-                )
-
-                filename_social = name.lower().replace("_", "-") + ".svg"
-
-                button_html = (
-                    f'<a href="{escape(url, quote=True)}" '
-                    f'target="_blank" rel="noopener noreferrer">'
-                    f'<img src="./profile/cards/social/{filename_social}" '
-                    f'width="23%" alt="{escape(label_text)}"/>'
-                    f'</a>'
-                )
-
-                social_items.append(button_html)
-
-            # Display 4 clickable social cards per row without a table
-            readme += '\n<div align="center">\n\n'
-
-            for i in range(0, len(social_items), 4):
-
-                row_items = social_items[i:i + 4]
-
-                readme += '<div align="center">\n\n'
-
-                for item in row_items:
-                    item = item.replace(
-                        'width="100%"',
-                        'width="23%"'
+            if anchor == "connect-with-me":
+                readme += '<div align="center">\\n\\n### LET\'S CONNECT\\n\\n</div>\\n\\n'
+                items = []
+                social_labels = {
+                    "github": "GitHub", "linkedin": "LinkedIn", "portfolio": "Portfolio",
+                    "youtube": "YouTube", "x": "X", "discord": "Discord",
+                    "sololearn": "SoloLearn", "stackoverflow": "Stack Overflow",
+                    "kaggle": "Kaggle", "slideshare": "SlideShare",
+                }
+                for name, url in social_links.items():
+                    if not url:
+                        continue
+                    filename_social = name.lower().replace("_", "-") + ".svg"
+                    icon_file = CARDS_DIR / "social" / filename_social
+                    if not icon_file.exists():
+                        continue
+                    label_text = social_labels.get(name, name.replace("_", " ").title())
+                    items.append(
+                        (url, f'./profile/cards/social/{filename_social}', label_text)
                     )
-                    readme += item + ' &nbsp; '
+                columns = 4
+                image_width = "100%"
+            else:
+                items = []
+                platforms = config.get("competitive_programming", {}).get("platforms", [])
+                for index, platform in enumerate(platforms):
+                    name = str(platform.get("name", "Platform"))
+                    slug = "".join(
+                        char.lower() if char.isalnum() else "-" for char in name
+                    ).strip("-")
+                    filename_platform = f"{slug or f'platform-{index + 1}'}.svg"
+                    icon_file = CARDS_DIR / "competitive" / filename_platform
+                    url = platform.get("url", "#")
+                    if not icon_file.exists() or not url:
+                        continue
+                    items.append(
+                        (url, f'./profile/cards/competitive/{filename_platform}', name)
+                    )
+                columns = 3
+                image_width = "100%"
 
-                readme += '\n\n</div>\n\n'
-
-            readme += '</div>\n\n'
+            # GitHub reliably preserves table cell background colors via bgcolor.
+            readme += (
+                '<table width="100%" bgcolor="#0B1120" cellpadding="10" '
+                'cellspacing="8" border="0">\\n'
+            )
+            for row_start in range(0, len(items), columns):
+                readme += "<tr>\\n"
+                row_items = items[row_start:row_start + columns]
+                for url, image_src, item_label in row_items:
+                    readme += (
+                        '<td width="{0}%" align="center" valign="middle" '
+                        'bgcolor="#111C2E">'.format(100 // columns)
+                        + f'<a href="{escape(url, quote=True)}">'
+                        + f'<img src="{image_src}" width="{image_width}" '
+                        + f'alt="{escape(item_label, quote=True)}"/></a></td>\\n'
+                    )
+                for _ in range(columns - len(row_items)):
+                    readme += '<td bgcolor="#111C2E"></td>\\n'
+                readme += "</tr>\\n"
+            readme += "</table>\\n\\n"
 
         else:
-
-            readme += dedent(f"""\
+            readme += dedent(f"""\\
                 <a id="{anchor}"></a>
 
                 ## {label}
@@ -995,7 +874,6 @@ def generate_readme(config):
 
             """)
 
-        # ======================================
         # FEATURED PROJECT LINKS
         # ======================================
 

@@ -43,37 +43,18 @@
 
 ---
 
-<a id="about-me"></a>
+\
+                <a id="about-me"></a>
 
-## About Me
+                ## About Me
 
-<div align="center">
+                <div align="center">
 
-<img src="./profile/cards/02-about.svg"
-    width="100%"
-    alt="About Me"/>
+                <img src="./profile/cards/02-about.svg"
+                    width="100%"
+                    alt="About Me"/>
 
-</div>
-
-<div align="center">
-
-<img src="./profile/assets/divider.svg"
-    width="100%"
-    alt="Section divider"/>
-
-</div>
-
-<a id="technology-stack"></a>
-
-## Tech Stack
-
-<div align="center">
-
-<img src="./profile/cards/03-stack.svg"
-    width="100%"
-    alt="Tech Stack"/>
-
-</div>
+                </div>
 
 <div align="center">
 
@@ -83,37 +64,18 @@
 
 </div>
 
-<a id="problem-solving"></a>
+\
+                <a id="technology-stack"></a>
 
-## Problem Solving
+                ## Tech Stack
 
-<div align="center">
+                <div align="center">
 
-<img src="./profile/cards/04-stats.svg"
-    width="100%"
-    alt="Problem Solving"/>
+                <img src="./profile/cards/03-stack.svg"
+                    width="100%"
+                    alt="Tech Stack"/>
 
-</div>
-
-<div align="center">
-
-<img src="./profile/assets/divider.svg"
-    width="100%"
-    alt="Section divider"/>
-
-</div>
-
-<a id="competitive-programming"></a>
-
-## Competitive Programming
-
-<div align="center">
-
-<img src="./profile/cards/05-contributions.svg"
-    width="100%"
-    alt="Competitive Programming"/>
-
-</div>
+                </div>
 
 <div align="center">
 
@@ -123,17 +85,18 @@
 
 </div>
 
-<a id="github-statistics"></a>
+\
+                <a id="problem-solving"></a>
 
-## GitHub Statistics
+                ## Problem Solving
 
-<div align="center">
+                <div align="center">
 
-<img src="./profile/cards/06-github-stats.svg"
-    width="100%"
-    alt="GitHub Statistics"/>
+                <img src="./profile/cards/04-stats.svg"
+                    width="100%"
+                    alt="Problem Solving"/>
 
-</div>
+                </div>
 
 <div align="center">
 
@@ -143,17 +106,44 @@
 
 </div>
 
-<a id="featured-projects"></a>
+\
+                <a id="competitive-programming"></a>
 
-## Featured Projects
+                ## Competitive Programming
+
+<table width="100%" bgcolor="#0B1120" cellpadding="10" cellspacing="8" border="0">\n<tr>\n<td width="33%" align="center" valign="middle" bgcolor="#111C2E"><a href="https://codeforces.com/profile/MMunim"><img src="./profile/cards/competitive/codeforces.svg" width="100%" alt="Codeforces"/></a></td>\n<td width="33%" align="center" valign="middle" bgcolor="#111C2E"><a href="https://leetcode.com/u/_mmunim_/"><img src="./profile/cards/competitive/leetcode.svg" width="100%" alt="LeetCode"/></a></td>\n<td width="33%" align="center" valign="middle" bgcolor="#111C2E"><a href="https://www.hackerrank.com/profile/MMunim"><img src="./profile/cards/competitive/hackerrank.svg" width="100%" alt="HackerRank"/></a></td>\n</tr>\n<tr>\n<td width="33%" align="center" valign="middle" bgcolor="#111C2E"><a href="https://www.codechef.com/users/mrpoker"><img src="./profile/cards/competitive/codechef.svg" width="100%" alt="CodeChef"/></a></td>\n<td width="33%" align="center" valign="middle" bgcolor="#111C2E"><a href="https://judge.beecrowd.com/en/profile/1013768"><img src="./profile/cards/competitive/beecrowd.svg" width="100%" alt="Beecrowd"/></a></td>\n<td width="33%" align="center" valign="middle" bgcolor="#111C2E"><a href="https://auth.geeksforgeeks.org/user/mmunim"><img src="./profile/cards/competitive/geeksforgeeks.svg" width="100%" alt="GeeksforGeeks"/></a></td>\n</tr>\n<tr>\n<td width="33%" align="center" valign="middle" bgcolor="#111C2E"><a href="https://www.topcoder.com/members/mmunim"><img src="./profile/cards/competitive/topcoder.svg" width="100%" alt="TopCoder"/></a></td>\n<td width="33%" align="center" valign="middle" bgcolor="#111C2E"><a href="https://vjudge.net/user/MMunim"><img src="./profile/cards/competitive/vjudge.svg" width="100%" alt="VJudge"/></a></td>\n<td width="33%" align="center" valign="middle" bgcolor="#111C2E"><a href="https://dimikoj.com/profile/yoqn"><img src="./profile/cards/competitive/dimik-oj.svg" width="100%" alt="Dimik OJ"/></a></td>\n</tr>\n</table>\n\n\
+                <a id="github-statistics"></a>
+
+                ## GitHub Statistics
+
+                <div align="center">
+
+                <img src="./profile/cards/06-github-stats.svg"
+                    width="100%"
+                    alt="GitHub Statistics"/>
+
+                </div>
 
 <div align="center">
 
-<img src="./profile/cards/06-projects.svg"
+<img src="./profile/assets/divider.svg"
     width="100%"
-    alt="Featured Projects"/>
+    alt="Section divider"/>
 
 </div>
+
+\
+                <a id="featured-projects"></a>
+
+                ## Featured Projects
+
+                <div align="center">
+
+                <img src="./profile/cards/06-projects.svg"
+                    width="100%"
+                    alt="Featured Projects"/>
+
+                </div>
 
 <div align="center">
 
@@ -171,17 +161,18 @@
 
 </div>
 
-<a id="learning-interests"></a>
+\
+                <a id="learning-interests"></a>
 
-## Learning & Interests
+                ## Learning & Interests
 
-<div align="center">
+                <div align="center">
 
-<img src="./profile/cards/07-journey.svg"
-    width="100%"
-    alt="Learning &amp; Interests"/>
+                <img src="./profile/cards/07-journey.svg"
+                    width="100%"
+                    alt="Learning &amp; Interests"/>
 
-</div>
+                </div>
 
 <div align="center">
 
@@ -191,40 +182,12 @@
 
 </div>
 
-<a id="connect-with-me"></a>
+\
+                <a id="connect-with-me"></a>
 
-## Connect With Me
+                ## Connect With Me
 
-<div align="center">
-
-### LET'S CONNECT
-
-</div>
-
-
-<div align="center">
-
-<div align="center">
-
-<a href="https://github.com/MMunim90" target="_blank" rel="noopener noreferrer"><img src="./profile/cards/social/github.svg" width="23%" alt="GitHub"/></a> &nbsp; <a href="https://www.linkedin.com/in/m-munim/" target="_blank" rel="noopener noreferrer"><img src="./profile/cards/social/linkedin.svg" width="23%" alt="LinkedIn"/></a> &nbsp; <a href="https://mmunim.netlify.app" target="_blank" rel="noopener noreferrer"><img src="./profile/cards/social/portfolio.svg" width="23%" alt="Portfolio"/></a> &nbsp; <a href="https://www.youtube.com/@learnlogicwithmunim" target="_blank" rel="noopener noreferrer"><img src="./profile/cards/social/youtube.svg" width="23%" alt="YouTube"/></a> &nbsp; 
-
-</div>
-
-<div align="center">
-
-<a href="https://x.com/__munim__" target="_blank" rel="noopener noreferrer"><img src="./profile/cards/social/x.svg" width="23%" alt="X"/></a> &nbsp; <a href="https://discord.gg/eKX8akK3r" target="_blank" rel="noopener noreferrer"><img src="./profile/cards/social/discord.svg" width="23%" alt="Discord"/></a> &nbsp; <a href="https://www.sololearn.com/en/profile/29786474" target="_blank" rel="noopener noreferrer"><img src="./profile/cards/social/sololearn.svg" width="23%" alt="SoloLearn"/></a> &nbsp; <a href="https://stackoverflow.com/users/29070864/munim" target="_blank" rel="noopener noreferrer"><img src="./profile/cards/social/stackoverflow.svg" width="23%" alt="Stack Overflow"/></a> &nbsp; 
-
-</div>
-
-<div align="center">
-
-<a href="https://www.kaggle.com/munim9" target="_blank" rel="noopener noreferrer"><img src="./profile/cards/social/kaggle.svg" width="23%" alt="Kaggle"/></a> &nbsp; <a href="https://www.slideshare.net/0323643802" target="_blank" rel="noopener noreferrer"><img src="./profile/cards/social/slideshare.svg" width="23%" alt="SlideShare"/></a> &nbsp; 
-
-</div>
-
-</div>
-
-
+<div align="center">\n\n### LET'S CONNECT\n\n</div>\n\n<table width="100%" bgcolor="#0B1120" cellpadding="10" cellspacing="8" border="0">\n<tr>\n<td width="25%" align="center" valign="middle" bgcolor="#111C2E"><a href="https://github.com/MMunim90"><img src="./profile/cards/social/github.svg" width="100%" alt="GitHub"/></a></td>\n<td width="25%" align="center" valign="middle" bgcolor="#111C2E"><a href="https://www.linkedin.com/in/m-munim/"><img src="./profile/cards/social/linkedin.svg" width="100%" alt="LinkedIn"/></a></td>\n<td width="25%" align="center" valign="middle" bgcolor="#111C2E"><a href="https://mmunim.netlify.app"><img src="./profile/cards/social/portfolio.svg" width="100%" alt="Portfolio"/></a></td>\n<td width="25%" align="center" valign="middle" bgcolor="#111C2E"><a href="https://www.youtube.com/@learnlogicwithmunim"><img src="./profile/cards/social/youtube.svg" width="100%" alt="YouTube"/></a></td>\n</tr>\n<tr>\n<td width="25%" align="center" valign="middle" bgcolor="#111C2E"><a href="https://x.com/__munim__"><img src="./profile/cards/social/x.svg" width="100%" alt="X"/></a></td>\n<td width="25%" align="center" valign="middle" bgcolor="#111C2E"><a href="https://discord.gg/eKX8akK3r"><img src="./profile/cards/social/discord.svg" width="100%" alt="Discord"/></a></td>\n<td width="25%" align="center" valign="middle" bgcolor="#111C2E"><a href="https://www.sololearn.com/en/profile/29786474"><img src="./profile/cards/social/sololearn.svg" width="100%" alt="SoloLearn"/></a></td>\n<td width="25%" align="center" valign="middle" bgcolor="#111C2E"><a href="https://stackoverflow.com/users/29070864/munim"><img src="./profile/cards/social/stackoverflow.svg" width="100%" alt="Stack Overflow"/></a></td>\n</tr>\n<tr>\n<td width="25%" align="center" valign="middle" bgcolor="#111C2E"><a href="https://www.kaggle.com/munim9"><img src="./profile/cards/social/kaggle.svg" width="100%" alt="Kaggle"/></a></td>\n<td width="25%" align="center" valign="middle" bgcolor="#111C2E"><a href="https://www.slideshare.net/0323643802"><img src="./profile/cards/social/slideshare.svg" width="100%" alt="SlideShare"/></a></td>\n<td bgcolor="#111C2E"></td>\n<td bgcolor="#111C2E"></td>\n</tr>\n</table>\n\n
 
 ---
 
