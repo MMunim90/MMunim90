@@ -1236,6 +1236,11 @@ def generate_contribution_summary_card():
         '<path d="M1 1 H484 Q494 1 494 11 V219 Q494 229 484 229 H1 Z"',
 '      fill="#0B1120" stroke="#253247" stroke-width="1"/>',
 
+        # Left vertical accent bar
+
+        '<rect x="1" y="1" width="4" height="228"',
+'      fill="url(#accent)"/>',
+
         # Top accent
 
         '<rect x="18" y="15" width="3" height="25"',
@@ -1283,8 +1288,8 @@ def generate_contribution_summary_card():
     # TOP METRIC PANELS
     # ==========================================
 
-    top_panel_positions = [18, 195, 350]
-    top_panel_widths = [165, 145, 127]
+    top_panel_positions = [18, 195, 340]
+    top_panel_widths = [165, 135, 137]
 
     for index, (label, value, detail, color) in enumerate(top_metrics):
 
@@ -1322,7 +1327,7 @@ def generate_contribution_summary_card():
 
             # Detail
 
-            f'<text x="{x + 85}" y="119" fill="#64748B"',
+            f'<text x="{x + 88}" y="119" fill="#64748B"',
             '      font-family="Arial, sans-serif"',
             '      font-size="8">',
             f'  {escape(detail)}',

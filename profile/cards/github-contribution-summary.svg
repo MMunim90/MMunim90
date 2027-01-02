@@ -13,6 +13,8 @@
 </defs>
 <path d="M1 1 H484 Q494 1 494 11 V219 Q494 229 484 229 H1 Z"
       fill="#0B1120" stroke="#253247" stroke-width="1"/>
+<rect x="1" y="1" width="4" height="228"
+      fill="url(#accent)"/>
 <rect x="18" y="15" width="3" height="25"
       fill="url(#accent)"/>
 <text x="31" y="27" fill="#F1F5F9"
@@ -52,12 +54,12 @@
       font-size="23" font-weight="800">
   3,092
 </text>
-<text x="103" y="119" fill="#64748B"
+<text x="106" y="119" fill="#64748B"
       font-family="Arial, sans-serif"
       font-size="8">
   Total contributions
 </text>
-<rect x="195" y="69" width="145" height="68"
+<rect x="195" y="69" width="135" height="68"
       fill="#111C2E" stroke="#263750"/>
 <rect x="207" y="81" width="3" height="12"
       fill="#8B5CF6"/>
@@ -72,27 +74,27 @@
       font-size="23" font-weight="800">
   1,624
 </text>
-<text x="280" y="119" fill="#64748B"
+<text x="283" y="119" fill="#64748B"
       font-family="Arial, sans-serif"
       font-size="8">
   Last 365 days
 </text>
-<rect x="350" y="69" width="127" height="68"
+<rect x="340" y="69" width="137" height="68"
       fill="#111C2E" stroke="#263750"/>
-<rect x="362" y="81" width="3" height="12"
+<rect x="352" y="81" width="3" height="12"
       fill="#38BDF8"/>
-<text x="372" y="90" fill="#94A3B8"
+<text x="362" y="90" fill="#94A3B8"
       font-family="Arial, sans-serif"
       font-size="8" font-weight="700"
       letter-spacing="0.3">
   BUSIEST DAY
 </text>
-<text x="362" y="119" fill="#F8FAFC"
+<text x="352" y="119" fill="#F8FAFC"
       font-family="Arial, sans-serif"
       font-size="23" font-weight="800">
   51
 </text>
-<text x="435" y="119" fill="#64748B"
+<text x="428" y="119" fill="#64748B"
       font-family="Arial, sans-serif"
       font-size="8">
   Jan 02, 2027
