@@ -1061,12 +1061,17 @@ def generate_connect(config):
 
 
 
+# ==========================================
+# PREMIUM LINKED CARDS
+# ==========================================
+
 def generate_linked_cards(
     items,
     folder,
     columns=3,
     width=300
 ):
+
     cards = []
 
     for item in items:
@@ -1087,7 +1092,8 @@ def generate_linked_cards(
             f'rel="noopener noreferrer">'
             f'<img src="{image_path}" '
             f'width="{width}" '
-            f'alt="{escape(name, quote=True)}" />'
+            f'alt="{escape(name, quote=True)}" '
+            f'style="vertical-align:middle;" />'
             f'</a>'
         )
 
@@ -1096,15 +1102,92 @@ def generate_linked_cards(
     if not cards:
         return ""
 
-    # Keep all cards inside ONE HTML paragraph.
-    # Inline images will flow horizontally and wrap naturally.
+    # ======================================
+    # CARD SPACING
+    # ======================================
+
+    rows = []
+
+    for i in range(0, len(cards), columns):
+
+        row_cards = cards[i:i + columns]
+
+        rows.append(
+            '&nbsp;&nbsp;&nbsp;&nbsp;'.join(row_cards)
+        )
+
     return (
-        '<p align="center">\n'
-        + '\n'.join(cards)
-        + '\n</p>\n'
+        '<div align="center">\n\n'
+        + '\n\n'.join(rows)
+        + '\n\n</div>\n'
     )
 
 
+
+# ==========================================
+# PREMIUM NAVIGATION BUTTON
+# ==========================================
+
+def generate_navigation_button(label, anchor, accent="#22D3EE"):
+
+    width = len(label) * 7 + 42
+    height = 42
+
+    svg = f"""<svg xmlns="http://www.w3.org/2000/svg"
+    width="{width}"
+    height="{height}"
+    viewBox="0 0 {width} {height}">
+
+    <defs>
+        <linearGradient id="border-gradient"
+                        x1="0%" y1="0%"
+                        x2="100%" y2="100%">
+            <stop offset="0%" stop-color="{accent}"/>
+            <stop offset="100%" stop-color="#8B5CF6"/>
+        </linearGradient>
+    </defs>
+
+    <!-- Button Background -->
+    <rect x="1" y="1"
+          width="{width-2}"
+          height="{height-2}"
+          rx="10"
+          fill="#111827"
+          stroke="url(#border-gradient)"
+          stroke-width="1.5"/>
+
+    <!-- Accent Indicator -->
+    <rect x="10" y="11"
+          width="4"
+          height="20"
+          rx="2"
+          fill="{accent}"/>
+
+    <!-- Button Text -->
+    <text x="{width/2 + 5}"
+          y="26"
+          text-anchor="middle"
+          font-family="Arial, sans-serif"
+          font-size="12"
+          font-weight="600"
+          letter-spacing="0.3"
+          fill="#F1F5F9">
+        {escape(label)}
+    </text>
+
+    </svg>"""
+
+    output_dir = CARDS_DIR / "navigation"
+    output_dir.mkdir(parents=True, exist_ok=True)
+
+    filename = f"{safe_slug(anchor)}.svg"
+
+    (output_dir / filename).write_text(
+        svg,
+        encoding="utf-8"
+    )
+
+    return filename
 
 
 # ==========================================
@@ -1151,47 +1234,52 @@ def generate_readme(config):
 ---
 """
 
+
     # ======================================
     # PREMIUM NAVIGATION
     # ======================================
 
     navigation_items = [
-        ("Tech Stack", "technology-stack", "#0891B2"),
-        ("Competitive Programming", "competitive-programming", "#2563EB"),
-        ("GitHub Statistics", "github-statistics", "#7C3AED"),
-        ("Featured Projects", "featured-projects", "#6D28D9"),
-        ("Connect With Me", "connect-with-me", "#0F766E")
+        ("Tech Stack", "technology-stack", "#22D3EE"),
+        ("Competitive Programming", "competitive-programming", "#3B82F6"),
+        ("GitHub Statistics", "github-statistics", "#8B5CF6"),
+        ("Featured Projects", "featured-projects", "#A78BFA"),
+        ("Connect With Me", "connect-with-me", "#14B8A6")
     ]
 
-    readme += """
-## Navigation
+    readme += dedent("""\
+        ## Navigation
 
-<div align="center">
+        <div align="center">
 
-"""
+    """)
 
     for label, anchor, accent in navigation_items:
 
-        width = max(150, len(label) * 9 + 45)
-
-        readme += (
-            f'<a href="#{anchor}" style="text-decoration:none;">'
-            f'<img src="https://img.shields.io/badge/'
-            f'{label.replace(" ", "%20")}-0B1120'
-            f'?style=for-the-badge'
-            f'&logoColor=38BDF8'
-            f'&labelColor=151B2B'
-            f'" alt="{escape(label, quote=True)}" />'
-            f'</a>&nbsp;&nbsp;\n'
+        filename = generate_navigation_button(
+            label,
+            anchor,
+            accent
         )
 
-    readme += """
+        readme += (
+            f'<a href="#{anchor}">'
+            f'<img src="./profile/cards/navigation/{filename}" '
+            f'alt="{escape(label, quote=True)}" '
+            f'width="auto" '
+            f'style="vertical-align:middle;" />'
+            f'</a>'
+            '&nbsp;&nbsp;&nbsp;&nbsp;'
+        )
 
-</div>
+    readme += dedent("""\
 
----
+        </div>
 
-"""
+        ---
+
+    """)
+
 
     # ======================================
     # GITHUB CONTRIBUTION ACTIVITY
