@@ -151,18 +151,6 @@
 
 ## Featured Projects
 
-<div align="center">
-
-<img src="./profile/cards/06-projects.svg"
-     width="100%"
-     alt="Featured Projects"/>
-
-</div>
-
-<a id="featured-projects"></a>
-
-## Featured Projects
-
 <p align="center">
 <a href="https://github.com/MMunim90/Developer-Assessment-and-Coding-Platform" target="_blank" rel="noopener noreferrer"><img src="./profile/cards/projects/dacp.svg" width="380" alt="DACP" /></a>
 <a href="https://github.com/Alireja-khan/Mecha-Link" target="_blank" rel="noopener noreferrer"><img src="./profile/cards/projects/mechalink.svg" width="380" alt="MechaLink" /></a>

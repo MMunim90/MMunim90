@@ -1284,6 +1284,34 @@ def generate_readme(config):
             )
 
             readme += "\n"
+            
+            
+
+        # ======================================
+        # FEATURED PROJECTS
+        # ======================================
+
+        elif anchor == "featured-projects":
+
+            project_items = [
+                {
+                    "name": project["name"],
+                    "url": project["url"]
+                }
+                for project in FEATURED_PROJECTS
+            ]
+
+            readme += f'<a id="{anchor}"></a>\n\n'
+            readme += f"## {label}\n\n"
+
+            readme += generate_linked_cards(
+                project_items,
+                folder="projects",
+                columns=2,
+                width=380
+            )
+
+            readme += "\n"
 
 
 
@@ -1299,7 +1327,8 @@ def generate_readme(config):
             if (
                 anchor not in {
                     "competitive-programming",
-                    "connect-with-me"
+                    "connect-with-me",
+                    "featured-projects"
                 }
                 and not card_path.exists()
             ):
@@ -1314,34 +1343,6 @@ def generate_readme(config):
                 f'     alt="{escape(label)}"/>\n\n'
                 '</div>\n\n'
             )
-
-
-
-        # ======================================
-        # FEATURED PROJECTS
-        # ======================================
-
-        if anchor == "featured-projects":
-
-            readme += f'<a id="{anchor}"></a>\n\n'
-            readme += f"## {label}\n\n"
-
-            project_items = [
-                {
-                    "name": project["name"],
-                    "url": project["url"]
-                }
-                for project in FEATURED_PROJECTS
-            ]
-
-            readme += generate_linked_cards(
-                project_items,
-                folder="projects",
-                columns=2,
-                width=380
-            )
-
-            readme += "\n"
 
 
 
