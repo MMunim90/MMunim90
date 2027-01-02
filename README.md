@@ -135,20 +135,11 @@
 
 <div align="center">
 
-<table>
-<tr>
-<td width="50%" align="center" valign="middle">
 <img src="./profile/cards/github-contribution-summary.svg"
-     width="100%"
-     alt="GitHub Contribution Summary"/>
-</td>
-<td width="50%" align="center" valign="middle">
-<img src="./profile/cards/github-top-languages.svg"
-     width="100%"
+     width="49%"
+     alt="GitHub Contribution Summary"/>&nbsp;&nbsp;<img src="./profile/cards/github-top-languages.svg"
+     width="49%"
      alt="GitHub Top Languages"/>
-</td>
-</tr>
-</table>
 
 </div>
 

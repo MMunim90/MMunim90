@@ -1596,27 +1596,16 @@ def generate_readme(config):
             readme += (
                 '<div align="center">\n\n'
 
-                '<table>\n'
-                '<tr>\n'
-
-                '<td width="50%" align="center" valign="middle">\n'
                 '<img src="./profile/cards/github-contribution-summary.svg"\n'
-                '     width="100%"\n'
-                '     alt="GitHub Contribution Summary"/>\n'
-                '</td>\n'
-
-                '<td width="50%" align="center" valign="middle">\n'
+                '     width="49%"\n'
+                '     alt="GitHub Contribution Summary"/>'
+                '&nbsp;&nbsp;'
                 '<img src="./profile/cards/github-top-languages.svg"\n'
-                '     width="100%"\n'
-                '     alt="GitHub Top Languages"/>\n'
-                '</td>\n'
-
-                '</tr>\n'
-                '</table>\n\n'
+                '     width="49%"\n'
+                '     alt="GitHub Top Languages"/>\n\n'
 
                 '</div>\n\n'
             )
-
 
 
         # ======================================
