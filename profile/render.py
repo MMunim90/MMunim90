@@ -54,7 +54,20 @@ def load_github_data():
 # SVG CARD GENERATOR
 # ==========================================
 
-def create_card(title, content, height=220):
+
+def create_card(title, content, height=220, show_background=True):
+
+    background_markup = ""
+
+    if show_background:
+        background_markup = f'''
+        <rect width="1100" height="{height}" rx="16"
+              fill="url(#card-bg)" stroke="#253247"/>
+
+        <rect x="0" y="0" width="5" height="{height}"
+              rx="2" fill="url(#accent)"/>
+        '''
+
     return f"""<svg xmlns="http://www.w3.org/2000/svg"
     width="1100"
     height="{height}"
@@ -74,11 +87,7 @@ def create_card(title, content, height=220):
         </linearGradient>
     </defs>
 
-    <rect width="1100" height="{height}" rx="16"
-          fill="url(#card-bg)" stroke="#253247"/>
-
-    <rect x="0" y="0" width="5" height="{height}"
-          rx="2" fill="url(#accent)"/>
+    {background_markup}
 
     <text x="38" y="48"
           font-family="Arial, sans-serif"
@@ -550,8 +559,9 @@ def download_competitive_icon(platform_name, icons_dir):
         return None
 
 
+
 def generate_contributions(config):
-    """Generate a single clickable 3-column competitive-programming SVG card."""
+    """Generate a clickable 3-column competitive-programming SVG card."""
     platforms = config.get("competitive_programming", {}).get("platforms", [])
     icons_dir = PROFILE_DIR / "assets" / "icons" / "competitive"
     icons_dir.mkdir(parents=True, exist_ok=True)
@@ -560,6 +570,7 @@ def generate_contributions(config):
     cell_width, cell_height = 330, 66
     horizontal_gap, vertical_gap = 25, 18
     start_x, start_y = 40, 82
+
     rows = (len(platforms) + columns - 1) // columns
     height = max(160, start_y + rows * (cell_height + vertical_gap) + 24)
     content = ""
@@ -568,58 +579,138 @@ def generate_contributions(config):
         name = str(platform.get("name", "Platform"))
         username = str(platform.get("username", ""))
         url = str(platform.get("url", "#"))
+
         column, row = index % columns, index // columns
         x = start_x + column * (cell_width + horizontal_gap)
         y = start_y + row * (cell_height + vertical_gap)
 
-        icon_path = download_competitive_icon(name, icons_dir)
         icon_markup = ""
-        if icon_path and icon_path.exists():
-            try:
-                root = ET.parse(icon_path).getroot()
-                view_box = root.attrib.get("viewBox", "0 0 24 24")
-                paths = []
-                for element in root.iter():
-                    if element.tag.split("}")[-1] == "path" and element.attrib.get("d"):
-                        paths.append(
-                            f'<path d="{escape(element.attrib["d"], quote=True)}" '
-                            'fill="#E5E7EB"/>'
-                        )
-                if paths:
-                    icon_markup = (
-                        f'<svg x="{x + 23}" y="{y + 17}" width="32" height="32" '
-                        f'viewBox="{escape(view_box, quote=True)}">'
-                        f'{"".join(paths)}</svg>'
-                    )
-            except (ET.ParseError, OSError):
-                icon_markup = ""
 
+        # 1. Custom icon from config.json (WebP or SVG)
+        custom_icon = platform.get("icon")
+
+        if custom_icon:
+            full_icon_path = PROFILE_DIR / custom_icon
+
+            if full_icon_path.exists():
+                try:
+                    if full_icon_path.suffix.lower() == ".webp":
+                        encoded_icon = base64.b64encode(
+                            full_icon_path.read_bytes()
+                        ).decode("utf-8")
+
+                        icon_markup = (
+                            f'<image x="{x + 23}" y="{y + 17}" '
+                            f'width="32" height="32" '
+                            f'href="data:image/webp;base64,{encoded_icon}"/>'
+                        )
+
+                    elif full_icon_path.suffix.lower() == ".svg":
+                        root = ET.parse(full_icon_path).getroot()
+                        view_box = root.attrib.get("viewBox", "0 0 24 24")
+
+                        paths = []
+                        for element in root.iter():
+                            if (
+                                element.tag.split("}")[-1] == "path"
+                                and element.attrib.get("d")
+                            ):
+                                paths.append(
+                                    f'<path d="{escape(element.attrib["d"], quote=True)}" '
+                                    'fill="#E5E7EB"/>'
+                                )
+
+                        if paths:
+                            icon_markup = (
+                                f'<svg x="{x + 23}" y="{y + 17}" '
+                                f'width="32" height="32" '
+                                f'viewBox="{escape(view_box, quote=True)}">'
+                                f'{"".join(paths)}</svg>'
+                            )
+
+                except (ET.ParseError, OSError):
+                    icon_markup = ""
+
+        # 2. Automatic SVG icon if custom icon is unavailable
         if not icon_markup:
-            initials = "".join(word[0] for word in name.split()[:2]).upper() or "CP"
+            icon_path = download_competitive_icon(name, icons_dir)
+
+            if icon_path and icon_path.exists():
+                try:
+                    root = ET.parse(icon_path).getroot()
+                    view_box = root.attrib.get("viewBox", "0 0 24 24")
+
+                    paths = []
+                    for element in root.iter():
+                        if (
+                            element.tag.split("}")[-1] == "path"
+                            and element.attrib.get("d")
+                        ):
+                            paths.append(
+                                f'<path d="{escape(element.attrib["d"], quote=True)}" '
+                                'fill="#E5E7EB"/>'
+                            )
+
+                    if paths:
+                        icon_markup = (
+                            f'<svg x="{x + 23}" y="{y + 17}" '
+                            f'width="32" height="32" '
+                            f'viewBox="{escape(view_box, quote=True)}">'
+                            f'{"".join(paths)}</svg>'
+                        )
+
+                except (ET.ParseError, OSError):
+                    icon_markup = ""
+
+        # 3. Initials fallback
+        if not icon_markup:
+            initials = "".join(
+                word[0] for word in name.split()[:2]
+            ).upper() or "CP"
+
             icon_markup = (
                 f'<text x="{x + 39}" y="{y + 40}" text-anchor="middle" '
                 f'font-family="Arial, sans-serif" font-size="13" '
-                f'font-weight="700" fill="#67E8F9">{escape(initials)}</text>'
+                f'font-weight="700" fill="#67E8F9">'
+                f'{escape(initials)}</text>'
             )
 
         content += f'''
         <a href="{escape(url, quote=True)}">
             <rect x="{x}" y="{y}" width="{cell_width}" height="{cell_height}"
                   rx="11" fill="#182438" stroke="#334155"/>
+
             <rect x="{x + 12}" y="{y + 12}" width="54" height="42"
                   rx="9" fill="#263750"/>
+
             {icon_markup}
-            <text x="{x + 80}" y="{y + 28}" font-family="Arial, sans-serif"
-                  font-size="14" font-weight="700" fill="#67E8F9">{escape(name)}</text>
-            <text x="{x + 80}" y="{y + 47}" font-family="Arial, sans-serif"
+
+            <text x="{x + 80}" y="{y + 28}"
+                  font-family="Arial, sans-serif"
+                  font-size="14" font-weight="700"
+                  fill="#67E8F9">{escape(name)}</text>
+
+            <text x="{x + 80}" y="{y + 47}"
+                  font-family="Arial, sans-serif"
                   font-size="11" fill="#CBD5E1">{escape(username)}</text>
-            <text x="{x + cell_width - 15}" y="{y + 39}" text-anchor="end"
-                  font-family="Arial, sans-serif" font-size="13" fill="#94A3B8">↗</text>
+
+            <text x="{x + cell_width - 15}" y="{y + 39}"
+                  text-anchor="end"
+                  font-family="Arial, sans-serif"
+                  font-size="13" fill="#94A3B8">↗</text>
         </a>
         '''
 
-    save_card("05-contributions.svg",
-              create_card("COMPETITIVE PROGRAMMING PROFILES", content, height))
+    save_card(
+        "05-contributions.svg",
+        create_card(
+            "COMPETITIVE PROGRAMMING PROFILES",
+            content,
+            height,
+            show_background=False
+        )
+    )
+
 
 
 # ==========================================
@@ -765,7 +856,15 @@ def generate_connect(config):
         </a>
         '''
 
-    save_card("08-connect.svg", create_card("LET'S CONNECT", content, height))
+    save_card(
+    "08-connect.svg",
+    create_card(
+        "LET'S CONNECT",
+        content,
+        height,
+        show_background=False
+    )
+)
 
 
 # ==========================================

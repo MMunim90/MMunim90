@@ -64,7 +64,8 @@
       {
         "name": "Beecrowd",
         "username": "1013768",
-        "url": "https://judge.beecrowd.com/en/profile/1013768"
+        "url": "https://judge.beecrowd.com/en/profile/1013768",
+        "icon": "assets/icons/competitive/beecrowd.webp"
       },
       {
         "name": "GeeksforGeeks",
@@ -79,12 +80,14 @@
       {
         "name": "VJudge",
         "username": "MMunim",
-        "url": "https://vjudge.net/user/MMunim"
+        "url": "https://vjudge.net/user/MMunim",
+        "icon": "assets/icons/competitive/vjudge.webp"
       },
       {
         "name": "Dimik OJ",
         "username": "yoqn",
-        "url": "https://dimikoj.com/profile/yoqn"
+        "url": "https://dimikoj.com/profile/yoqn",
+        "icon": "assets/icons/competitive/dimik-oj.webp"
       }
     ]
   },
