@@ -882,20 +882,15 @@ def generate_readme(config):
         if not card_path.exists():
             continue
 
-        readme += dedent(f"""\\
-            <a id="{anchor}"></a>
-
-            ## {label}
-
-            <div align="center">
-
-            <img src="./profile/cards/{filename}"
-                width="100%"
-                alt="{escape(label)}"/>
-
-            </div>
-
-        """)
+        readme += (
+            f'<a id="{anchor}"></a>\n\n'
+            f'## {label}\n\n'
+            '<div align="center">\n\n'
+            f'<img src="./profile/cards/{filename}"\n'
+            '     width="100%"\n'
+            f'     alt="{escape(label)}"/>\n\n'
+            '</div>\n\n'
+        )
 
         # FEATURED PROJECT LINKS
         # ======================================

@@ -43,18 +43,17 @@
 
 ---
 
-\
-            <a id="about-me"></a>
+<a id="about-me"></a>
 
-            ## About Me
+## About Me
 
-            <div align="center">
+<div align="center">
 
-            <img src="./profile/cards/02-about.svg"
-                width="100%"
-                alt="About Me"/>
+<img src="./profile/cards/02-about.svg"
+     width="100%"
+     alt="About Me"/>
 
-            </div>
+</div>
 
 <div align="center">
 
@@ -64,18 +63,17 @@
 
 </div>
 
-\
-            <a id="technology-stack"></a>
+<a id="technology-stack"></a>
 
-            ## Tech Stack
+## Tech Stack
 
-            <div align="center">
+<div align="center">
 
-            <img src="./profile/cards/03-stack.svg"
-                width="100%"
-                alt="Tech Stack"/>
+<img src="./profile/cards/03-stack.svg"
+     width="100%"
+     alt="Tech Stack"/>
 
-            </div>
+</div>
 
 <div align="center">
 
@@ -85,18 +83,17 @@
 
 </div>
 
-\
-            <a id="problem-solving"></a>
+<a id="problem-solving"></a>
 
-            ## Problem Solving
+## Problem Solving
 
-            <div align="center">
+<div align="center">
 
-            <img src="./profile/cards/04-stats.svg"
-                width="100%"
-                alt="Problem Solving"/>
+<img src="./profile/cards/04-stats.svg"
+     width="100%"
+     alt="Problem Solving"/>
 
-            </div>
+</div>
 
 <div align="center">
 
@@ -106,18 +103,17 @@
 
 </div>
 
-\
-            <a id="competitive-programming"></a>
+<a id="competitive-programming"></a>
 
-            ## Competitive Programming
+## Competitive Programming
 
-            <div align="center">
+<div align="center">
 
-            <img src="./profile/cards/05-contributions.svg"
-                width="100%"
-                alt="Competitive Programming"/>
+<img src="./profile/cards/05-contributions.svg"
+     width="100%"
+     alt="Competitive Programming"/>
 
-            </div>
+</div>
 
 <div align="center">
 
@@ -127,18 +123,17 @@
 
 </div>
 
-\
-            <a id="github-statistics"></a>
+<a id="github-statistics"></a>
 
-            ## GitHub Statistics
+## GitHub Statistics
 
-            <div align="center">
+<div align="center">
 
-            <img src="./profile/cards/06-github-stats.svg"
-                width="100%"
-                alt="GitHub Statistics"/>
+<img src="./profile/cards/06-github-stats.svg"
+     width="100%"
+     alt="GitHub Statistics"/>
 
-            </div>
+</div>
 
 <div align="center">
 
@@ -148,18 +143,17 @@
 
 </div>
 
-\
-            <a id="featured-projects"></a>
+<a id="featured-projects"></a>
 
-            ## Featured Projects
+## Featured Projects
 
-            <div align="center">
+<div align="center">
 
-            <img src="./profile/cards/06-projects.svg"
-                width="100%"
-                alt="Featured Projects"/>
+<img src="./profile/cards/06-projects.svg"
+     width="100%"
+     alt="Featured Projects"/>
 
-            </div>
+</div>
 
 <div align="center">
 
@@ -177,18 +171,17 @@
 
 </div>
 
-\
-            <a id="learning-interests"></a>
+<a id="learning-interests"></a>
 
-            ## Learning & Interests
+## Learning & Interests
 
-            <div align="center">
+<div align="center">
 
-            <img src="./profile/cards/07-journey.svg"
-                width="100%"
-                alt="Learning &amp; Interests"/>
+<img src="./profile/cards/07-journey.svg"
+     width="100%"
+     alt="Learning &amp; Interests"/>
 
-            </div>
+</div>
 
 <div align="center">
 
@@ -198,18 +191,17 @@
 
 </div>
 
-\
-            <a id="connect-with-me"></a>
+<a id="connect-with-me"></a>
 
-            ## Connect With Me
+## Connect With Me
 
-            <div align="center">
+<div align="center">
 
-            <img src="./profile/cards/08-connect.svg"
-                width="100%"
-                alt="Connect With Me"/>
+<img src="./profile/cards/08-connect.svg"
+     width="100%"
+     alt="Connect With Me"/>
 
-            </div>
+</div>
 
 
 
