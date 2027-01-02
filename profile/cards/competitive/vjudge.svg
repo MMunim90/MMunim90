@@ -4,56 +4,94 @@
         viewBox="0 0 320 88">
 
         <defs>
-            <linearGradient id="tile-bg" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#151F31"/>
-                <stop offset="100%" stop-color="#0B1220"/>
+            <linearGradient id="card-bg" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#151B2B"/>
+                <stop offset="100%" stop-color="#0B1120"/>
+            </linearGradient>
+
+            <linearGradient id="accent-bg" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.95"/>
+                <stop offset="100%" stop-color="#38BDF8" stop-opacity="0.35"/>
             </linearGradient>
         </defs>
 
-        <rect x="1" y="1"
-              width="318"
-              height="86"
-              rx="13"
-              fill="url(#tile-bg)"
-              stroke="#29384D"/>
+        <!-- Card background -->
+        <rect
+            x="1"
+            y="1"
+            width="318"
+            height="86"
+            rx="15"
+            fill="url(#card-bg)"
+            stroke="#263247"
+            stroke-width="1.2"
+        />
 
-        <rect x="1" y="13"
-              width="3"
-              height="62"
-              rx="2"
-              fill="#38BDF8"/>
+        <!-- Accent line -->
+        <rect
+            x="1"
+            y="15"
+            width="3"
+            height="58"
+            rx="2"
+            fill="url(#accent-bg)"
+        />
 
-        <rect x="16" y="20"
-              width="48"
-              height="48"
-              rx="11"
-              fill="#202E43"
-              stroke="#33465F"/>
+        <!-- Icon container -->
+        <rect
+            x="17"
+            y="19"
+            width="50"
+            height="50"
+            rx="12"
+            fill="#1D293B"
+            stroke="#334155"
+            stroke-width="1"
+        />
 
+        <!-- Platform icon -->
         <image x="25" y="29" width="30" height="30" href="data:image/webp;base64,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"/>
 
-        <text x="80" y="39"
-              font-family="Arial, sans-serif"
-              font-size="14"
-              font-weight="700"
-              fill="#E2E8F0">
+        <!-- Platform name -->
+        <text
+            x="82"
+            y="39"
+            fill="#F1F5F9"
+            font-family="Segoe UI, Arial, sans-serif"
+            font-size="15"
+            font-weight="700">
             VJudge
         </text>
 
-        <text x="80" y="59"
-              font-family="Arial, sans-serif"
-              font-size="11"
-              fill="#94A3B8">
+        <!-- Username / subtitle -->
+        <text
+            x="82"
+            y="59"
+            fill="#94A3B8"
+            font-family="Segoe UI, Arial, sans-serif"
+            font-size="11">
             MMunim
         </text>
 
-        <text x="300" y="51"
-              text-anchor="middle"
-              font-family="Arial, sans-serif"
-              font-size="17"
-              font-weight="700"
-              fill="#38BDF8">
-            ↗
-        </text>
+        <!-- Arrow indicator -->
+        <circle
+            cx="295"
+            cy="44"
+            r="11"
+            fill="#1E293B"
+        />
+
+        <path
+            d="M 291 44
+               L 299 44
+               M 295 40
+               L 299 44
+               L 295 48"
+            fill="none"
+            stroke="#38BDF8"
+            stroke-width="1.6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+        />
 
     </svg>

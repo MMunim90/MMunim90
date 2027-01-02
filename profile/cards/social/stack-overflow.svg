@@ -4,56 +4,94 @@
         viewBox="0 0 250 88">
 
         <defs>
-            <linearGradient id="tile-bg" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#151F31"/>
-                <stop offset="100%" stop-color="#0B1220"/>
+            <linearGradient id="card-bg" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#151B2B"/>
+                <stop offset="100%" stop-color="#0B1120"/>
+            </linearGradient>
+
+            <linearGradient id="accent-bg" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#F48024" stop-opacity="0.95"/>
+                <stop offset="100%" stop-color="#F48024" stop-opacity="0.35"/>
             </linearGradient>
         </defs>
 
-        <rect x="1" y="1"
-              width="248"
-              height="86"
-              rx="13"
-              fill="url(#tile-bg)"
-              stroke="#29384D"/>
+        <!-- Card background -->
+        <rect
+            x="1"
+            y="1"
+            width="248"
+            height="86"
+            rx="15"
+            fill="url(#card-bg)"
+            stroke="#263247"
+            stroke-width="1.2"
+        />
 
-        <rect x="1" y="13"
-              width="3"
-              height="62"
-              rx="2"
-              fill="#F48024"/>
+        <!-- Accent line -->
+        <rect
+            x="1"
+            y="15"
+            width="3"
+            height="58"
+            rx="2"
+            fill="url(#accent-bg)"
+        />
 
-        <rect x="16" y="20"
-              width="48"
-              height="48"
-              rx="11"
-              fill="#202E43"
-              stroke="#33465F"/>
+        <!-- Icon container -->
+        <rect
+            x="17"
+            y="19"
+            width="50"
+            height="50"
+            rx="12"
+            fill="#1D293B"
+            stroke="#334155"
+            stroke-width="1"
+        />
 
+        <!-- Platform icon -->
         <svg x="25" y="29" width="30" height="30" viewBox="0 0 24 24"><path d="M15.725 0l-1.72 1.277 6.39 8.588 1.716-1.277L15.725 0zm-3.94 3.418l-1.369 1.644 8.225 6.85 1.369-1.644-8.225-6.85zm-3.15 4.465l-.905 1.94 9.702 4.517.904-1.94-9.701-4.517zm-1.85 4.86l-.44 2.093 10.473 2.201.44-2.092-10.473-2.203zM1.89 15.47V24h19.19v-8.53h-2.133v6.397H4.021v-6.396H1.89zm4.265 2.133v2.13h10.66v-2.13H6.154Z" fill="#E5E7EB"/></svg>
 
-        <text x="80" y="39"
-              font-family="Arial, sans-serif"
-              font-size="14"
-              font-weight="700"
-              fill="#E2E8F0">
+        <!-- Platform name -->
+        <text
+            x="82"
+            y="39"
+            fill="#F1F5F9"
+            font-family="Segoe UI, Arial, sans-serif"
+            font-size="15"
+            font-weight="700">
             Stack Overflow
         </text>
 
-        <text x="80" y="59"
-              font-family="Arial, sans-serif"
-              font-size="11"
-              fill="#94A3B8">
+        <!-- Username / subtitle -->
+        <text
+            x="82"
+            y="59"
+            fill="#94A3B8"
+            font-family="Segoe UI, Arial, sans-serif"
+            font-size="11">
             Connect with me
         </text>
 
-        <text x="230" y="51"
-              text-anchor="middle"
-              font-family="Arial, sans-serif"
-              font-size="17"
-              font-weight="700"
-              fill="#F48024">
-            ↗
-        </text>
+        <!-- Arrow indicator -->
+        <circle
+            cx="225"
+            cy="44"
+            r="11"
+            fill="#1E293B"
+        />
+
+        <path
+            d="M 221 44
+               L 229 44
+               M 225 40
+               L 229 44
+               L 225 48"
+            fill="none"
+            stroke="#F48024"
+            stroke-width="1.6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+        />
 
     </svg>

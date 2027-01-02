@@ -569,9 +569,17 @@ def safe_slug(value):
     ).strip("-")
 
 
-def create_profile_tile(name, subtitle, icon_markup="", accent="#38BDF8",
-                        width=320, height=88):
-    """Generate one professional standalone SVG profile card."""
+
+def create_profile_tile(
+    name,
+    subtitle,
+    icon_markup="",
+    accent="#38BDF8",
+    width=300,
+    height=88
+):
+    name = escape(str(name))
+    subtitle = escape(str(subtitle))
 
     return f'''<svg xmlns="http://www.w3.org/2000/svg"
         width="{width}"
@@ -579,59 +587,98 @@ def create_profile_tile(name, subtitle, icon_markup="", accent="#38BDF8",
         viewBox="0 0 {width} {height}">
 
         <defs>
-            <linearGradient id="tile-bg" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#151F31"/>
-                <stop offset="100%" stop-color="#0B1220"/>
+            <linearGradient id="card-bg" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#151B2B"/>
+                <stop offset="100%" stop-color="#0B1120"/>
+            </linearGradient>
+
+            <linearGradient id="accent-bg" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="{accent}" stop-opacity="0.95"/>
+                <stop offset="100%" stop-color="{accent}" stop-opacity="0.35"/>
             </linearGradient>
         </defs>
 
-        <rect x="1" y="1"
-              width="{width - 2}"
-              height="{height - 2}"
-              rx="13"
-              fill="url(#tile-bg)"
-              stroke="#29384D"/>
+        <!-- Card background -->
+        <rect
+            x="1"
+            y="1"
+            width="{width - 2}"
+            height="{height - 2}"
+            rx="15"
+            fill="url(#card-bg)"
+            stroke="#263247"
+            stroke-width="1.2"
+        />
 
-        <rect x="1" y="13"
-              width="3"
-              height="{height - 26}"
-              rx="2"
-              fill="{accent}"/>
+        <!-- Accent line -->
+        <rect
+            x="1"
+            y="15"
+            width="3"
+            height="{height - 30}"
+            rx="2"
+            fill="url(#accent-bg)"
+        />
 
-        <rect x="16" y="20"
-              width="48"
-              height="48"
-              rx="11"
-              fill="#202E43"
-              stroke="#33465F"/>
+        <!-- Icon container -->
+        <rect
+            x="17"
+            y="19"
+            width="50"
+            height="50"
+            rx="12"
+            fill="#1D293B"
+            stroke="#334155"
+            stroke-width="1"
+        />
 
+        <!-- Platform icon -->
         {icon_markup}
 
-        <text x="80" y="39"
-              font-family="Arial, sans-serif"
-              font-size="14"
-              font-weight="700"
-              fill="#E2E8F0">
-            {escape(str(name))}
+        <!-- Platform name -->
+        <text
+            x="82"
+            y="39"
+            fill="#F1F5F9"
+            font-family="Segoe UI, Arial, sans-serif"
+            font-size="15"
+            font-weight="700">
+            {name}
         </text>
 
-        <text x="80" y="59"
-              font-family="Arial, sans-serif"
-              font-size="11"
-              fill="#94A3B8">
-            {escape(str(subtitle))}
+        <!-- Username / subtitle -->
+        <text
+            x="82"
+            y="59"
+            fill="#94A3B8"
+            font-family="Segoe UI, Arial, sans-serif"
+            font-size="11">
+            {subtitle}
         </text>
 
-        <text x="{width - 20}" y="51"
-              text-anchor="middle"
-              font-family="Arial, sans-serif"
-              font-size="17"
-              font-weight="700"
-              fill="{accent}">
-            ↗
-        </text>
+        <!-- Arrow indicator -->
+        <circle
+            cx="{width - 25}"
+            cy="{height // 2}"
+            r="11"
+            fill="#1E293B"
+        />
+
+        <path
+            d="M {width - 29} {height // 2}
+               L {width - 21} {height // 2}
+               M {width - 25} {height // 2 - 4}
+               L {width - 21} {height // 2}
+               L {width - 25} {height // 2 + 4}"
+            fill="none"
+            stroke="{accent}"
+            stroke-width="1.6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+        />
 
     </svg>'''
+
 
 
 def get_icon_markup(icon_path, x=25, y=29, size=30):
@@ -912,12 +959,13 @@ def generate_connect(config):
 
 
 
-def generate_linked_cards(items, folder, columns=3, width=300):
-    """Render individual SVG images wrapped in real Markdown links."""
 
-    if not items:
-        return ""
-
+def generate_linked_cards(
+    items,
+    folder,
+    columns=3,
+    width=300
+):
     cards = []
 
     for item in items:
@@ -930,35 +978,48 @@ def generate_linked_cards(items, folder, columns=3, width=300):
 
         filename = f"{safe_slug(name)}.svg"
 
-        image_path = f"./profile/cards/{folder}/{filename}"
+        image_path = (
+            f"./profile/cards/{folder}/{filename}"
+        )
 
         cards.append(
-            f'<a href="{escape(url, quote=True)}" '
-            f'target="_blank">'
-            f'<img src="{image_path}" '
-            f'width="{width}" '
-            f'alt="{escape(name, quote=True)}"/>'
-            f'</a>'
+            f'''
+            <a
+                href="{escape(url, quote=True)}"
+                target="_blank"
+                rel="noopener noreferrer"
+                style="
+                    display: inline-block;
+                    vertical-align: top;
+                    margin: 8px;
+                    text-decoration: none;
+                    line-height: 0;
+                "
+            >
+                <img
+                    src="{image_path}"
+                    width="{width}"
+                    alt="{escape(name, quote=True)}"
+                    style="
+                        display: block;
+                        max-width: 100%;
+                        height: auto;
+                        border-radius: 15px;
+                    "
+                />
+            </a>
+            '''
         )
 
-    rows = []
-
-    for i in range(0, len(cards), columns):
-
-        row_cards = cards[i:i + columns]
-
-        row = "".join(
-            f'<td align="center" valign="middle">{card}</td>'
-            for card in row_cards
-        )
-
-        rows.append(f"<tr>{row}</tr>")
+    if not cards:
+        return ""
 
     return (
-        '<table align="center" width="100%">'
-        + "".join(rows)
-        + '</table>'
+        '<div align="center" style="width:100%;">\n'
+        + "\n".join(cards)
+        + '\n</div>\n'
     )
+
 
 
 
@@ -1072,6 +1133,7 @@ def generate_readme(config):
 
     for index, (anchor, label, filename) in enumerate(sections):
 
+
         # ======================================
         # COMPETITIVE PROGRAMMING
         # ======================================
@@ -1084,7 +1146,6 @@ def generate_readme(config):
 
             readme += f'<a id="{anchor}"></a>\n\n'
             readme += f"## {label}\n\n"
-            readme += '<div align="center">\n\n'
 
             readme += generate_linked_cards(
                 cp_items,
@@ -1093,7 +1154,8 @@ def generate_readme(config):
                 width=300
             )
 
-            readme += "\n\n</div>\n\n"
+            readme += "\n\n"
+
 
         # ======================================
         # CONNECT WITH ME
@@ -1130,7 +1192,6 @@ def generate_readme(config):
 
             readme += f'<a id="{anchor}"></a>\n\n'
             readme += f"## {label}\n\n"
-            readme += '<div align="center">\n\n'
 
             readme += generate_linked_cards(
                 social_items,
@@ -1139,7 +1200,8 @@ def generate_readme(config):
                 width=225
             )
 
-            readme += "\n\n</div>\n\n"
+            readme += "\n\n"
+
 
         # ======================================
         # OTHER PROFILE SECTIONS
