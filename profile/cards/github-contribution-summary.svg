@@ -11,7 +11,7 @@
     <stop offset="100%" stop-color="#8B5CF6" stop-opacity="0.8"/>
   </linearGradient>
 </defs>
-<rect x="1" y="1" width="493" height="228"
+<path d="M1 1 H484 Q494 1 494 11 V219 Q494 229 484 229 H1 Z"
       fill="#0B1120" stroke="#253247" stroke-width="1"/>
 <rect x="18" y="15" width="3" height="25"
       fill="url(#accent)"/>

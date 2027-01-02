@@ -1233,8 +1233,8 @@ def generate_contribution_summary_card():
         # MAIN BACKGROUND
         # ======================================
 
-        '<rect x="1" y="1" width="493" height="228"',
-        '      fill="#0B1120" stroke="#253247" stroke-width="1"/>',
+        '<path d="M1 1 H484 Q494 1 494 11 V219 Q494 229 484 229 H1 Z"',
+'      fill="#0B1120" stroke="#253247" stroke-width="1"/>',
 
         # Top accent
 
@@ -1868,12 +1868,15 @@ def generate_readme(config):
             if card_path.exists():
 
                 readme += (
-                    '<div align="center">'
+                    '<div align="center">\n'
                     f'<img src="./profile/cards/{filename}" '
                     'width="100%" '
-                    'alt="GitHub Statistics"/>'
-                    '</div>'
+                    'alt="GitHub Statistics"/>\n'
+                    '</div>\n\n'
                 )
+
+            # Add vertical gap between cards
+            readme += '<div style="height: 20px;"></div>\n\n'
 
             # ======================================
             # GENERATE CONTRIBUTION SUMMARY CARD
@@ -1886,10 +1889,10 @@ def generate_readme(config):
             # ======================================
 
             readme += (
-                '<div align="center">'
+                '<div align="center">\n'
                 '<img src="./profile/cards/github-contribution-summary.svg" '
                 'width="100%" '
-                'alt="GitHub Contribution Summary"/>'
+                'alt="GitHub Contribution Summary"/>\n'
                 '</div>\n\n'
             )
 
