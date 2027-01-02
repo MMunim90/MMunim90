@@ -1283,8 +1283,8 @@ def generate_contribution_summary_card():
     # TOP METRIC PANELS
     # ==========================================
 
-    top_panel_positions = [18, 195, 340]
-    top_panel_widths = [165, 135, 137]
+    top_panel_positions = [18, 195, 350]
+    top_panel_widths = [165, 145, 127]
 
     for index, (label, value, detail, color) in enumerate(top_metrics):
 
@@ -1421,8 +1421,6 @@ def generate_contribution_summary_card():
     print(
         f"Current streak: {current_streak} days"
     )
-
-
 
 
 

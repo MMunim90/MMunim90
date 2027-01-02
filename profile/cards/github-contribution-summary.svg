@@ -57,7 +57,7 @@
       font-size="8">
   Total contributions
 </text>
-<rect x="195" y="69" width="135" height="68"
+<rect x="195" y="69" width="145" height="68"
       fill="#111C2E" stroke="#263750"/>
 <rect x="207" y="81" width="3" height="12"
       fill="#8B5CF6"/>
@@ -77,22 +77,22 @@
       font-size="8">
   Last 365 days
 </text>
-<rect x="340" y="69" width="137" height="68"
+<rect x="350" y="69" width="127" height="68"
       fill="#111C2E" stroke="#263750"/>
-<rect x="352" y="81" width="3" height="12"
+<rect x="362" y="81" width="3" height="12"
       fill="#38BDF8"/>
-<text x="362" y="90" fill="#94A3B8"
+<text x="372" y="90" fill="#94A3B8"
       font-family="Arial, sans-serif"
       font-size="8" font-weight="700"
       letter-spacing="0.3">
   BUSIEST DAY
 </text>
-<text x="352" y="119" fill="#F8FAFC"
+<text x="362" y="119" fill="#F8FAFC"
       font-family="Arial, sans-serif"
       font-size="23" font-weight="800">
   51
 </text>
-<text x="425" y="119" fill="#64748B"
+<text x="435" y="119" fill="#64748B"
       font-family="Arial, sans-serif"
       font-size="8">
   Jan 02, 2027
