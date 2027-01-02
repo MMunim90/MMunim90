@@ -960,6 +960,7 @@ def generate_connect(config):
 
 
 
+
 def generate_linked_cards(
     items,
     folder,
@@ -978,47 +979,42 @@ def generate_linked_cards(
 
         filename = f"{safe_slug(name)}.svg"
 
-        image_path = (
-            f"./profile/cards/{folder}/{filename}"
-        )
+        # Handle Stack Overflow filename
+        if folder == "social" and name == "Stack Overflow":
+            filename = "stack-overflow.svg"
+
+        image_path = f"./profile/cards/{folder}/{filename}"
 
         cards.append(
-            f'''
-            <a
-                href="{escape(url, quote=True)}"
-                target="_blank"
-                rel="noopener noreferrer"
+            f'''        <a
+            href="{escape(url, quote=True)}"
+            target="_blank"
+            rel="noopener noreferrer"
+            style="
+                display: inline-block;
+                vertical-align: top;
+                margin: 8px;
+                text-decoration: none;
+                line-height: 0;
+            "
+        >
+            <img
+                src="{image_path}"
+                width="{width}"
+                alt="{escape(name, quote=True)}"
                 style="
-                    display: inline-block;
-                    vertical-align: top;
-                    margin: 8px;
-                    text-decoration: none;
-                    line-height: 0;
+                    display: block;
+                    max-width: 100%;
+                    height: auto;
+                    border-radius: 15px;
                 "
-            >
-                <img
-                    src="{image_path}"
-                    width="{width}"
-                    alt="{escape(name, quote=True)}"
-                    style="
-                        display: block;
-                        max-width: 100%;
-                        height: auto;
-                        border-radius: 15px;
-                    "
-                />
-            </a>
-            '''
+            />
+        </a>
+        '''
         )
 
-    if not cards:
-        return ""
+    return "\n".join(cards)
 
-    return (
-        '<div align="center" style="width:100%;">\n'
-        + "\n".join(cards)
-        + '\n</div>\n'
-    )
 
 
 
@@ -1134,6 +1130,7 @@ def generate_readme(config):
     for index, (anchor, label, filename) in enumerate(sections):
 
 
+
         # ======================================
         # COMPETITIVE PROGRAMMING
         # ======================================
@@ -1211,17 +1208,20 @@ def generate_readme(config):
 
             card_path = CARDS_DIR / filename
 
-            if card_path.exists():
+            if not card_path.exists():
+                continue
 
-                readme += (
-                    f'<a id="{anchor}"></a>\n\n'
-                    f'## {label}\n\n'
-                    '<div align="center">\n\n'
-                    f'<img src="./profile/cards/{filename}"\n'
-                    '     width="100%"\n'
-                    f'     alt="{escape(label)}"/>\n\n'
-                    '</div>\n\n'
-                )
+            readme += (
+                f'<a id="{anchor}"></a>\n\n'
+                f'## {label}\n\n'
+                '<div align="center">\n\n'
+                f'<img src="./profile/cards/{filename}"\n'
+                '     width="100%"\n'
+                f'     alt="{escape(label)}"/>\n\n'
+                '</div>\n\n'
+            )
+
+
 
             # ======================================
             # FEATURED PROJECT LINKS
