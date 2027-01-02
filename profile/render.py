@@ -227,8 +227,9 @@ def generate_stats(config):
     )
     
     
+
 # ==========================================
-# LIVE GITHUB STATISTICS CARD
+# PREMIUM LIVE GITHUB STATISTICS CARD
 # ==========================================
 
 def generate_github_stats(github_data):
@@ -239,64 +240,127 @@ def generate_github_stats(github_data):
     repo_stats = github_data.get("repository_statistics", {})
 
     stats = [
-        ("PUBLIC REPOSITORIES", github_data.get("public_repositories", 0)),
-        ("TOTAL STARS", repo_stats.get("total_stars", 0)),
-        ("TOTAL FORKS", repo_stats.get("total_forks", 0)),
-        ("FOLLOWERS", github_data.get("followers", 0))
+        ("PUBLIC REPOSITORIES", github_data.get("public_repositories", 0), "#22D3EE"),
+        ("TOTAL STARS", repo_stats.get("total_stars", 0), "#A78BFA"),
+        ("TOTAL FORKS", repo_stats.get("total_forks", 0), "#38BDF8"),
+        ("FOLLOWERS", github_data.get("followers", 0), "#34D399")
     ]
+
+    # ======================================
+    # METRIC CARDS
+    # ======================================
 
     content = ""
 
-    for index, (label, value) in enumerate(stats):
+    for index, (label, value, accent) in enumerate(stats):
 
         x = 40 + index * 265
 
         content += f"""
-        <rect x="{x}" y="82"
-              width="235" height="100"
-              rx="12"
-              fill="#172338"
-              stroke="#334155"/>
+        <g>
+            <rect x="{x}" y="76"
+                  width="235" height="112"
+                  rx="14"
+                  fill="#111C2E"
+                  stroke="#263750"
+                  stroke-width="1"/>
 
-        <text x="{x + 18}" y="119"
-              font-family="Arial, sans-serif"
-              font-size="12"
-              font-weight="700"
-              fill="#94A3B8">
-            {escape(label)}
-        </text>
+            <rect x="{x}" y="76"
+                  width="235" height="3"
+                  rx="2"
+                  fill="{accent}"/>
 
-        <text x="{x + 18}" y="158"
-              font-family="Arial, sans-serif"
-              font-size="30"
-              font-weight="800"
-              fill="#67E8F9">
-            {escape(str(value))}
-        </text>
+            <text x="{x + 20}" y="111"
+                  font-family="Arial, sans-serif"
+                  font-size="11"
+                  font-weight="700"
+                  letter-spacing="1"
+                  fill="#94A3B8">
+                {escape(label)}
+            </text>
+
+            <text x="{x + 20}" y="158"
+                  font-family="Arial, sans-serif"
+                  font-size="34"
+                  font-weight="800"
+                  fill="#F8FAFC">
+                {escape(str(value))}
+            </text>
+
+            <circle cx="{x + 207}" cy="151"
+                    r="4"
+                    fill="{accent}"/>
+        </g>
         """
 
-    # Programming languages
+    # ======================================
+    # REPOSITORY LANGUAGES
+    # ======================================
 
     languages = repo_stats.get("languages", {})
+
     language_items = sorted(
         languages.items(),
         key=lambda item: item[1],
         reverse=True
     )[:6]
 
+    total_bytes = sum(count for _, count in language_items)
+
     content += """
-    <text x="40" y="225"
+    <text x="40" y="235"
           font-family="Arial, sans-serif"
           font-size="17"
           font-weight="700"
-          fill="#C4B5FD">
+          fill="#F1F5F9">
         Repository Languages
+    </text>
+
+    <text x="40" y="256"
+          font-family="Arial, sans-serif"
+          font-size="11"
+          fill="#64748B">
+        Most used languages across public repositories
     </text>
     """
 
-    if language_items:
+    language_colors = [
+        "#22D3EE",
+        "#8B5CF6",
+        "#38BDF8",
+        "#34D399",
+        "#FBBF24",
+        "#F472B6"
+    ]
 
-        max_count = max(count for _, count in language_items)
+    if language_items and total_bytes > 0:
+
+        # ======================================
+        # LANGUAGE DISTRIBUTION BAR
+        # ======================================
+
+        bar_x = 40
+        bar_y = 278
+        bar_width = 1020
+        current_x = bar_x
+
+        for index, (language, count) in enumerate(language_items):
+
+            percentage = (count / total_bytes) * 100
+            segment_width = (count / total_bytes) * bar_width
+            color = language_colors[index]
+
+            content += f"""
+            <rect x="{current_x:.2f}" y="{bar_y}"
+                  width="{segment_width:.2f}" height="10"
+                  fill="{color}"/>
+            """
+
+            current_x += segment_width
+
+        # ======================================
+        # LANGUAGE DETAILS
+        # ======================================
 
         for index, (language, count) in enumerate(language_items):
 
@@ -304,49 +368,69 @@ def generate_github_stats(github_data):
             row = index // 3
 
             x = 40 + column * 350
-            y = 265 + row * 55
+            y = 330 + row * 65
 
-            bar_width = max(8, (count / max_count) * 230)
+            percentage = (count / total_bytes) * 100
+            color = language_colors[index]
 
             content += f"""
-            <text x="{x}" y="{y}"
-                  font-family="Arial, sans-serif"
-                  font-size="13"
-                  fill="#CBD5E1">
-                {escape(language)}
-            </text>
+            <g>
+                <circle cx="{x + 5}" cy="{y - 5}"
+                        r="4"
+                        fill="{color}"/>
 
-            <rect x="{x}" y="{y + 10}"
-                  width="250" height="9"
-                  rx="4"
-                  fill="#253247"/>
+                <text x="{x + 18}" y="{y}"
+                      font-family="Arial, sans-serif"
+                      font-size="13"
+                      font-weight="700"
+                      fill="#E2E8F0">
+                    {escape(language)}
+                </text>
 
-            <rect x="{x}" y="{y + 10}"
-                  width="{bar_width:.2f}" height="9"
-                  rx="4"
-                  fill="url(#accent)"/>
+                <text x="{x + 300}" y="{y}"
+                      text-anchor="end"
+                      font-family="Arial, sans-serif"
+                      font-size="12"
+                      font-weight="700"
+                      fill="{color}">
+                    {percentage:.1f}%
+                </text>
 
-            <text x="{x + 265}" y="{y + 18}"
-                  font-family="Arial, sans-serif"
-                  font-size="11"
-                  fill="#94A3B8">
-                {count}
-            </text>
+                <rect x="{x}" y="{y + 13}"
+                      width="300" height="5"
+                      rx="3"
+                      fill="#253247"/>
+
+                <rect x="{x}" y="{y + 13}"
+                      width="{300 * percentage / 100:.2f}"
+                      height="5"
+                      rx="3"
+                      fill="{color}"/>
+            </g>
             """
 
     else:
+
         content += """
-        <text x="40" y="270"
+        <text x="40" y="310"
               font-family="Arial, sans-serif"
-              font-size="14"
+              font-size="13"
               fill="#94A3B8">
-            No programming languages detected in public repositories yet.
+            No programming language data available yet.
         </text>
         """
 
+    # ======================================
+    # GENERATE SVG CARD
+    # ======================================
+
     save_card(
         "06-github-stats.svg",
-        create_card("LIVE GITHUB STATISTICS", content, 370)
+        create_card(
+            "GITHUB ANALYTICS",
+            content,
+            485
+        )
     )
     
 
@@ -927,7 +1011,7 @@ def generate_contribution_summary_card():
 
     svg = [
         '<svg xmlns="http://www.w3.org/2000/svg"',
-        '     width="495" height="190" viewBox="0 0 495 190"',
+        '     width="495" height="240" viewBox="0 0 495 240"',
         '     role="img" aria-label="GitHub contribution summary">',
         '<defs>',
         '  <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">',
@@ -1431,7 +1515,6 @@ def generate_readme(config):
 """)
             
             
-
         # ======================================
         # GITHUB STATISTICS
         # ======================================
@@ -1450,11 +1533,11 @@ def generate_readme(config):
             if card_path.exists():
 
                 readme += (
-                    '<div align="center">\n\n'
-                    f'<img src="./profile/cards/{filename}"\n'
-                    '     width="100%"\n'
-                    '     alt="GitHub Statistics"/>\n\n'
-                    '</div>\n\n'
+                    '<div align="center">\n'
+                    f'<img src="./profile/cards/{filename}" '
+                    'width="100%" '
+                    'alt="GitHub Statistics"/>'
+                    '</div>\n'
                 )
 
             # ======================================
@@ -1468,12 +1551,10 @@ def generate_readme(config):
             # ======================================
 
             readme += (
-                '<div align="center">\n\n'
-
-                '<img src="./profile/cards/github-contribution-summary.svg"\n'
-                '     width="100%"\n'
-                '     alt="GitHub Contribution Summary"/>\n\n'
-
+                '<div align="center">\n'
+                '<img src="./profile/cards/github-contribution-summary.svg" '
+                'width="100%" '
+                'alt="GitHub Contribution Summary"/>'
                 '</div>\n\n'
             )
 
