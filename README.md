@@ -198,13 +198,10 @@
 
 
 
-    ---
+---
 
-    <div align="center">
+<div align="center">
 
-    
-    <img src="./profile/assets/footer.svg"
-        width="100%"
-        alt="MD. Shahan Al Munim - Developer Profile Footer"/>
+<img src="./profile/assets/footer.svg" width="100%" alt="MD. Shahan Al Munim - Developer Profile Footer"/>
 
-    </div>
+</div>
