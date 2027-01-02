@@ -1037,7 +1037,7 @@ def generate_contribution_summary_card():
         # MAIN BACKGROUND
         # ======================================
 
-        '<rect x="1" y="1" width="493" height="228" rx="14"',
+        '<rect x="1" y="1" width="493" height="228"',
         '      fill="#0B1120" stroke="#253247" stroke-width="1"/>',
 
         # Top accent
@@ -1079,22 +1079,26 @@ def generate_contribution_summary_card():
         '      stroke="#253247"/>',
     ]
 
-    # ======================================
+    # ==========================================
     # TOP METRIC PANELS
-    # ======================================
+    # ==========================================
+
+    top_panel_positions = [18, 195, 340]
+    top_panel_widths = [165, 135, 137]
 
     for index, (label, value, detail, color) in enumerate(top_metrics):
 
-        x = 18 + index * 153
+        x = top_panel_positions[index]
+        panel_width = top_panel_widths[index]
 
         svg.extend([
 
-            # Panel
-            f'<rect x="{x}" y="69" width="145" height="68" rx="9"',
+            # Panel - square corners
+            f'<rect x="{x}" y="69" width="{panel_width}" height="68"',
             '      fill="#111C2E" stroke="#263750"/>',
 
             # Accent indicator
-            f'<rect x="{x + 12}" y="81" width="3" height="12" rx="2"',
+            f'<rect x="{x + 12}" y="81" width="3" height="12"',
             f'      fill="{color}"/>',
 
             # Label
@@ -1113,7 +1117,7 @@ def generate_contribution_summary_card():
             '</text>',
 
             # Detail
-            f'<text x="{x + 82}" y="119" fill="#64748B"',
+            f'<text x="{x + 85}" y="119" fill="#64748B"',
             '      font-family="Arial, sans-serif"',
             '      font-size="8">',
             f'  {escape(detail)}',
@@ -1131,7 +1135,7 @@ def generate_contribution_summary_card():
         svg.extend([
 
             # Panel
-            f'<rect x="{x}" y="150" width="231" height="62" rx="9"',
+            f'<rect x="{x}" y="150" width="231" height="62"',
             '      fill="#111C2E" stroke="#263750"/>',
 
             # Accent indicator
