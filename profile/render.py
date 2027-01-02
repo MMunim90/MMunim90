@@ -1012,7 +1012,7 @@ def generate_contribution_summary_card():
 
     svg = [
         '<svg xmlns="http://www.w3.org/2000/svg"',
-        '     width="495" height="190" viewBox="0 0 495 190"',
+        '     width="495" height="210" viewBox="0 0 495 210"',
         '     role="img" aria-label="GitHub contribution summary">',
 
         '<defs>',
@@ -1023,7 +1023,7 @@ def generate_contribution_summary_card():
         '</defs>',
 
         # Background
-        '<rect x="1" y="1" width="493" height="188" rx="12"',
+        '<rect x="1" y="1" width="493" height="208" rx="12"',
         '      fill="#0B1120" stroke="#253247"/>',
 
         # Header
