@@ -1,6 +1,7 @@
 
 from pathlib import Path
 import json
+import base64
 from html import escape
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -605,10 +606,13 @@ def generate_journey(config):
 # ==========================================
 
 def generate_connect(config):
+
     social_links = config.get("social_links", {})
 
     social_dir = CARDS_DIR / "social"
     social_dir.mkdir(parents=True, exist_ok=True)
+
+    icons_dir = PROFILE_DIR / "assets" / "icons"
 
     social_labels = {
         "github": "GitHub",
@@ -623,59 +627,17 @@ def generate_connect(config):
         "slideshare": "SlideShare"
     }
 
-    # Simple Icons slugs and brand colors
-    social_icons = {
-        "github": ("github", "FFFFFF"),
-        "linkedin": ("linkedin", "0A66C2"),
-        "youtube": ("youtube", "FF0000"),
-        "x": ("x", "FFFFFF"),
-        "discord": ("discord", "5865F2"),
-        "sololearn": ("sololearn", "FFFFFF"),
-        "stackoverflow": ("stackoverflow", "F48024"),
-        "kaggle": ("kaggle", "20BEFF"),
-        "slideshare": ("slideshare", "008ED2")
+    icon_colors = {
+        "github": "FFFFFF",
+        "linkedin": "0A66C2",
+        "youtube": "FF0000",
+        "x": "FFFFFF",
+        "discord": "5865F2",
+        "sololearn": "FFFFFF",
+        "stackoverflow": "F48024",
+        "kaggle": "20BEFF",
+        "slideshare": "008ED2"
     }
-
-    def get_icon_path(name):
-        # Generic globe icon for the portfolio
-        if name == "portfolio":
-            return (
-                "M12 2a10 10 0 1 0 0 20a10 10 0 0 0 0-20"
-                "M2 12h20M12 2a15 15 0 0 1 0 20"
-                "M12 2a15 15 0 0 0 0 20"
-            ), "67E8F9"
-
-        icon_info = social_icons.get(name)
-
-        if not icon_info:
-            return None, "67E8F9"
-
-        slug, color = icon_info
-        icon_url = f"https://cdn.simpleicons.org/{slug}/{color}"
-
-        try:
-            request = urllib.request.Request(
-                icon_url,
-                headers={"User-Agent": "Mozilla/5.0"}
-            )
-
-            with urllib.request.urlopen(request, timeout=10) as response:
-                icon_xml = response.read()
-
-            root = ET.fromstring(icon_xml)
-
-            paths = root.findall(".//{http://www.w3.org/2000/svg}path")
-
-            if paths:
-                return " ".join(
-                    path.attrib.get("d", "")
-                    for path in paths
-                ), color
-
-        except Exception as error:
-            print(f"Could not fetch {name} icon: {error}")
-
-        return None, color
 
     for name, url in social_links.items():
 
@@ -689,16 +651,95 @@ def generate_connect(config):
 
         filename = name.lower().replace("_", "-") + ".svg"
 
-        icon_path, icon_color = get_icon_path(name)
+        # ======================================
+        # PORTFOLIO CUSTOM ICON
+        # ======================================
 
-        # Fallback if an icon cannot be downloaded
-        if not icon_path:
-            icon_path = (
-                "M12 2a10 10 0 1 0 0 20a10 10 0 0 0 0-20"
-            )
-            icon_color = "67E8F9"
+        if name == "portfolio":
+
+            icon_path = icons_dir / "portfolio.webp"
+
+            if not icon_path.exists():
+                print("Missing portfolio icon:", icon_path)
+                continue
+
+            image_data = base64.b64encode(
+                icon_path.read_bytes()
+            ).decode("utf-8")
+
+            icon_svg = f'''
+            <image
+                href="data:image/webp;base64,{image_data}"
+                x="0"
+                y="0"
+                width="24"
+                height="24"
+                preserveAspectRatio="xMidYMid meet"
+            />
+            '''
+
+        # ======================================
+        # OTHER BRAND ICONS
+        # ======================================
+
+        else:
+
+            icon_path = icons_dir / f"{name}.svg"
+
+            if not icon_path.exists():
+                print(f"Missing icon: {icon_path}")
+                continue
+
+            try:
+
+                root = ET.parse(icon_path).getroot()
+
+                view_box = root.attrib.get(
+                    "viewBox",
+                    "0 0 24 24"
+                )
+
+                paths = []
+
+                for element in root.iter():
+
+                    # Handle SVG namespaces correctly
+                    if element.tag.split("}")[-1] == "path":
+
+                        path_data = element.attrib.get("d", "")
+
+                        if path_data:
+                            paths.append(
+                                f'<path d="{escape(path_data, quote=True)}" '
+                                f'fill="#{icon_colors.get(name, "67E8F9")}"/>'
+                            )
+
+                if not paths:
+                    print(f"No SVG path found for: {name}")
+                    continue
+
+                icon_svg = f'''
+                <svg
+                    x="0"
+                    y="0"
+                    width="24"
+                    height="24"
+                    viewBox="{escape(view_box, quote=True)}"
+                >
+                    {"".join(paths)}
+                </svg>
+                '''
+
+            except (ET.ParseError, OSError) as error:
+                print(f"Error reading {name} icon: {error}")
+                continue
+
+        # ======================================
+        # GENERATE SOCIAL BUTTON
+        # ======================================
 
         svg = f'''<svg xmlns="http://www.w3.org/2000/svg"
+    xmlns:xlink="http://www.w3.org/1999/xlink"
     width="260"
     height="42"
     viewBox="0 0 260 42">
@@ -720,10 +761,7 @@ def generate_connect(config):
         height="24"
         viewBox="0 0 24 24"
     >
-        <path
-            d="{escape(icon_path, quote=True)}"
-            fill="#{icon_color}"
-        />
+        {icon_svg}
     </svg>
 
     <text
@@ -749,8 +787,7 @@ def generate_connect(config):
             encoding="utf-8"
         )
 
-    print("Generated: Social buttons with embedded brand icons")
-
+    print("Generated: Social buttons with local brand icons")
 
 
 
