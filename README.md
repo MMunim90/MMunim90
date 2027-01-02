@@ -93,22 +93,20 @@
 <a href="https://dimikoj.com/profile/yoqn" target="_blank" rel="noopener noreferrer"><img src="./profile/cards/competitive/dimik-oj.svg" width="250" alt="Dimik OJ" /></a>
 </p>
 
+## 📊 GitHub Contribution Activity
 
-        ## 📊 GitHub Contribution Activity
+<div align="center">
 
-        <div align="center">
+<img
+    src="https://github-readme-activity-graph.vercel.app/graph?username=MMunim90&bg_color=0B1120&color=38BDF8&line=8B5CF6&point=22D3EE&area=true&hide_border=true"
+    width="100%"
+    alt="GitHub Contribution Activity Graph"
+/>
 
-        <img
-            src="https://github-readme-activity-graph.vercel.app/graph?username=MMunim90&bg_color=0B1120&color=38BDF8&line=8B5CF6&point=22D3EE&area=true&hide_border=true"
-            width="100%"
-            alt="GitHub Contribution Activity Graph"
-        />
+</div>
 
-        </div>
-
-        ---
-
-        <div align="center">
+---
+<div align="center">
 
 <img src="./profile/assets/divider.svg"
      width="100%"
