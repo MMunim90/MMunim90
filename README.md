@@ -127,16 +127,9 @@
 
 <div align="center">
 
-<table>
-<tr>
-<td width="50%" align="center">
-<img src="./profile/cards/github-contribution-summary.svg" width="100%" alt="GitHub Contribution Summary"/>
-</td>
-<td width="50%" align="center">
-<img src="https://github-readme-stats.vercel.app/api/top-langs/?username=MMunim90&layout=compact&langs_count=20&card_width=495&title_color=38BDF8&text_color=C9D1D9&bg_color=0B1120&hide_border=true" width="100%" alt="GitHub Top Languages"/>
-</td>
-</tr>
-</table>
+<img src="./profile/cards/06-github-stats.svg"
+     width="100%"
+     alt="GitHub Statistics"/>
 
 </div>
 

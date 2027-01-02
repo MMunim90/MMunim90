@@ -1005,7 +1005,6 @@ def generate_contribution_summary_card():
 
 
 
-
 # ==========================================
 # LEARNING / INTERESTS CARD
 # ==========================================
@@ -1371,7 +1370,7 @@ def generate_readme(config):
 
     for index, (anchor, label, filename) in enumerate(sections):
 
-        # ======================================
+                # ======================================
         # COMPETITIVE PROGRAMMING
         # ======================================
 
@@ -1430,65 +1429,6 @@ def generate_readme(config):
 </div>
 
 """)
-            
-
-
-        # ======================================
-        # GITHUB STATISTICS
-        # ======================================
-
-        elif anchor == "github-statistics":
-
-            readme += f'<a id="{anchor}"></a>\n\n'
-            readme += f"## {label}\n\n"
-
-            # Generate contribution summary card
-            generate_contribution_summary_card()
-
-            # ======================================
-            # TOP LANGUAGES URL
-            # ======================================
-
-            top_languages_url = (
-                "https://github-readme-stats.vercel.app/api/top-langs/"
-                f"?username={username}"
-                "&layout=compact"
-                "&langs_count=20"
-                "&card_width=495"
-                "&title_color=38BDF8"
-                "&text_color=C9D1D9"
-                "&bg_color=0B1120"
-                "&hide_border=true"
-            )
-
-            # ======================================
-            # DISPLAY BOTH CARDS
-            # ======================================
-
-            readme += (
-                '<div align="center">\n\n'
-
-                '<table>\n'
-                '<tr>\n'
-
-                '<td width="50%" align="center">\n'
-                '<img src="./profile/cards/github-contribution-summary.svg" '
-                'width="100%" '
-                'alt="GitHub Contribution Summary"/>\n'
-                '</td>\n'
-
-                '<td width="50%" align="center">\n'
-                f'<img src="{top_languages_url}" '
-                'width="100%" '
-                'alt="GitHub Top Languages"/>\n'
-                '</td>\n'
-
-                '</tr>\n'
-                '</table>\n\n'
-
-                '</div>\n\n'
-            )
-
 
 
         # ======================================
