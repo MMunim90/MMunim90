@@ -7,6 +7,7 @@ from html import escape
 import urllib.request
 import xml.etree.ElementTree as ET
 from textwrap import dedent
+from datetime import date, timedelta
 
 
 # ==========================================
@@ -988,6 +989,7 @@ def generate_contributions(config):
 
 
 
+
 # ==========================================
 # PREMIUM GITHUB CONTRIBUTION SUMMARY CARD
 # ==========================================
@@ -999,25 +1001,219 @@ def generate_contribution_summary_card():
 
     output_path = output_dir / "github-contribution-summary.svg"
 
-    top_metrics = [
-        ("ALL-TIME CONTRIBUTIONS", "3,067", "Total contributions", "#22D3EE"),
-        ("1 YEAR TOTAL", "1,642", "Contributions", "#8B5CF6"),
-        ("BUSIEST DAY", "26", "Jan 2, 2027", "#38BDF8"),
-    ]
+    # ==========================================
+    # FETCH LIVE GITHUB CONTRIBUTIONS
+    # ==========================================
 
-    bottom_metrics = [
-        ("LONGEST STREAK", "112 Days", "Personal best", "#A78BFA"),
-        ("CURRENT STREAK", "10 Days", "Keep it going", "#34D399"),
-    ]
+    username = "MMunim90"
+
+    api_url = (
+        f"https://github-contributions-api.jogruber.de/v4/"
+        f"{username}?y=all"
+    )
+
+    try:
+
+        request = urllib.request.Request(
+            api_url,
+            headers={
+                "User-Agent": "GitHub-Profile-Generator"
+            }
+        )
+
+        with urllib.request.urlopen(request, timeout=20) as response:
+            github_data = json.loads(
+                response.read().decode("utf-8")
+            )
+
+        contributions = github_data.get("contributions", [])
+
+        if not contributions:
+            raise ValueError("No contribution data received.")
+
+        # ==========================================
+        # PROCESS DAILY CONTRIBUTIONS
+        # ==========================================
+
+        daily_data = [
+            {
+                "date": date.fromisoformat(item["date"]),
+                "count": int(item["count"])
+            }
+            for item in contributions
+        ]
+
+        today = date.today()
+
+        # Ignore future dates.
+        daily_data = [
+            item for item in daily_data
+            if item["date"] <= today
+        ]
+
+        daily_data.sort(
+            key=lambda item: item["date"]
+        )
+
+        if not daily_data:
+            raise ValueError("No valid daily contribution records.")
+
+        # Create date-to-count lookup.
+        contribution_map = {
+            item["date"]: item["count"]
+            for item in daily_data
+        }
+
+        # ==========================================
+        # ALL-TIME CONTRIBUTIONS
+        # ==========================================
+
+        all_time_total = sum(
+            item["count"]
+            for item in daily_data
+        )
+
+        # ==========================================
+        # LAST 365 DAYS
+        # ==========================================
+
+        one_year_ago = today - timedelta(days=364)
+
+        last_year_total = sum(
+            item["count"]
+            for item in daily_data
+            if one_year_ago <= item["date"] <= today
+        )
+
+        # ==========================================
+        # BUSIEST DAY
+        # ==========================================
+
+        busiest_day = max(
+            daily_data,
+            key=lambda item: item["count"]
+        )
+
+        # ==========================================
+        # LONGEST CONTRIBUTION STREAK
+        # ==========================================
+
+        longest_streak = 0
+        streak_count = 0
+        previous_date = None
+
+        for item in daily_data:
+
+            if item["count"] > 0:
+
+                if (
+                    previous_date is not None
+                    and item["date"] == previous_date + timedelta(days=1)
+                ):
+                    streak_count += 1
+
+                else:
+                    streak_count = 1
+
+                longest_streak = max(
+                    longest_streak,
+                    streak_count
+                )
+
+                previous_date = item["date"]
+
+            else:
+                streak_count = 0
+                previous_date = None
+
+        # ==========================================
+        # CURRENT CONTRIBUTION STREAK
+        # ==========================================
+
+        streak_end = today
+
+        # If there is no contribution today,
+        # check whether yesterday's streak continues.
+
+        if contribution_map.get(today, 0) == 0:
+            streak_end = today - timedelta(days=1)
+
+        current_streak = 0
+        check_date = streak_end
+
+        while contribution_map.get(check_date, 0) > 0:
+
+            current_streak += 1
+            check_date -= timedelta(days=1)
+
+        # ==========================================
+        # DYNAMIC METRIC DATA
+        # ==========================================
+
+        top_metrics = [
+
+            (
+                "ALL-TIME CONTRIBUTIONS",
+                f"{all_time_total:,}",
+                "Total contributions",
+                "#22D3EE"
+            ),
+
+            (
+                "1 YEAR TOTAL",
+                f"{last_year_total:,}",
+                "Last 365 days",
+                "#8B5CF6"
+            ),
+
+            (
+                "BUSIEST DAY",
+                f"{busiest_day['count']:,}",
+                busiest_day["date"].strftime("%b %d, %Y"),
+                "#38BDF8"
+            ),
+
+        ]
+
+        bottom_metrics = [
+
+            (
+                "LONGEST STREAK",
+                f"{longest_streak} Days",
+                "Personal best",
+                "#A78BFA"
+            ),
+
+            (
+                "CURRENT STREAK",
+                f"{current_streak} Days",
+                "Consecutive days",
+                "#34D399"
+            ),
+
+        ]
+
+    except Exception as error:
+
+        print(
+            f"GitHub contribution fetch failed: {error}"
+        )
+
+        print(
+            "Contribution summary card was not updated."
+        )
+
+        return
+
+    # ==========================================
+    # SVG DEFINITIONS
+    # ==========================================
 
     svg = [
+
         '<svg xmlns="http://www.w3.org/2000/svg"',
         '     width="495" height="230" viewBox="0 0 495 230"',
         '     role="img" aria-label="GitHub contribution summary">',
-
-        # ======================================
-        # DEFINITIONS
-        # ======================================
 
         '<defs>',
 
@@ -1041,7 +1237,8 @@ def generate_contribution_summary_card():
         '      fill="#0B1120" stroke="#253247" stroke-width="1"/>',
 
         # Top accent
-        '<rect x="18" y="15" width="3" height="25" rx="2"',
+
+        '<rect x="18" y="15" width="3" height="25"',
         '      fill="url(#accent)"/>',
 
         # ======================================
@@ -1062,7 +1259,8 @@ def generate_contribution_summary_card():
         '</text>',
 
         # Header badge
-        '<rect x="378" y="17" width="99" height="21" rx="10"',
+
+        '<rect x="378" y="17" width="99" height="21"',
         '      fill="#172338" stroke="#334155"/>',
 
         '<circle cx="390" cy="27.5" r="3" fill="#34D399"/>',
@@ -1075,8 +1273,10 @@ def generate_contribution_summary_card():
         '</text>',
 
         # Header separator
+
         '<line x1="18" y1="56" x2="477" y2="56"',
         '      stroke="#253247"/>',
+
     ]
 
     # ==========================================
@@ -1093,15 +1293,18 @@ def generate_contribution_summary_card():
 
         svg.extend([
 
-            # Panel - square corners
+            # Panel
+
             f'<rect x="{x}" y="69" width="{panel_width}" height="68"',
             '      fill="#111C2E" stroke="#263750"/>',
 
             # Accent indicator
+
             f'<rect x="{x + 12}" y="81" width="3" height="12"',
             f'      fill="{color}"/>',
 
             # Label
+
             f'<text x="{x + 22}" y="90" fill="#94A3B8"',
             '      font-family="Arial, sans-serif"',
             '      font-size="8" font-weight="700"',
@@ -1110,6 +1313,7 @@ def generate_contribution_summary_card():
             '</text>',
 
             # Value
+
             f'<text x="{x + 12}" y="119" fill="#F8FAFC"',
             '      font-family="Arial, sans-serif"',
             '      font-size="23" font-weight="800">',
@@ -1117,16 +1321,18 @@ def generate_contribution_summary_card():
             '</text>',
 
             # Detail
+
             f'<text x="{x + 85}" y="119" fill="#64748B"',
             '      font-family="Arial, sans-serif"',
             '      font-size="8">',
             f'  {escape(detail)}',
             '</text>',
+
         ])
 
-    # ======================================
+    # ==========================================
     # BOTTOM METRIC PANELS
-    # ======================================
+    # ==========================================
 
     for index, (label, value, detail, color) in enumerate(bottom_metrics):
 
@@ -1135,14 +1341,17 @@ def generate_contribution_summary_card():
         svg.extend([
 
             # Panel
+
             f'<rect x="{x}" y="150" width="231" height="62"',
             '      fill="#111C2E" stroke="#263750"/>',
 
             # Accent indicator
-            f'<rect x="{x + 13}" y="162" width="3" height="12" rx="2"',
+
+            f'<rect x="{x + 13}" y="162" width="3" height="12"',
             f'      fill="{color}"/>',
 
             # Label
+
             f'<text x="{x + 23}" y="171" fill="#94A3B8"',
             '      font-family="Arial, sans-serif"',
             '      font-size="8" font-weight="700"',
@@ -1151,6 +1360,7 @@ def generate_contribution_summary_card():
             '</text>',
 
             # Value
+
             f'<text x="{x + 13}" y="197" fill="{color}"',
             '      font-family="Arial, sans-serif"',
             '      font-size="20" font-weight="800">',
@@ -1158,35 +1368,60 @@ def generate_contribution_summary_card():
             '</text>',
 
             # Detail
+
             f'<text x="{x + 120}" y="196" fill="#64748B"',
             '      font-family="Arial, sans-serif"',
             '      font-size="9">',
             f'  {escape(detail)}',
             '</text>',
+
         ])
 
-    # ======================================
+    # ==========================================
     # BOTTOM ACCENT
-    # ======================================
+    # ==========================================
 
     svg.extend([
 
-        '<rect x="18" y="222" width="459" height="2" rx="1"',
+        '<rect x="18" y="222" width="459" height="2"',
         '      fill="#253247"/>',
 
-        '<rect x="18" y="222" width="155" height="2" rx="1"',
+        '<rect x="18" y="222" width="155" height="2"',
         '      fill="url(#bottomAccent)"/>',
 
         '</svg>',
+
     ])
 
-    # ======================================
+    # ==========================================
     # SAVE SVG
-    # ======================================
+    # ==========================================
 
-    output_path.write_text("\n".join(svg), encoding="utf-8")
+    output_path.write_text(
+        "\n".join(svg),
+        encoding="utf-8"
+    )
 
-    print("Generated: github-contribution-summary.svg")
+    print(
+        "Generated: github-contribution-summary.svg"
+    )
+
+    print(
+        f"All-time contributions: {all_time_total:,}"
+    )
+
+    print(
+        f"Last 365 days: {last_year_total:,}"
+    )
+
+    print(
+        f"Longest streak: {longest_streak} days"
+    )
+
+    print(
+        f"Current streak: {current_streak} days"
+    )
+
 
 
 
