@@ -960,7 +960,6 @@ def generate_connect(config):
 
 
 
-
 def generate_linked_cards(
     items,
     folder,
@@ -979,43 +978,30 @@ def generate_linked_cards(
 
         filename = f"{safe_slug(name)}.svg"
 
-        # Handle Stack Overflow filename
-        if folder == "social" and name == "Stack Overflow":
-            filename = "stack-overflow.svg"
-
         image_path = f"./profile/cards/{folder}/{filename}"
 
-        cards.append(
-            f'''        <a
-            href="{escape(url, quote=True)}"
-            target="_blank"
-            rel="noopener noreferrer"
-            style="
-                display: inline-block;
-                vertical-align: top;
-                margin: 8px;
-                text-decoration: none;
-                line-height: 0;
-            "
-        >
-            <img
-                src="{image_path}"
-                width="{width}"
-                alt="{escape(name, quote=True)}"
-                style="
-                    display: block;
-                    max-width: 100%;
-                    height: auto;
-                    border-radius: 15px;
-                "
-            />
-        </a>
-        '''
+        card = (
+            f'<a href="{escape(url, quote=True)}" '
+            f'target="_blank" '
+            f'rel="noopener noreferrer">'
+            f'<img src="{image_path}" '
+            f'width="{width}" '
+            f'alt="{escape(name, quote=True)}" />'
+            f'</a>'
         )
 
-    return "\n".join(cards)
+        cards.append(card)
 
+    if not cards:
+        return ""
 
+    # Keep all cards inside ONE HTML paragraph.
+    # Inline images will flow horizontally and wrap naturally.
+    return (
+        '<p align="center">\n'
+        + '\n'.join(cards)
+        + '\n</p>\n'
+    )
 
 
 
@@ -1130,7 +1116,6 @@ def generate_readme(config):
     for index, (anchor, label, filename) in enumerate(sections):
 
 
-
         # ======================================
         # COMPETITIVE PROGRAMMING
         # ======================================
@@ -1151,7 +1136,7 @@ def generate_readme(config):
                 width=300
             )
 
-            readme += "\n\n"
+            readme += "\n"
 
 
         # ======================================
@@ -1197,7 +1182,8 @@ def generate_readme(config):
                 width=225
             )
 
-            readme += "\n\n"
+            readme += "\n"
+
 
 
         # ======================================
