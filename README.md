@@ -109,9 +109,7 @@
 
 <div align="center">
 
-<img src="./profile/cards/05-contributions.svg"
-     width="100%"
-     alt="Competitive Programming"/>
+<table align="center" width="100%"><tr><td align="center" valign="middle"><a href="https://codeforces.com/profile/MMunim" target="_blank"><img src="./profile/cards/competitive/codeforces.svg" width="300" alt="Codeforces"/></a></td><td align="center" valign="middle"><a href="https://leetcode.com/u/_mmunim_/" target="_blank"><img src="./profile/cards/competitive/leetcode.svg" width="300" alt="LeetCode"/></a></td><td align="center" valign="middle"><a href="https://www.hackerrank.com/profile/MMunim" target="_blank"><img src="./profile/cards/competitive/hackerrank.svg" width="300" alt="HackerRank"/></a></td></tr><tr><td align="center" valign="middle"><a href="https://www.codechef.com/users/mrpoker" target="_blank"><img src="./profile/cards/competitive/codechef.svg" width="300" alt="CodeChef"/></a></td><td align="center" valign="middle"><a href="https://judge.beecrowd.com/en/profile/1013768" target="_blank"><img src="./profile/cards/competitive/beecrowd.svg" width="300" alt="Beecrowd"/></a></td><td align="center" valign="middle"><a href="https://auth.geeksforgeeks.org/user/mmunim" target="_blank"><img src="./profile/cards/competitive/geeksforgeeks.svg" width="300" alt="GeeksforGeeks"/></a></td></tr><tr><td align="center" valign="middle"><a href="https://www.topcoder.com/members/mmunim" target="_blank"><img src="./profile/cards/competitive/topcoder.svg" width="300" alt="TopCoder"/></a></td><td align="center" valign="middle"><a href="https://vjudge.net/user/MMunim" target="_blank"><img src="./profile/cards/competitive/vjudge.svg" width="300" alt="VJudge"/></a></td><td align="center" valign="middle"><a href="https://dimikoj.com/profile/yoqn" target="_blank"><img src="./profile/cards/competitive/dimik-oj.svg" width="300" alt="Dimik OJ"/></a></td></tr></table>
 
 </div>
 
@@ -197,9 +195,7 @@
 
 <div align="center">
 
-<img src="./profile/cards/08-connect.svg"
-     width="100%"
-     alt="Connect With Me"/>
+<table align="center" width="100%"><tr><td align="center" valign="middle"><a href="https://github.com/MMunim90" target="_blank"><img src="./profile/cards/social/github.svg" width="225" alt="GitHub"/></a></td><td align="center" valign="middle"><a href="https://www.linkedin.com/in/m-munim/" target="_blank"><img src="./profile/cards/social/linkedin.svg" width="225" alt="LinkedIn"/></a></td><td align="center" valign="middle"><a href="https://mmunim.netlify.app" target="_blank"><img src="./profile/cards/social/portfolio.svg" width="225" alt="Portfolio"/></a></td><td align="center" valign="middle"><a href="https://www.youtube.com/@learnlogicwithmunim" target="_blank"><img src="./profile/cards/social/youtube.svg" width="225" alt="YouTube"/></a></td></tr><tr><td align="center" valign="middle"><a href="https://x.com/__munim__" target="_blank"><img src="./profile/cards/social/x.svg" width="225" alt="X"/></a></td><td align="center" valign="middle"><a href="https://discord.gg/eKX8akK3r" target="_blank"><img src="./profile/cards/social/discord.svg" width="225" alt="Discord"/></a></td><td align="center" valign="middle"><a href="https://www.sololearn.com/en/profile/29786474" target="_blank"><img src="./profile/cards/social/sololearn.svg" width="225" alt="SoloLearn"/></a></td><td align="center" valign="middle"><a href="https://stackoverflow.com/users/29070864/munim" target="_blank"><img src="./profile/cards/social/stack-overflow.svg" width="225" alt="Stack Overflow"/></a></td></tr><tr><td align="center" valign="middle"><a href="https://www.kaggle.com/munim9" target="_blank"><img src="./profile/cards/social/kaggle.svg" width="225" alt="Kaggle"/></a></td><td align="center" valign="middle"><a href="https://www.slideshare.net/0323643802" target="_blank"><img src="./profile/cards/social/slideshare.svg" width="225" alt="SlideShare"/></a></td></tr></table>
 
 </div>
 

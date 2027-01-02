@@ -560,156 +560,198 @@ def download_competitive_icon(platform_name, icons_dir):
 
 
 
+def safe_slug(value):
+    """Convert a name into a safe filename."""
+    return re.sub(
+        r"[^a-z0-9]+",
+        "-",
+        str(value).lower()
+    ).strip("-")
+
+
+def create_profile_tile(name, subtitle, icon_markup="", accent="#38BDF8",
+                        width=320, height=88):
+    """Generate one professional standalone SVG profile card."""
+
+    return f'''<svg xmlns="http://www.w3.org/2000/svg"
+        width="{width}"
+        height="{height}"
+        viewBox="0 0 {width} {height}">
+
+        <defs>
+            <linearGradient id="tile-bg" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#151F31"/>
+                <stop offset="100%" stop-color="#0B1220"/>
+            </linearGradient>
+        </defs>
+
+        <rect x="1" y="1"
+              width="{width - 2}"
+              height="{height - 2}"
+              rx="13"
+              fill="url(#tile-bg)"
+              stroke="#29384D"/>
+
+        <rect x="1" y="13"
+              width="3"
+              height="{height - 26}"
+              rx="2"
+              fill="{accent}"/>
+
+        <rect x="16" y="20"
+              width="48"
+              height="48"
+              rx="11"
+              fill="#202E43"
+              stroke="#33465F"/>
+
+        {icon_markup}
+
+        <text x="80" y="39"
+              font-family="Arial, sans-serif"
+              font-size="14"
+              font-weight="700"
+              fill="#E2E8F0">
+            {escape(str(name))}
+        </text>
+
+        <text x="80" y="59"
+              font-family="Arial, sans-serif"
+              font-size="11"
+              fill="#94A3B8">
+            {escape(str(subtitle))}
+        </text>
+
+        <text x="{width - 20}" y="51"
+              text-anchor="middle"
+              font-family="Arial, sans-serif"
+              font-size="17"
+              font-weight="700"
+              fill="{accent}">
+            ↗
+        </text>
+
+    </svg>'''
+
+
+def get_icon_markup(icon_path, x=25, y=29, size=30):
+    """Embed WebP or SVG icons into a card."""
+
+    if not icon_path or not icon_path.exists():
+        return ""
+
+    try:
+        if icon_path.suffix.lower() == ".webp":
+            encoded = base64.b64encode(
+                icon_path.read_bytes()
+            ).decode("utf-8")
+
+            return (
+                f'<image x="{x}" y="{y}" '
+                f'width="{size}" height="{size}" '
+                f'href="data:image/webp;base64,{encoded}"/>'
+            )
+
+        elif icon_path.suffix.lower() == ".svg":
+            root = ET.parse(icon_path).getroot()
+            view_box = root.attrib.get("viewBox", "0 0 24 24")
+
+            paths = []
+
+            for element in root.iter():
+                if (
+                    element.tag.split("}")[-1] == "path"
+                    and element.attrib.get("d")
+                ):
+                    paths.append(
+                        f'<path d="{escape(element.attrib["d"], quote=True)}" '
+                        'fill="#E5E7EB"/>'
+                    )
+
+            if paths:
+                return (
+                    f'<svg x="{x}" y="{y}" '
+                    f'width="{size}" height="{size}" '
+                    f'viewBox="{escape(view_box, quote=True)}">'
+                    f'{"".join(paths)}</svg>'
+                )
+
+    except (ET.ParseError, OSError):
+        pass
+
+    return ""
+
+
+
+
 def generate_contributions(config):
-    """Generate a clickable 3-column competitive-programming SVG card."""
-    platforms = config.get("competitive_programming", {}).get("platforms", [])
+    """Generate individual competitive programming profile cards."""
+
+    platforms = config.get(
+        "competitive_programming", {}
+    ).get("platforms", [])
+
     icons_dir = PROFILE_DIR / "assets" / "icons" / "competitive"
+    output_dir = CARDS_DIR / "competitive"
+
     icons_dir.mkdir(parents=True, exist_ok=True)
+    output_dir.mkdir(parents=True, exist_ok=True)
 
-    columns = 3
-    cell_width, cell_height = 330, 66
-    horizontal_gap, vertical_gap = 25, 18
-    start_x, start_y = 40, 82
+    for platform in platforms:
 
-    rows = (len(platforms) + columns - 1) // columns
-    height = max(160, start_y + rows * (cell_height + vertical_gap) + 24)
-    content = ""
-
-    for index, platform in enumerate(platforms):
         name = str(platform.get("name", "Platform"))
         username = str(platform.get("username", ""))
-        url = str(platform.get("url", "#"))
 
-        column, row = index % columns, index // columns
-        x = start_x + column * (cell_width + horizontal_gap)
-        y = start_y + row * (cell_height + vertical_gap)
-
-        icon_markup = ""
-
-        # 1. Custom icon from config.json (WebP or SVG)
+        # Custom icon takes priority
         custom_icon = platform.get("icon")
 
-        if custom_icon:
-            full_icon_path = PROFILE_DIR / custom_icon
+        icon_path = (
+            PROFILE_DIR / custom_icon
+            if custom_icon else None
+        )
 
-            if full_icon_path.exists():
-                try:
-                    if full_icon_path.suffix.lower() == ".webp":
-                        encoded_icon = base64.b64encode(
-                            full_icon_path.read_bytes()
-                        ).decode("utf-8")
+        icon_markup = get_icon_markup(icon_path)
 
-                        icon_markup = (
-                            f'<image x="{x + 23}" y="{y + 17}" '
-                            f'width="32" height="32" '
-                            f'href="data:image/webp;base64,{encoded_icon}"/>'
-                        )
-
-                    elif full_icon_path.suffix.lower() == ".svg":
-                        root = ET.parse(full_icon_path).getroot()
-                        view_box = root.attrib.get("viewBox", "0 0 24 24")
-
-                        paths = []
-                        for element in root.iter():
-                            if (
-                                element.tag.split("}")[-1] == "path"
-                                and element.attrib.get("d")
-                            ):
-                                paths.append(
-                                    f'<path d="{escape(element.attrib["d"], quote=True)}" '
-                                    'fill="#E5E7EB"/>'
-                                )
-
-                        if paths:
-                            icon_markup = (
-                                f'<svg x="{x + 23}" y="{y + 17}" '
-                                f'width="32" height="32" '
-                                f'viewBox="{escape(view_box, quote=True)}">'
-                                f'{"".join(paths)}</svg>'
-                            )
-
-                except (ET.ParseError, OSError):
-                    icon_markup = ""
-
-        # 2. Automatic SVG icon if custom icon is unavailable
+        # Automatic icon fallback
         if not icon_markup:
-            icon_path = download_competitive_icon(name, icons_dir)
+            downloaded_icon = download_competitive_icon(
+                name,
+                icons_dir
+            )
 
-            if icon_path and icon_path.exists():
-                try:
-                    root = ET.parse(icon_path).getroot()
-                    view_box = root.attrib.get("viewBox", "0 0 24 24")
+            icon_markup = get_icon_markup(downloaded_icon)
 
-                    paths = []
-                    for element in root.iter():
-                        if (
-                            element.tag.split("}")[-1] == "path"
-                            and element.attrib.get("d")
-                        ):
-                            paths.append(
-                                f'<path d="{escape(element.attrib["d"], quote=True)}" '
-                                'fill="#E5E7EB"/>'
-                            )
-
-                    if paths:
-                        icon_markup = (
-                            f'<svg x="{x + 23}" y="{y + 17}" '
-                            f'width="32" height="32" '
-                            f'viewBox="{escape(view_box, quote=True)}">'
-                            f'{"".join(paths)}</svg>'
-                        )
-
-                except (ET.ParseError, OSError):
-                    icon_markup = ""
-
-        # 3. Initials fallback
+        # Initials fallback
         if not icon_markup:
             initials = "".join(
                 word[0] for word in name.split()[:2]
             ).upper() or "CP"
 
             icon_markup = (
-                f'<text x="{x + 39}" y="{y + 40}" text-anchor="middle" '
-                f'font-family="Arial, sans-serif" font-size="13" '
-                f'font-weight="700" fill="#67E8F9">'
-                f'{escape(initials)}</text>'
+                f'<text x="40" y="51" '
+                f'text-anchor="middle" '
+                f'font-family="Arial, sans-serif" '
+                f'font-size="13" font-weight="700" '
+                f'fill="#67E8F9">{escape(initials)}</text>'
             )
 
-        content += f'''
-        <a href="{escape(url, quote=True)}">
-            <rect x="{x}" y="{y}" width="{cell_width}" height="{cell_height}"
-                  rx="11" fill="#182438" stroke="#334155"/>
-
-            <rect x="{x + 12}" y="{y + 12}" width="54" height="42"
-                  rx="9" fill="#263750"/>
-
-            {icon_markup}
-
-            <text x="{x + 80}" y="{y + 28}"
-                  font-family="Arial, sans-serif"
-                  font-size="14" font-weight="700"
-                  fill="#67E8F9">{escape(name)}</text>
-
-            <text x="{x + 80}" y="{y + 47}"
-                  font-family="Arial, sans-serif"
-                  font-size="11" fill="#CBD5E1">{escape(username)}</text>
-
-            <text x="{x + cell_width - 15}" y="{y + 39}"
-                  text-anchor="end"
-                  font-family="Arial, sans-serif"
-                  font-size="13" fill="#94A3B8">↗</text>
-        </a>
-        '''
-
-    save_card(
-        "05-contributions.svg",
-        create_card(
-            "COMPETITIVE PROGRAMMING PROFILES",
-            content,
-            height,
-            show_background=False
+        svg = create_profile_tile(
+            name=name,
+            subtitle=username,
+            icon_markup=icon_markup,
+            accent="#38BDF8",
+            width=320,
+            height=88
         )
-    )
+
+        filename = f"{safe_slug(name)}.svg"
+
+        (output_dir / filename).write_text(
+            svg,
+            encoding="utf-8"
+        )
+
+    print("Competitive programming cards generated.")
 
 
 
@@ -781,90 +823,143 @@ def _svg_icon_markup(icon_path, x, y, color="#E5E7EB", size=30):
         return ""
 
 
+
 def generate_connect(config):
-    """Generate a single clickable 4-column social-links SVG card."""
+    """Generate individual social connection cards."""
+
     social_links = config.get("social_links", {})
+
     icons_dir = PROFILE_DIR / "assets" / "icons"
+    output_dir = CARDS_DIR / "social"
+
+    output_dir.mkdir(parents=True, exist_ok=True)
 
     social_labels = {
-        "github": "GitHub", "linkedin": "LinkedIn", "portfolio": "Portfolio",
-        "youtube": "YouTube", "x": "X", "discord": "Discord",
-        "sololearn": "SoloLearn", "stackoverflow": "Stack Overflow",
-        "kaggle": "Kaggle", "slideshare": "SlideShare",
+        "github": "GitHub",
+        "linkedin": "LinkedIn",
+        "portfolio": "Portfolio",
+        "youtube": "YouTube",
+        "x": "X",
+        "discord": "Discord",
+        "sololearn": "SoloLearn",
+        "stackoverflow": "Stack Overflow",
+        "kaggle": "Kaggle",
+        "slideshare": "SlideShare"
     }
-    icon_colors = {
-        "github": "#FFFFFF", "linkedin": "#0A66C2", "youtube": "#FF0000",
-        "x": "#FFFFFF", "discord": "#5865F2", "sololearn": "#FFFFFF",
-        "stackoverflow": "#F48024", "kaggle": "#20BEFF", "slideshare": "#008ED2",
+
+    social_colors = {
+        "github": "#FFFFFF",
+        "linkedin": "#0A66C2",
+        "portfolio": "#22D3EE",
+        "youtube": "#FF0000",
+        "x": "#FFFFFF",
+        "discord": "#5865F2",
+        "sololearn": "#FFFFFF",
+        "stackoverflow": "#F48024",
+        "kaggle": "#20BEFF",
+        "slideshare": "#008ED2"
     }
 
-    items = [(name, url) for name, url in social_links.items() if url]
-    columns = 4
-    cell_width, cell_height = 245, 58
-    horizontal_gap, vertical_gap = 20, 16
-    start_x, start_y = 40, 82
-    rows = (len(items) + columns - 1) // columns
-    height = max(155, start_y + rows * (cell_height + vertical_gap) + 24)
-    content = ""
+    for platform, url in social_links.items():
 
-    for index, (name, url) in enumerate(items):
-        label = social_labels.get(name, name.replace("_", " ").title())
-        column, row = index % columns, index // columns
-        x = start_x + column * (cell_width + horizontal_gap)
-        y = start_y + row * (cell_height + vertical_gap)
+        if not url:
+            continue
 
-        icon_markup = ""
-        if name in {"portfolio", "linkedin"}:
-            webp_path = icons_dir / f"{name}.webp"
-            if webp_path.exists():
-                image_data = base64.b64encode(webp_path.read_bytes()).decode("utf-8")
-                icon_markup = (
-                    f'<image href="data:image/webp;base64,{image_data}" '
-                    f'x="{x + 20}" y="{y + 14}" width="30" height="30" '
-                    'preserveAspectRatio="xMidYMid meet"/>'
-                )
-            else:
-                print(f"Missing {name} WebP icon: {webp_path}")
-        else:
-            svg_path = icons_dir / f"{name}.svg"
-            if svg_path.exists():
-                icon_markup = _svg_icon_markup(
-                    svg_path, x + 20, y + 14, icon_colors.get(name, "#E5E7EB"), 30
-                )
-            else:
-                print(f"Missing social icon: {svg_path}")
+        name = social_labels.get(
+            platform,
+            platform.replace("_", " ").title()
+        )
+
+        # Locate the platform icon
+        extension = (
+            ".webp"
+            if platform in {"linkedin", "portfolio"}
+            else ".svg"
+        )
+
+        icon_path = icons_dir / f"{platform}{extension}"
+
+        icon_markup = get_icon_markup(icon_path)
 
         if not icon_markup:
-            initials = label[:2].upper()
+            initials = name[:2].upper()
+
             icon_markup = (
-                f'<text x="{x + 35}" y="{y + 37}" text-anchor="middle" '
-                f'font-family="Arial, sans-serif" font-size="12" '
-                f'font-weight="700" fill="#67E8F9">{escape(initials)}</text>'
+                f'<text x="40" y="51" '
+                f'text-anchor="middle" '
+                f'font-family="Arial, sans-serif" '
+                f'font-size="13" font-weight="700" '
+                f'fill="#67E8F9">{escape(initials)}</text>'
             )
 
-        content += f'''
-        <a href="{escape(url, quote=True)}">
-            <rect x="{x}" y="{y}" width="{cell_width}" height="{cell_height}"
-                  rx="10" fill="#182438" stroke="#334155"/>
-            <rect x="{x + 10}" y="{y + 9}" width="50" height="40"
-                  rx="8" fill="#263750"/>
-            {icon_markup}
-            <text x="{x + 72}" y="{y + 35}" font-family="Arial, sans-serif"
-                  font-size="13" font-weight="700" fill="#67E8F9">{escape(label)}</text>
-            <text x="{x + cell_width - 14}" y="{y + 35}" text-anchor="end"
-                  font-family="Arial, sans-serif" font-size="13" fill="#94A3B8">↗</text>
-        </a>
-        '''
+        svg = create_profile_tile(
+            name=name,
+            subtitle="Connect with me",
+            icon_markup=icon_markup,
+            accent=social_colors.get(platform, "#38BDF8"),
+            width=250,
+            height=88
+        )
 
-    save_card(
-    "08-connect.svg",
-    create_card(
-        "LET'S CONNECT",
-        content,
-        height,
-        show_background=False
+        filename = f"{safe_slug(name)}.svg"
+
+        (output_dir / filename).write_text(
+            svg,
+            encoding="utf-8"
+        )
+
+    print("Social connection cards generated.")
+
+
+
+def generate_linked_cards(items, folder, columns=3, width=300):
+    """Render individual SVG images wrapped in real Markdown links."""
+
+    if not items:
+        return ""
+
+    cards = []
+
+    for item in items:
+
+        name = str(item.get("name", "Profile"))
+        url = str(item.get("url", "")).strip()
+
+        if not url or url == "#":
+            continue
+
+        filename = f"{safe_slug(name)}.svg"
+
+        image_path = f"./profile/cards/{folder}/{filename}"
+
+        cards.append(
+            f'<a href="{escape(url, quote=True)}" '
+            f'target="_blank">'
+            f'<img src="{image_path}" '
+            f'width="{width}" '
+            f'alt="{escape(name, quote=True)}"/>'
+            f'</a>'
+        )
+
+    rows = []
+
+    for i in range(0, len(cards), columns):
+
+        row_cards = cards[i:i + columns]
+
+        row = "".join(
+            f'<td align="center" valign="middle">{card}</td>'
+            for card in row_cards
+        )
+
+        rows.append(f"<tr>{row}</tr>")
+
+    return (
+        '<table align="center" width="100%">'
+        + "".join(rows)
+        + '</table>'
     )
-)
+
 
 
 # ==========================================
@@ -970,64 +1065,149 @@ def generate_readme(config):
 
 """
 
+
     # ======================================
     # PROFILE SECTIONS
     # ======================================
 
     for index, (anchor, label, filename) in enumerate(sections):
 
-        card_path = CARDS_DIR / filename
-
-        if not card_path.exists():
-            continue
-
-        readme += (
-            f'<a id="{anchor}"></a>\n\n'
-            f'## {label}\n\n'
-            '<div align="center">\n\n'
-            f'<img src="./profile/cards/{filename}"\n'
-            '     width="100%"\n'
-            f'     alt="{escape(label)}"/>\n\n'
-            '</div>\n\n'
-        )
-
-        # FEATURED PROJECT LINKS
+        # ======================================
+        # COMPETITIVE PROGRAMMING
         # ======================================
 
-        if anchor == "featured-projects":
+        if anchor == "competitive-programming":
 
-            repo_stats = github_data.get("repository_statistics", {})
-            projects = repo_stats.get("recent_repositories", [])
+            cp_items = config.get(
+                "competitive_programming", {}
+            ).get("platforms", [])
 
-            project_links = []
+            readme += f'<a id="{anchor}"></a>\n\n'
+            readme += f"## {label}\n\n"
+            readme += '<div align="center">\n\n'
 
-            for project in projects[:6]:
+            readme += generate_linked_cards(
+                cp_items,
+                folder="competitive",
+                columns=3,
+                width=300
+            )
 
-                project_name = project.get("name", "Repository")
+            readme += "\n\n</div>\n\n"
 
-                project_url = (
-                    project.get("html_url")
-                    or project.get("url", "")
+        # ======================================
+        # CONNECT WITH ME
+        # ======================================
+
+        elif anchor == "connect-with-me":
+
+            social_name_map = {
+                "github": "GitHub",
+                "linkedin": "LinkedIn",
+                "portfolio": "Portfolio",
+                "youtube": "YouTube",
+                "x": "X",
+                "discord": "Discord",
+                "sololearn": "SoloLearn",
+                "stackoverflow": "Stack Overflow",
+                "kaggle": "Kaggle",
+                "slideshare": "SlideShare"
+            }
+
+            social_items = [
+                {
+                    "name": social_name_map.get(
+                        platform,
+                        platform.replace("_", " ").title()
+                    ),
+                    "url": url
+                }
+                for platform, url in config.get(
+                    "social_links", {}
+                ).items()
+                if url
+            ]
+
+            readme += f'<a id="{anchor}"></a>\n\n'
+            readme += f"## {label}\n\n"
+            readme += '<div align="center">\n\n'
+
+            readme += generate_linked_cards(
+                social_items,
+                folder="social",
+                columns=4,
+                width=225
+            )
+
+            readme += "\n\n</div>\n\n"
+
+        # ======================================
+        # OTHER PROFILE SECTIONS
+        # ======================================
+
+        else:
+
+            card_path = CARDS_DIR / filename
+
+            if card_path.exists():
+
+                readme += (
+                    f'<a id="{anchor}"></a>\n\n'
+                    f'## {label}\n\n'
+                    '<div align="center">\n\n'
+                    f'<img src="./profile/cards/{filename}"\n'
+                    '     width="100%"\n'
+                    f'     alt="{escape(label)}"/>\n\n'
+                    '</div>\n\n'
                 )
 
-                if project_url:
-                    project_links.append(
-                        f'<a href="{escape(project_url, quote=True)}">'
-                        f'{escape(project_name)}</a>'
+            # ======================================
+            # FEATURED PROJECT LINKS
+            # ======================================
+
+            if anchor == "featured-projects":
+
+                repo_stats = github_data.get(
+                    "repository_statistics", {}
+                )
+
+                projects = repo_stats.get(
+                    "recent_repositories", []
+                )
+
+                project_links = []
+
+                for project in projects[:6]:
+
+                    project_name = project.get(
+                        "name", "Repository"
                     )
 
-            if project_links:
+                    project_url = (
+                        project.get("html_url")
+                        or project.get("url", "")
+                    )
 
-                readme += dedent("""\
-                    <div align="center">
+                    if project_url:
+                        project_links.append(
+                            f'<a href="{escape(project_url, quote=True)}">'
+                            f'{escape(project_name)}</a>'
+                        )
 
-                    ### Explore My Projects
+                if project_links:
 
-                """)
+                    readme += dedent("""\
+                        <div align="center">
 
-                readme += " &nbsp; · &nbsp; ".join(project_links)
+                        ### Explore My Projects
 
-                readme += "\n\n</div>\n\n"
+                    """)
+
+                    readme += " &nbsp; · &nbsp; ".join(
+                        project_links
+                    )
+
+                    readme += "\n\n</div>\n\n"
 
         # ======================================
         # SECTION DIVIDER
@@ -1045,6 +1225,7 @@ def generate_readme(config):
                 </div>
 
             """)
+
 
     # ======================================
     # PREMIUM FOOTER
