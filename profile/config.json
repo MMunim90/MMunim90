@@ -103,7 +103,7 @@
       "SQL"
     ],
 
-    "frontend": ["HTML", "CSS", "React", "Next.js", "Tailwind CSS"],
+    "frontend": ["HTML", "CSS", "React", "Next.js", "Tailwind CSS", "daisyUI"],
 
     "backend": ["Node.js", "Express.js", "FastAPI", "Firebase"],
 
