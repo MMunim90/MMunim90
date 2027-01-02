@@ -9,17 +9,17 @@
 
 ---
 
-## Navigation
+    ## Navigation
 
-<div align="center">
+    <div align="center">
 
-<a href="#technology-stack"><img src="./profile/cards/navigation/technology-stack.svg" alt="Tech Stack" style="vertical-align:middle;" /></a><a href="#competitive-programming"><img src="./profile/cards/navigation/competitive-programming.svg" alt="Competitive Programming" style="vertical-align:middle;" /></a><a href="#github-statistics"><img src="./profile/cards/navigation/github-statistics.svg" alt="GitHub Statistics" style="vertical-align:middle;" /></a><a href="#featured-projects"><img src="./profile/cards/navigation/featured-projects.svg" alt="Featured Projects" style="vertical-align:middle;" /></a><a href="#connect-with-me"><img src="./profile/cards/navigation/connect-with-me.svg" alt="Connect With Me" style="vertical-align:middle;" /></a>
+    <a href="#technology-stack"><img src="./profile/cards/navigation/technology-stack.svg" alt="Tech Stack" style="vertical-align:middle;" /></a>&nbsp;&nbsp;&nbsp;<a href="#competitive-programming"><img src="./profile/cards/navigation/competitive-programming.svg" alt="Competitive Programming" style="vertical-align:middle;" /></a>&nbsp;&nbsp;&nbsp;<a href="#github-statistics"><img src="./profile/cards/navigation/github-statistics.svg" alt="GitHub Statistics" style="vertical-align:middle;" /></a>&nbsp;&nbsp;&nbsp;<a href="#featured-projects"><img src="./profile/cards/navigation/featured-projects.svg" alt="Featured Projects" style="vertical-align:middle;" /></a>&nbsp;&nbsp;&nbsp;<a href="#connect-with-me"><img src="./profile/cards/navigation/connect-with-me.svg" alt="Connect With Me" style="vertical-align:middle;" /></a>&nbsp;&nbsp;&nbsp;
 
-</div>
+    </div>
 
----
+    ---
 
-
+    
 ## 📊 GitHub Contribution Activity
 
 <div align="center">
