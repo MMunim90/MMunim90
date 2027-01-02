@@ -93,6 +93,14 @@
 <a href="https://dimikoj.com/profile/yoqn" target="_blank" rel="noopener noreferrer"><img src="./profile/cards/competitive/dimik-oj.svg" width="250" alt="Dimik OJ" /></a>
 </p>
 
+<div align="center">
+
+<img src="./profile/assets/divider.svg"
+     width="100%"
+     alt="Section divider"/>
+
+</div>
+
 ## 📊 GitHub Contribution Activity
 
 <div align="center">
@@ -105,7 +113,6 @@
 
 </div>
 
----
 <div align="center">
 
 <img src="./profile/assets/divider.svg"

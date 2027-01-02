@@ -1267,7 +1267,7 @@ def generate_readme(config):
 
     for index, (anchor, label, filename) in enumerate(sections):
 
-        # ======================================
+                # ======================================
         # COMPETITIVE PROGRAMMING
         # ======================================
 
@@ -1277,9 +1277,11 @@ def generate_readme(config):
                 "competitive_programming", {}
             ).get("platforms", [])
 
+            # Section heading
             readme += f'<a id="{anchor}"></a>\n\n'
             readme += f"## {label}\n\n"
 
+            # Competitive programming cards
             readme += generate_linked_cards(
                 cp_items,
                 folder="competitive",
@@ -1288,8 +1290,24 @@ def generate_readme(config):
             )
 
             readme += "\n"
-            
-            
+
+            # ======================================
+            # SUBSECTION DIVIDER
+            # ======================================
+
+            if divider_path.exists():
+
+                readme += dedent("""\
+<div align="center">
+
+<img src="./profile/assets/divider.svg"
+     width="100%"
+     alt="Section divider"/>
+
+</div>
+
+""")
+
             # ======================================
             # GITHUB CONTRIBUTION ACTIVITY
             # ======================================
@@ -1307,7 +1325,6 @@ def generate_readme(config):
 
 </div>
 
----
 """)
 
 
