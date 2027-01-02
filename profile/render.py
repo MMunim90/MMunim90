@@ -681,53 +681,40 @@ def create_profile_tile(
 
 
 
-def get_icon_markup(icon_path, x=25, y=29, size=30):
-    """Embed WebP or SVG icons into a card."""
 
-    if not icon_path or not icon_path.exists():
+def get_icon_markup(
+    icon_path,
+    x=27,
+    y=29,
+    size=30
+):
+    if not icon_path:
         return ""
 
-    try:
-        if icon_path.suffix.lower() == ".webp":
+    icon_path = Path(icon_path)
+
+    if not icon_path.exists():
+        return ""
+
+    if icon_path.suffix.lower() == ".webp":
+
+        with open(icon_path, "rb") as file:
             encoded = base64.b64encode(
-                icon_path.read_bytes()
+                file.read()
             ).decode("utf-8")
 
-            return (
-                f'<image x="{x}" y="{y}" '
-                f'width="{size}" height="{size}" '
-                f'href="data:image/webp;base64,{encoded}"/>'
-            )
-
-        elif icon_path.suffix.lower() == ".svg":
-            root = ET.parse(icon_path).getroot()
-            view_box = root.attrib.get("viewBox", "0 0 24 24")
-
-            paths = []
-
-            for element in root.iter():
-                if (
-                    element.tag.split("}")[-1] == "path"
-                    and element.attrib.get("d")
-                ):
-                    paths.append(
-                        f'<path d="{escape(element.attrib["d"], quote=True)}" '
-                        'fill="#E5E7EB"/>'
-                    )
-
-            if paths:
-                return (
-                    f'<svg x="{x}" y="{y}" '
-                    f'width="{size}" height="{size}" '
-                    f'viewBox="{escape(view_box, quote=True)}">'
-                    f'{"".join(paths)}</svg>'
-                )
-
-    except (ET.ParseError, OSError):
-        pass
+        return f'''
+        <image
+            x="{x}"
+            y="{y}"
+            width="{size}"
+            height="{size}"
+            href="data:image/webp;base64,{encoded}"
+            preserveAspectRatio="xMidYMid meet"
+        />
+        '''
 
     return ""
-
 
 
 
@@ -749,26 +736,18 @@ def generate_contributions(config):
         name = str(platform.get("name", "Platform"))
         username = str(platform.get("username", ""))
 
-        # Custom icon takes priority
-        custom_icon = platform.get("icon")
+        # Load custom WebP icon
+        icon_filename = f"{safe_slug(name)}.webp"
+        icon_path = icons_dir / icon_filename
 
-        icon_path = (
-            PROFILE_DIR / custom_icon
-            if custom_icon else None
+        icon_markup = get_icon_markup(
+            icon_path,
+            x=27,
+            y=29,
+            size=30
         )
 
-        icon_markup = get_icon_markup(icon_path)
-
-        # Automatic icon fallback
-        if not icon_markup:
-            downloaded_icon = download_competitive_icon(
-                name,
-                icons_dir
-            )
-
-            icon_markup = get_icon_markup(downloaded_icon)
-
-        # Initials fallback
+        # Initials fallback if custom icon is missing
         if not icon_markup:
             initials = "".join(
                 word[0] for word in name.split()[:2]
@@ -876,9 +855,10 @@ def generate_connect(config):
 
     social_links = config.get("social_links", {})
 
-    icons_dir = PROFILE_DIR / "assets" / "icons"
+    icons_dir = PROFILE_DIR / "assets" / "icons" / "social"
     output_dir = CARDS_DIR / "social"
 
+    icons_dir.mkdir(parents=True, exist_ok=True)
     output_dir.mkdir(parents=True, exist_ok=True)
 
     social_labels = {
@@ -912,24 +892,25 @@ def generate_connect(config):
         if not url:
             continue
 
-        name = social_labels.get(
+        label = social_labels.get(
             platform,
             platform.replace("_", " ").title()
         )
 
-        # Locate the platform icon
-        extension = (
-            ".webp"
-            if platform in {"linkedin", "portfolio"}
-            else ".svg"
+        # Load custom WebP icon
+        icon_filename = f"{safe_slug(label)}.webp"
+        icon_path = icons_dir / icon_filename
+
+        icon_markup = get_icon_markup(
+            icon_path,
+            x=27,
+            y=29,
+            size=30
         )
 
-        icon_path = icons_dir / f"{platform}{extension}"
-
-        icon_markup = get_icon_markup(icon_path)
-
+        # Initials fallback if custom icon is missing
         if not icon_markup:
-            initials = name[:2].upper()
+            initials = label[:2].upper()
 
             icon_markup = (
                 f'<text x="40" y="51" '
@@ -940,7 +921,7 @@ def generate_connect(config):
             )
 
         svg = create_profile_tile(
-            name=name,
+            name=label,
             subtitle="Connect with me",
             icon_markup=icon_markup,
             accent=social_colors.get(platform, "#38BDF8"),
@@ -948,7 +929,7 @@ def generate_connect(config):
             height=88
         )
 
-        filename = f"{safe_slug(name)}.svg"
+        filename = f"{safe_slug(label)}.svg"
 
         (output_dir / filename).write_text(
             svg,
@@ -956,7 +937,6 @@ def generate_connect(config):
         )
 
     print("Social connection cards generated.")
-
 
 
 
