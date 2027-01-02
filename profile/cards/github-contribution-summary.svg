@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="495" height="190" viewBox="0 0 495 190"
+     role="img" aria-label="GitHub contribution summary">
+<defs>
+  <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#22D3EE"/>
+    <stop offset="100%" stop-color="#8B5CF6"/>
+  </linearGradient>
+</defs>
+<rect x="1" y="1" width="493" height="188" rx="12"
+      fill="#0B1120" stroke="#253247"/>
+<text x="18" y="25" fill="#E2E8F0"
+      font-family="Arial, sans-serif"
+      font-size="12" font-weight="700"
+      letter-spacing="1.1">CONTRIBUTION SNAPSHOT</text>
+<line x1="18" y1="36" x2="477" y2="36"
+      stroke="#253247"/>
+<text x="18" y="58" fill="#94A3B8"
+      font-family="Arial, sans-serif"
+      font-size="9" font-weight="600">
+  ALL-TIME CONTRIBUTIONS</text>
+<text x="18" y="88" fill="#F8FAFC"
+      font-family="Arial, sans-serif"
+      font-size="23" font-weight="700">
+  3,067</text>
+<text x="18" y="105" fill="#64748B"
+      font-family="Arial, sans-serif"
+      font-size="9">
+  Total contributions</text>
+<text x="178" y="58" fill="#94A3B8"
+      font-family="Arial, sans-serif"
+      font-size="9" font-weight="600">
+  1 YEAR TOTAL</text>
+<text x="178" y="88" fill="#F8FAFC"
+      font-family="Arial, sans-serif"
+      font-size="23" font-weight="700">
+  1,642</text>
+<text x="178" y="105" fill="#64748B"
+      font-family="Arial, sans-serif"
+      font-size="9">
+  Contributions</text>
+<text x="338" y="58" fill="#94A3B8"
+      font-family="Arial, sans-serif"
+      font-size="9" font-weight="600">
+  BUSIEST DAY</text>
+<text x="338" y="88" fill="#F8FAFC"
+      font-family="Arial, sans-serif"
+      font-size="23" font-weight="700">
+  26</text>
+<text x="338" y="105" fill="#64748B"
+      font-family="Arial, sans-serif"
+      font-size="9">
+  Jan 2, 2027</text>
+<line x1="18" y1="119" x2="477" y2="119" stroke="#253247"/>
+<text x="18" y="140" fill="#94A3B8"
+      font-family="Arial, sans-serif"
+      font-size="9" font-weight="600">
+  LONGEST STREAK</text>
+<text x="18" y="165" fill="url(#accent)"
+      font-family="Arial, sans-serif"
+      font-size="21" font-weight="700">
+  112 Days</text>
+<text x="123" y="164" fill="#64748B"
+      font-family="Arial, sans-serif"
+      font-size="9">
+  Personal best</text>
+<text x="258" y="140" fill="#94A3B8"
+      font-family="Arial, sans-serif"
+      font-size="9" font-weight="600">
+  CURRENT STREAK</text>
+<text x="258" y="165" fill="url(#accent)"
+      font-family="Arial, sans-serif"
+      font-size="21" font-weight="700">
+  10 Days</text>
+<text x="363" y="164" fill="#64748B"
+      font-family="Arial, sans-serif"
+      font-size="9">
+  Keep it going</text>
+</svg>

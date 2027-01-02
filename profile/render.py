@@ -899,6 +899,110 @@ def generate_contributions(config):
         )
 
     print("Competitive programming cards generated.")
+    
+    
+    
+
+# ==========================================
+# GITHUB CONTRIBUTION SUMMARY CARD
+# ==========================================
+
+def generate_contribution_summary_card():
+
+    output_dir = CARDS_DIR
+    output_dir.mkdir(parents=True, exist_ok=True)
+
+    output_path = output_dir / "github-contribution-summary.svg"
+
+    top_metrics = [
+        ("ALL-TIME CONTRIBUTIONS", "3,067", "Total contributions"),
+        ("1 YEAR TOTAL", "1,642", "Contributions"),
+        ("BUSIEST DAY", "26", "Jan 2, 2027"),
+    ]
+
+    bottom_metrics = [
+        ("LONGEST STREAK", "112 Days", "Personal best"),
+        ("CURRENT STREAK", "10 Days", "Keep it going"),
+    ]
+
+    svg = [
+        '<svg xmlns="http://www.w3.org/2000/svg"',
+        '     width="495" height="190" viewBox="0 0 495 190"',
+        '     role="img" aria-label="GitHub contribution summary">',
+        '<defs>',
+        '  <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">',
+        '    <stop offset="0%" stop-color="#22D3EE"/>',
+        '    <stop offset="100%" stop-color="#8B5CF6"/>',
+        '  </linearGradient>',
+        '</defs>',
+
+        '<rect x="1" y="1" width="493" height="188" rx="12"',
+        '      fill="#0B1120" stroke="#253247"/>',
+
+        '<text x="18" y="25" fill="#E2E8F0"',
+        '      font-family="Arial, sans-serif"',
+        '      font-size="12" font-weight="700"',
+        '      letter-spacing="1.1">CONTRIBUTION SNAPSHOT</text>',
+
+        '<line x1="18" y1="36" x2="477" y2="36"',
+        '      stroke="#253247"/>',
+    ]
+
+    # Top row: three metrics
+    for i, (label, value, detail) in enumerate(top_metrics):
+
+        x = 18 + i * 160
+
+        svg.extend([
+            f'<text x="{x}" y="58" fill="#94A3B8"',
+            '      font-family="Arial, sans-serif"',
+            '      font-size="9" font-weight="600">',
+            f'  {escape(label)}</text>',
+
+            f'<text x="{x}" y="88" fill="#F8FAFC"',
+            '      font-family="Arial, sans-serif"',
+            '      font-size="23" font-weight="700">',
+            f'  {escape(value)}</text>',
+
+            f'<text x="{x}" y="105" fill="#64748B"',
+            '      font-family="Arial, sans-serif"',
+            '      font-size="9">',
+            f'  {escape(detail)}</text>',
+        ])
+
+    # Subtle separator
+    svg.append(
+        '<line x1="18" y1="119" x2="477" y2="119" stroke="#253247"/>'
+    )
+
+    # Bottom row: two metrics
+    for i, (label, value, detail) in enumerate(bottom_metrics):
+
+        x = 18 + i * 240
+
+        svg.extend([
+            f'<text x="{x}" y="140" fill="#94A3B8"',
+            '      font-family="Arial, sans-serif"',
+            '      font-size="9" font-weight="600">',
+            f'  {escape(label)}</text>',
+
+            f'<text x="{x}" y="165" fill="url(#accent)"',
+            '      font-family="Arial, sans-serif"',
+            '      font-size="21" font-weight="700">',
+            f'  {escape(value)}</text>',
+
+            f'<text x="{x + 105}" y="164" fill="#64748B"',
+            '      font-family="Arial, sans-serif"',
+            '      font-size="9">',
+            f'  {escape(detail)}</text>',
+        ])
+
+    svg.append('</svg>')
+
+    output_path.write_text("\n".join(svg), encoding="utf-8")
+
+    print("Generated: github-contribution-summary.svg")
+
 
 
 
@@ -1322,6 +1426,49 @@ def generate_readme(config):
     width="100%"
     alt="GitHub Contribution Activity Graph"
 />
+
+</div>
+
+""")
+            
+
+        # ======================================
+        # GITHUB STATISTICS
+        # ======================================
+
+        elif anchor == "github-statistics":
+
+            readme += f'<a id="{anchor}"></a>\n\n'
+            readme += f"## {label}\n\n"
+
+            # Generate contribution summary SVG
+            generate_contribution_summary_card()
+
+            # Top languages card
+            top_languages_url = (
+                "https://github-readme-stats.vercel.app/api/top-langs/"
+                f"?username={username}"
+                "&layout=compact"
+                "&langs_count=20"
+                "&card_width=495"
+                "&title_color=38BDF8"
+                "&text_color=C9D1D9"
+                "&bg_color=0B1120"
+                "&hide_border=true"
+            )
+
+            readme += dedent(f"""\
+<div align="center">
+
+<a href="https://github.com/{username}">
+<img src="./profile/cards/github-contribution-summary.svg"
+     width="49%"
+     alt="GitHub Contribution Summary"/>
+</a><a href="https://github.com/{username}">
+<img src="{top_languages_url.replace('&', '&amp;')}"
+     width="49%"
+     alt="GitHub Top Languages"/>
+</a>
 
 </div>
 

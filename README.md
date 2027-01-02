@@ -127,9 +127,15 @@
 
 <div align="center">
 
-<img src="./profile/cards/06-github-stats.svg"
-     width="100%"
-     alt="GitHub Statistics"/>
+<a href="https://github.com/MMunim90">
+<img src="./profile/cards/github-contribution-summary.svg"
+     width="49%"
+     alt="GitHub Contribution Summary"/>
+</a><a href="https://github.com/MMunim90">
+<img src="https://github-readme-stats.vercel.app/api/top-langs/?username=MMunim90&amp;layout=compact&amp;langs_count=20&amp;card_width=495&amp;title_color=38BDF8&amp;text_color=C9D1D9&amp;bg_color=0B1120&amp;hide_border=true"
+     width="49%"
+     alt="GitHub Top Languages"/>
+</a>
 
 </div>
 
