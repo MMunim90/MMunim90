@@ -927,7 +927,7 @@ def generate_contribution_summary_card():
 
     svg = [
         '<svg xmlns="http://www.w3.org/2000/svg"',
-        '     width="495" height="240" viewBox="0 0 495 240"',
+        '     width="495" height="190" viewBox="0 0 495 190"',
         '     role="img" aria-label="GitHub contribution summary">',
         '<defs>',
         '  <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">',
