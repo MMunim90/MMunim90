@@ -200,16 +200,16 @@
 ## Connect With Me
 
 <p align="center">
-<a href="https://github.com/MMunim90" target="_blank" rel="noopener noreferrer"><img src="./profile/cards/social/github.svg" width="160" alt="GitHub" /></a>
-<a href="https://www.linkedin.com/in/m-munim/" target="_blank" rel="noopener noreferrer"><img src="./profile/cards/social/linkedin.svg" width="160" alt="LinkedIn" /></a>
-<a href="https://mmunim.netlify.app" target="_blank" rel="noopener noreferrer"><img src="./profile/cards/social/portfolio.svg" width="160" alt="Portfolio" /></a>
-<a href="https://www.youtube.com/@learnlogicwithmunim" target="_blank" rel="noopener noreferrer"><img src="./profile/cards/social/youtube.svg" width="160" alt="YouTube" /></a>
-<a href="https://x.com/__munim__" target="_blank" rel="noopener noreferrer"><img src="./profile/cards/social/x.svg" width="160" alt="X" /></a>
-<a href="https://discord.gg/eKX8akK3r" target="_blank" rel="noopener noreferrer"><img src="./profile/cards/social/discord.svg" width="160" alt="Discord" /></a>
-<a href="https://www.sololearn.com/en/profile/29786474" target="_blank" rel="noopener noreferrer"><img src="./profile/cards/social/sololearn.svg" width="160" alt="SoloLearn" /></a>
-<a href="https://stackoverflow.com/users/29070864/munim" target="_blank" rel="noopener noreferrer"><img src="./profile/cards/social/stack-overflow.svg" width="160" alt="Stack Overflow" /></a>
-<a href="https://www.kaggle.com/munim9" target="_blank" rel="noopener noreferrer"><img src="./profile/cards/social/kaggle.svg" width="160" alt="Kaggle" /></a>
-<a href="https://www.slideshare.net/0323643802" target="_blank" rel="noopener noreferrer"><img src="./profile/cards/social/slideshare.svg" width="160" alt="SlideShare" /></a>
+<a href="https://github.com/MMunim90" target="_blank" rel="noopener noreferrer"><img src="./profile/cards/social/github.svg" width="200" alt="GitHub" /></a>
+<a href="https://www.linkedin.com/in/m-munim/" target="_blank" rel="noopener noreferrer"><img src="./profile/cards/social/linkedin.svg" width="200" alt="LinkedIn" /></a>
+<a href="https://mmunim.netlify.app" target="_blank" rel="noopener noreferrer"><img src="./profile/cards/social/portfolio.svg" width="200" alt="Portfolio" /></a>
+<a href="https://www.youtube.com/@learnlogicwithmunim" target="_blank" rel="noopener noreferrer"><img src="./profile/cards/social/youtube.svg" width="200" alt="YouTube" /></a>
+<a href="https://x.com/__munim__" target="_blank" rel="noopener noreferrer"><img src="./profile/cards/social/x.svg" width="200" alt="X" /></a>
+<a href="https://discord.gg/eKX8akK3r" target="_blank" rel="noopener noreferrer"><img src="./profile/cards/social/discord.svg" width="200" alt="Discord" /></a>
+<a href="https://www.sololearn.com/en/profile/29786474" target="_blank" rel="noopener noreferrer"><img src="./profile/cards/social/sololearn.svg" width="200" alt="SoloLearn" /></a>
+<a href="https://stackoverflow.com/users/29070864/munim" target="_blank" rel="noopener noreferrer"><img src="./profile/cards/social/stack-overflow.svg" width="200" alt="Stack Overflow" /></a>
+<a href="https://www.kaggle.com/munim9" target="_blank" rel="noopener noreferrer"><img src="./profile/cards/social/kaggle.svg" width="200" alt="Kaggle" /></a>
+<a href="https://www.slideshare.net/0323643802" target="_blank" rel="noopener noreferrer"><img src="./profile/cards/social/slideshare.svg" width="200" alt="SlideShare" /></a>
 </p>
 
 

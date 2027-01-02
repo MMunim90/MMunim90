@@ -1179,7 +1179,7 @@ def generate_readme(config):
                 social_items,
                 folder="social",
                 columns=4,
-                width=160
+                width=200
             )
 
             readme += "\n"
